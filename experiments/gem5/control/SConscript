@@ -1,0 +1,7 @@
+Import("*")
+
+SimObject(
+    "PrbControl.py",
+    sim_objects=["PrbPartitionManager", "PrbWayPolicy", "PrbTelemetry", "PrbTraffic"],
+)
+Source("control.cc")

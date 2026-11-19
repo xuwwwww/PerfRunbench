@@ -1,0 +1,255 @@
+{
+  "status": "complete",
+  "scenarios": 96,
+  "executions": 768,
+  "comparisons": {
+    "full_vs_fixed": {
+      "foreground_rate": {
+        "ratio": 1.067189076576184,
+        "paired_case_bootstrap_95": [
+          1.0450887678415037,
+          1.0911062568128362
+        ]
+      },
+      "background_rate": {
+        "ratio": 1.0004150732741264,
+        "paired_case_bootstrap_95": [
+          1.000134444744495,
+          1.0007966676509135
+        ]
+      },
+      "total_rate": {
+        "ratio": 1.039078685710034,
+        "paired_case_bootstrap_95": [
+          1.0259861869616524,
+          1.0537062330139315
+        ]
+      },
+      "normalized_total_rate": {
+        "ratio": 1.030316595162252,
+        "paired_case_bootstrap_95": [
+          1.0203748407467639,
+          1.0410429032127564
+        ]
+      }
+    },
+    "full_vs_shared": {
+      "foreground_rate": {
+        "ratio": 0.9880850680346068,
+        "paired_case_bootstrap_95": [
+          0.9832442363448084,
+          0.9926376515807753
+        ]
+      },
+      "background_rate": {
+        "ratio": 0.9999738103288559,
+        "paired_case_bootstrap_95": [
+          0.999956103571289,
+          0.9999888354791597
+        ]
+      },
+      "total_rate": {
+        "ratio": 0.9929813344659637,
+        "paired_case_bootstrap_95": [
+          0.9901226292558066,
+          0.9956948838955721
+        ]
+      },
+      "normalized_total_rate": {
+        "ratio": 0.9941500100099716,
+        "paired_case_bootstrap_95": [
+          0.9917674267850775,
+          0.9963843234028681
+        ]
+      }
+    },
+    "full_vs_no_probe": {
+      "foreground_rate": {
+        "ratio": 1.0086766238578817,
+        "paired_case_bootstrap_95": [
+          0.9847436250532408,
+          1.030073756114708
+        ]
+      },
+      "background_rate": {
+        "ratio": 0.9943114466462921,
+        "paired_case_bootstrap_95": [
+          0.9862000676046988,
+          0.9997173932878932
+        ]
+      },
+      "total_rate": {
+        "ratio": 1.0030157844358132,
+        "paired_case_bootstrap_95": [
+          0.9864372591813764,
+          1.0173310306489687
+        ]
+      },
+      "normalized_total_rate": {
+        "ratio": 1.0015821760823231,
+        "paired_case_bootstrap_95": [
+          0.9871544689776913,
+          1.0136212944570038
+        ]
+      }
+    },
+    "full_vs_probe_blind": {
+      "foreground_rate": {
+        "ratio": 0.9824301292090186,
+        "paired_case_bootstrap_95": [
+          0.9689780771310204,
+          0.9935001051281933
+        ]
+      },
+      "background_rate": {
+        "ratio": 0.9970389033699951,
+        "paired_case_bootstrap_95": [
+          0.9925689903361925,
+          0.9996330670547154
+        ]
+      },
+      "total_rate": {
+        "ratio": 0.9883855043444955,
+        "paired_case_bootstrap_95": [
+          0.9790440180554838,
+          0.9958695689833521
+        ]
+      },
+      "normalized_total_rate": {
+        "ratio": 0.9906101563302829,
+        "paired_case_bootstrap_95": [
+          0.9825570162369763,
+          0.9967645772707284
+        ]
+      }
+    },
+    "full_vs_no_safeguard": {
+      "foreground_rate": {
+        "ratio": 1.0049472069197902,
+        "paired_case_bootstrap_95": [
+          1.0021848325805398,
+          1.0083556830258227
+        ]
+      },
+      "background_rate": {
+        "ratio": 1.0000208983119947,
+        "paired_case_bootstrap_95": [
+          1.0000086688755534,
+          1.0000362257920885
+        ]
+      },
+      "total_rate": {
+        "ratio": 1.002999421827923,
+        "paired_case_bootstrap_95": [
+          1.0013207764918175,
+          1.0051074777095228
+        ]
+      },
+      "normalized_total_rate": {
+        "ratio": 1.0024441008328702,
+        "paired_case_bootstrap_95": [
+          1.0010846748628524,
+          1.004115816017427
+        ]
+      }
+    }
+  },
+  "worst_slowdown": {
+    "shared": {
+      "fraction": 0.848239812862795,
+      "case": "background_to_stream-52k-7ns-8w",
+      "role": "foreground"
+    },
+    "fixed": {
+      "fraction": 0.8538076065231874,
+      "case": "background_to_stream-52k-7ns-8w",
+      "role": "foreground"
+    },
+    "no_probe": {
+      "fraction": 0.843979600656928,
+      "case": "background_to_stream-52k-7ns-8w",
+      "role": "foreground"
+    },
+    "probe_blind": {
+      "fraction": 0.8438202247191011,
+      "case": "background_to_stream-52k-7ns-8w",
+      "role": "foreground"
+    },
+    "no_safeguard": {
+      "fraction": 0.8475461893764433,
+      "case": "background_to_stream-52k-7ns-8w",
+      "role": "foreground"
+    },
+    "full": {
+      "fraction": 0.8475461893764433,
+      "case": "background_to_stream-52k-7ns-8w",
+      "role": "foreground"
+    }
+  },
+  "p95_slowdown_fraction": {
+    "shared": 0.37763474944811387,
+    "fixed": 0.3915141813946659,
+    "no_probe": 0.2388324716676061,
+    "probe_blind": 0.2788307507186575,
+    "no_safeguard": 0.37769244308675426,
+    "full": 0.37769244308675426
+  },
+  "full_vs_fixed_scenarios": {
+    "faster": 48,
+    "slower": 0,
+    "tied": 48
+  },
+  "policy_actions": {
+    "shared": {
+      "accepted_changes": 0,
+      "rejected_changes": 0,
+      "reuse_rescues": 0,
+      "probe_actions": 0
+    },
+    "fixed": {
+      "accepted_changes": 0,
+      "rejected_changes": 0,
+      "reuse_rescues": 0,
+      "probe_actions": 0
+    },
+    "no_probe": {
+      "accepted_changes": 32,
+      "rejected_changes": 72,
+      "reuse_rescues": 0,
+      "probe_actions": 0
+    },
+    "probe_blind": {
+      "accepted_changes": 26,
+      "rejected_changes": 117,
+      "reuse_rescues": 0,
+      "probe_actions": 384
+    },
+    "no_safeguard": {
+      "accepted_changes": 108,
+      "rejected_changes": 0,
+      "reuse_rescues": 34,
+      "probe_actions": 292
+    },
+    "full": {
+      "accepted_changes": 22,
+      "rejected_changes": 140,
+      "reuse_rescues": 22,
+      "probe_actions": 262
+    }
+  },
+  "control_cost_full": {
+    "median_fraction": 0.005859375,
+    "max_fraction": 0.0078125,
+    "probe_fraction": [
+      0.140625
+    ],
+    "median_controller_host_fraction": 0.0012082032748950123
+  },
+  "limits": [
+    "Finite deterministic synthetic traffic grid on one gem5 cache and memory model",
+    "Bootstrap resamples scenario ratios and describes this grid",
+    "Live lines filled during a probe persist after mask restoration",
+    "Throughput safeguard uses short sequential online windows and gives no global slowdown guarantee",
+    "Modeled service cycles and observed host call time have different denominators"
+  ]
+}

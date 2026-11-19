@@ -569,3 +569,16 @@ Future phases:
 Phase 21D2B: C7g llama-server with T4g remote load generation
 Phase 21D3: final recommendation, Performance Passport, PR, and product demo
 ```
+
+## Contention mechanism research (2026-11-17)
+
+The user requested scheduler tracing, hardware counters, controlled interference
+experiments and contention-aware selection. The current scoped execution plan is
+in `docs/CONTENTION_RESEARCH_PLAN.md`. This phase does not alter archived evidence.
+
+## Joint CPU and LLC allocation (2026-11-18)
+
+`docs/JOINT_RESOURCE_ALLOCATION_PLAN.md` records the joint resctrl backend,
+adaptive allocation, real-LLM runner and 192-case prospective evaluation. Hardware
+access is gated by actual LLC allocation support and the cloud account quota.
+The private budget and pending quota request are recorded in ignored artifacts.

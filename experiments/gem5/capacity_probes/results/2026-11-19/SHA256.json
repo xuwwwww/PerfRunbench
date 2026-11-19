@@ -1,0 +1,12 @@
+{
+  "derived/case_rows.csv": "6529921f457e6a4513222883a2cb7c3232c219a0657b6bca8944ff8ccb01b68b",
+  "derived/figures/capacity_probe_ablation.pdf": "cd80819d2e26c8f96a16ad8dfa8bd92ab402f16c8e31754ee23101f320b52257",
+  "derived/figures/capacity_probe_ablation.png": "6dedb445ea94d7da6bb36bd51421f936cc1a451533f7c63dfa205fa9a4dc9762",
+  "derived/figures/reuse_evidence.pdf": "d99607780dc99723da87dfca4147fdef9a133f94c7c889035a9a2aac1ad1e846",
+  "derived/figures/reuse_evidence.png": "d450e3950a2c356fdaa6d853919e14e8202e8c2683239e560a774af2711acba6",
+  "derived/summary.json": "5a6458872700c0355d37aff71cd758b62ff361ee6e7effb5c7b80414974d3cbf",
+  "evidence/reuse-example.json": "150db6cbc2124cdc6b3c0d55d10ac0c3e627375d573834efc6140a17e6e8e4db",
+  "protocol.json": "1a8a1c9a3be8a0b83caa3dadb227d05ad7e0732e93d234a17743b215fe61fcd1",
+  "README.md": "a359d2e1996918c7849e1954101debdc865e49774c7b2e0ce388c114ce716fc5",
+  "verification.json": "4b9c744853e22dde945d97d3b95d9951b4b6edab09b5d4223eb6630825c170e7"
+}

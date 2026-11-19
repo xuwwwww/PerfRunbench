@@ -1,0 +1,332 @@
+{
+  "case": "background_to_hot-44k-14ns-4w",
+  "arm": "full",
+  "origin": "gem5_capacity_probes_synthetic",
+  "window_ns": 64000,
+  "observations": [
+    {
+      "index": 0,
+      "phase": "warm",
+      "start": 0,
+      "end": 64000000,
+      "ways": 4,
+      "responses": [
+        4306,
+        4303
+      ],
+      "service_ticks": 0,
+      "decision": null
+    },
+    {
+      "index": 1,
+      "phase": "warm",
+      "start": 64000000,
+      "end": 128000000,
+      "ways": 4,
+      "responses": [
+        4329,
+        4310
+      ],
+      "service_ticks": 750000,
+      "decision": {
+        "saved": 4,
+        "proposed": 4,
+        "kept": true,
+        "rescued_roles": [],
+        "restricted": {
+          "name": "restricted",
+          "start": 72050000,
+          "end": 78050000,
+          "ways": 4,
+          "counters": [
+            0,
+            404,
+            0,
+            404
+          ],
+          "responses": [
+            404,
+            404
+          ]
+        },
+        "probe": {
+          "name": "probe",
+          "start": 90275000,
+          "end": 96275000,
+          "ways": 0,
+          "counters": [
+            0,
+            405,
+            0,
+            404
+          ],
+          "responses": [
+            405,
+            403
+          ]
+        },
+        "trial": {
+          "name": "trial",
+          "start": 104600000,
+          "end": 110600000,
+          "ways": 4,
+          "counters": [
+            8,
+            404,
+            0,
+            405
+          ],
+          "responses": [
+            412,
+            405
+          ]
+        }
+      }
+    },
+    {
+      "index": 2,
+      "phase": "after",
+      "start": 128000000,
+      "end": 192000000,
+      "ways": 4,
+      "responses": [
+        5846,
+        4556
+      ],
+      "service_ticks": 0,
+      "decision": null
+    },
+    {
+      "index": 3,
+      "phase": "after",
+      "start": 192000000,
+      "end": 256000000,
+      "ways": 0,
+      "responses": [
+        7506,
+        4571
+      ],
+      "service_ticks": 875000,
+      "decision": {
+        "saved": 4,
+        "proposed": 0,
+        "kept": true,
+        "rescued_roles": [
+          0
+        ],
+        "restricted": {
+          "name": "restricted",
+          "start": 200050000,
+          "end": 206050000,
+          "ways": 4,
+          "counters": [
+            0,
+            557,
+            429,
+            0
+          ],
+          "responses": [
+            557,
+            428
+          ]
+        },
+        "probe": {
+          "name": "probe",
+          "start": 218275000,
+          "end": 224275000,
+          "ways": 0,
+          "counters": [
+            750,
+            0,
+            428,
+            0
+          ],
+          "responses": [
+            750,
+            429
+          ]
+        },
+        "trial": {
+          "name": "trial",
+          "start": 232725000,
+          "end": 238725000,
+          "ways": 0,
+          "counters": [
+            750,
+            0,
+            429,
+            0
+          ],
+          "responses": [
+            750,
+            429
+          ]
+        }
+      }
+    },
+    {
+      "index": 4,
+      "phase": "after",
+      "start": 256000000,
+      "end": 320000000,
+      "ways": 0,
+      "responses": [
+        8000,
+        4571
+      ],
+      "service_ticks": 0,
+      "decision": null
+    },
+    {
+      "index": 5,
+      "phase": "after",
+      "start": 320000000,
+      "end": 384000000,
+      "ways": 0,
+      "responses": [
+        8000,
+        4572
+      ],
+      "service_ticks": 750000,
+      "decision": {
+        "saved": 0,
+        "proposed": 4,
+        "kept": false,
+        "rescued_roles": [],
+        "restricted": {
+          "name": "restricted",
+          "start": 328050000,
+          "end": 334050000,
+          "ways": 0,
+          "counters": [
+            750,
+            0,
+            429,
+            0
+          ],
+          "responses": [
+            750,
+            429
+          ]
+        },
+        "probe": {
+          "name": "probe",
+          "start": 346150000,
+          "end": 352150000,
+          "ways": 0,
+          "counters": [
+            750,
+            0,
+            428,
+            0
+          ],
+          "responses": [
+            750,
+            429
+          ]
+        },
+        "trial": {
+          "name": "trial",
+          "start": 360475000,
+          "end": 366475000,
+          "ways": 4,
+          "counters": [
+            750,
+            0,
+            429,
+            0
+          ],
+          "responses": [
+            750,
+            429
+          ]
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "tick": 78225000,
+      "previous": 4,
+      "ways": 0,
+      "reason": "capacity_probe",
+      "readback": [
+        255,
+        255
+      ]
+    },
+    {
+      "tick": 96450000,
+      "previous": 0,
+      "ways": 4,
+      "reason": "restore_probe",
+      "readback": [
+        15,
+        240
+      ]
+    },
+    {
+      "tick": 206225000,
+      "previous": 4,
+      "ways": 0,
+      "reason": "capacity_probe",
+      "readback": [
+        255,
+        255
+      ]
+    },
+    {
+      "tick": 224450000,
+      "previous": 0,
+      "ways": 4,
+      "reason": "restore_probe",
+      "readback": [
+        15,
+        240
+      ]
+    },
+    {
+      "tick": 224675000,
+      "previous": 4,
+      "ways": 0,
+      "reason": "candidate",
+      "readback": [
+        255,
+        255
+      ]
+    },
+    {
+      "tick": 352425000,
+      "previous": 0,
+      "ways": 4,
+      "reason": "candidate",
+      "readback": [
+        15,
+        240
+      ]
+    },
+    {
+      "tick": 366750000,
+      "previous": 4,
+      "ways": 0,
+      "reason": "throughput_rollback",
+      "readback": [
+        255,
+        255
+      ]
+    }
+  ],
+  "final_masks": [
+    255,
+    255,
+    15985,
+    8877
+  ],
+  "final_counters": [
+    22011,
+    15985,
+    18014,
+    8877
+  ],
+  "controller_host_ns": 507429
+}

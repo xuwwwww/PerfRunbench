@@ -1,0 +1,1211 @@
+{
+  "contrasts": [
+    {
+      "kernel_time_change_percent": {
+        "descriptive_paired_bootstrap_95": [
+          91.89992882133792,
+          213.58870162237613
+        ],
+        "mean": 132.98784648028084,
+        "median": 93.47490899712841,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "plan": "refill",
+      "reference": "other_compute",
+      "signal_difference": {
+        "descriptive_paired_bootstrap_95": [
+          -0.02160315936999943,
+          0.005990431644412375
+        ],
+        "mean": -0.003920621162890279,
+        "median": 0.0038508642369162183,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "threads": 8,
+      "treatment": "same_compute"
+    },
+    {
+      "kernel_time_change_percent": {
+        "descriptive_paired_bootstrap_95": [
+          0.48699612379590196,
+          1.8152173982737052
+        ],
+        "mean": 1.1040978018373782,
+        "median": 1.0100798834425273,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "plan": "refill",
+      "reference": "other_compute",
+      "signal_difference": {
+        "descriptive_paired_bootstrap_95": [
+          -0.006496656885130209,
+          -0.002984791189806685
+        ],
+        "mean": -0.004196755572648268,
+        "median": -0.00310881864300791,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "threads": 8,
+      "treatment": "other_cache"
+    },
+    {
+      "kernel_time_change_percent": {
+        "descriptive_paired_bootstrap_95": [
+          4.8555676263936975,
+          8.91037424006569
+        ],
+        "mean": 6.747252318891439,
+        "median": 6.475815090214931,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "plan": "refill",
+      "reference": "other_compute",
+      "signal_difference": {
+        "descriptive_paired_bootstrap_95": [
+          0.006610707588732195,
+          0.012360881553319214
+        ],
+        "mean": 0.010017552318236284,
+        "median": 0.011081067812657441,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "threads": 8,
+      "treatment": "other_stream"
+    },
+    {
+      "kernel_time_change_percent": {
+        "descriptive_paired_bootstrap_95": [
+          119.46475883689173,
+          126.17745804743095
+        ],
+        "mean": 123.38325579379065,
+        "median": 124.5075504970493,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "plan": "refill",
+      "reference": "other_compute",
+      "signal_difference": {
+        "descriptive_paired_bootstrap_95": [
+          -0.0026949198659892426,
+          0.0019285804975780474
+        ],
+        "mean": 3.533478888338252e-05,
+        "median": 0.0008723437350613428,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "threads": 16,
+      "treatment": "same_compute"
+    },
+    {
+      "kernel_time_change_percent": {
+        "descriptive_paired_bootstrap_95": [
+          -2.154149300488206,
+          0.6865504212340667
+        ],
+        "mean": -0.45865571557241286,
+        "median": 0.09163173253690093,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "plan": "refill",
+      "reference": "other_compute",
+      "signal_difference": {
+        "descriptive_paired_bootstrap_95": [
+          -0.0070747594412894355,
+          0.001214882972414677
+        ],
+        "mean": -0.003530349113966528,
+        "median": -0.004731170873024826,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "threads": 16,
+      "treatment": "other_cache"
+    },
+    {
+      "kernel_time_change_percent": {
+        "descriptive_paired_bootstrap_95": [
+          3.072699678234425,
+          6.171563828610083
+        ],
+        "mean": 4.944328773840183,
+        "median": 5.588722814676039,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "plan": "refill",
+      "reference": "other_compute",
+      "signal_difference": {
+        "descriptive_paired_bootstrap_95": [
+          0.011935855609106372,
+          0.017694885865130128
+        ],
+        "mean": 0.01557996449710917,
+        "median": 0.01710915201709101,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "threads": 16,
+      "treatment": "other_stream"
+    },
+    {
+      "kernel_time_change_percent": {
+        "descriptive_paired_bootstrap_95": [
+          92.5679057068167,
+          96.80379917622177
+        ],
+        "mean": 94.76695785357391,
+        "median": 94.92916867768328,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "plan": "stall",
+      "reference": "other_compute",
+      "signal_difference": {
+        "descriptive_paired_bootstrap_95": [
+          0.04098879849657511,
+          0.05611315066045086
+        ],
+        "mean": 0.04956716030106767,
+        "median": 0.05159953174617704,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "threads": 8,
+      "treatment": "same_compute"
+    },
+    {
+      "kernel_time_change_percent": {
+        "descriptive_paired_bootstrap_95": [
+          -0.685559742877917,
+          2.574704440554565
+        ],
+        "mean": 0.9444571225856624,
+        "median": 0.9442266700803392,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "plan": "stall",
+      "reference": "other_compute",
+      "signal_difference": {
+        "descriptive_paired_bootstrap_95": [
+          -0.02279724792030624,
+          0.004023465182596997
+        ],
+        "mean": -0.012754330998649385,
+        "median": -0.01948921025823891,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "threads": 8,
+      "treatment": "other_cache"
+    },
+    {
+      "kernel_time_change_percent": {
+        "descriptive_paired_bootstrap_95": [
+          5.81013300786728,
+          6.654806242885902
+        ],
+        "mean": 6.22937516719743,
+        "median": 6.223186250839108,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "plan": "stall",
+      "reference": "other_compute",
+      "signal_difference": {
+        "descriptive_paired_bootstrap_95": [
+          0.9289186924989905,
+          1.037777380298399
+        ],
+        "mean": 0.971065242498444,
+        "median": 0.9464996546979425,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "threads": 8,
+      "treatment": "other_stream"
+    },
+    {
+      "kernel_time_change_percent": {
+        "descriptive_paired_bootstrap_95": [
+          124.88572024281241,
+          126.34550438909966
+        ],
+        "mean": 125.45017269693892,
+        "median": 125.1192934589047,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "plan": "stall",
+      "reference": "other_compute",
+      "signal_difference": {
+        "descriptive_paired_bootstrap_95": [
+          0.014738044261238148,
+          0.04355194463706491
+        ],
+        "mean": 0.029651849480914667,
+        "median": 0.030665559544440946,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "threads": 16,
+      "treatment": "same_compute"
+    },
+    {
+      "kernel_time_change_percent": {
+        "descriptive_paired_bootstrap_95": [
+          0.1312811036674244,
+          2.740537880712113
+        ],
+        "mean": 1.097039571123341,
+        "median": 0.4192997289904854,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "plan": "stall",
+      "reference": "other_compute",
+      "signal_difference": {
+        "descriptive_paired_bootstrap_95": [
+          0.0218508696464923,
+          0.05273955741859693
+        ],
+        "mean": 0.033626279402811786,
+        "median": 0.026288411143346124,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "threads": 16,
+      "treatment": "other_cache"
+    },
+    {
+      "kernel_time_change_percent": {
+        "descriptive_paired_bootstrap_95": [
+          5.73549430613427,
+          5.964525101167628
+        ],
+        "mean": 5.88510350490586,
+        "median": 5.955291107415683,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "plan": "stall",
+      "reference": "other_compute",
+      "signal_difference": {
+        "descriptive_paired_bootstrap_95": [
+          1.041812434430366,
+          1.1404355511270046
+        ],
+        "mean": 1.1015893657352354,
+        "median": 1.1225201116483357,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "threads": 16,
+      "treatment": "other_stream"
+    }
+  ],
+  "event_plans": {
+    "refill": [
+      "instructions:u",
+      "r17:u"
+    ],
+    "stall": [
+      "cycles:u",
+      "r4005:u"
+    ]
+  },
+  "invalid": [],
+  "overhead": [
+    {
+      "full_call_percent": {
+        "descriptive_paired_bootstrap_95": [
+          1.004766186233826,
+          1.2264561936794927
+        ],
+        "mean": 1.12024476822534,
+        "median": 1.1015972646981176,
+        "pairs": 9,
+        "resampling_unit": "block"
+      },
+      "kernel_percent": {
+        "descriptive_paired_bootstrap_95": [
+          0.024172885889865253,
+          0.31589450505190203
+        ],
+        "mean": 0.17167754868849558,
+        "median": 0.13924407632437408,
+        "pairs": 9,
+        "resampling_unit": "block"
+      },
+      "mode": "counters",
+      "plan": "refill"
+    },
+    {
+      "full_call_percent": {
+        "descriptive_paired_bootstrap_95": [
+          21.74886161549426,
+          22.30466922022635
+        ],
+        "mean": 22.050102336135236,
+        "median": 27.213634031679955,
+        "pairs": 9,
+        "resampling_unit": "block"
+      },
+      "kernel_percent": {
+        "descriptive_paired_bootstrap_95": [
+          0.14647545183452312,
+          0.3830839962889243
+        ],
+        "mean": 0.2948148359543083,
+        "median": 0.2713506301238011,
+        "pairs": 9,
+        "resampling_unit": "block"
+      },
+      "mode": "combined",
+      "plan": "refill"
+    },
+    {
+      "full_call_percent": {
+        "descriptive_paired_bootstrap_95": [
+          0.8065544852947119,
+          1.1173284205253726
+        ],
+        "mean": 0.93688076853164,
+        "median": 0.9443017980145019,
+        "pairs": 9,
+        "resampling_unit": "block"
+      },
+      "kernel_percent": {
+        "descriptive_paired_bootstrap_95": [
+          -0.12897333835139024,
+          0.05098752717301869
+        ],
+        "mean": -0.057251964874936875,
+        "median": -0.0889412415148616,
+        "pairs": 9,
+        "resampling_unit": "block"
+      },
+      "mode": "counters",
+      "plan": "stall"
+    },
+    {
+      "full_call_percent": {
+        "descriptive_paired_bootstrap_95": [
+          21.690057141078352,
+          21.914669111018632
+        ],
+        "mean": 21.823411691134165,
+        "median": 26.723019453863127,
+        "pairs": 9,
+        "resampling_unit": "block"
+      },
+      "kernel_percent": {
+        "descriptive_paired_bootstrap_95": [
+          0.16871022113032672,
+          0.3061738669611902
+        ],
+        "mean": 0.24487861354955706,
+        "median": 0.2574813481078131,
+        "pairs": 9,
+        "resampling_unit": "block"
+      },
+      "mode": "combined",
+      "plan": "stall"
+    }
+  ],
+  "rows": 105,
+  "signal_issues": [],
+  "signals": [
+    {
+      "background": "other_cache",
+      "block": 0,
+      "kernel_seconds": 13.506043486,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 8,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 1.677376632646418
+    },
+    {
+      "background": "other_cache",
+      "block": 0,
+      "kernel_seconds": 13.760528725,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 16,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.27245066831245757
+    },
+    {
+      "background": "other_compute",
+      "block": 0,
+      "kernel_seconds": 13.376910569,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 8,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.18592509380173158
+    },
+    {
+      "background": "other_stream",
+      "block": 0,
+      "kernel_seconds": 14.026435508,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 8,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.1982859753550508
+    },
+    {
+      "background": "same_compute",
+      "block": 0,
+      "kernel_seconds": 30.806037219,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 16,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 2.147432542671868
+    },
+    {
+      "background": "other_compute",
+      "block": 0,
+      "kernel_seconds": 13.666699939,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 16,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.2712357853400429
+    },
+    {
+      "background": "idle",
+      "block": 0,
+      "kernel_seconds": 12.620277502,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 16,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 2.170312212440628
+    },
+    {
+      "background": "idle",
+      "block": 0,
+      "kernel_seconds": 12.640776342,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 16,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.2717310348595179
+    },
+    {
+      "background": "same_compute",
+      "block": 0,
+      "kernel_seconds": 30.910994521,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 16,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.27210812907510423
+    },
+    {
+      "background": "other_compute",
+      "block": 0,
+      "kernel_seconds": 13.379708708,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 8,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 1.7001738805667241
+    },
+    {
+      "background": "same_compute",
+      "block": 0,
+      "kernel_seconds": 26.080954956,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 8,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 1.7517734123129012
+    },
+    {
+      "background": "other_stream",
+      "block": 0,
+      "kernel_seconds": 14.510149049,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 16,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.28317164094914926
+    },
+    {
+      "background": "other_cache",
+      "block": 0,
+      "kernel_seconds": 13.716513299,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 16,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 2.169506540546024
+    },
+    {
+      "background": "idle",
+      "block": 0,
+      "kernel_seconds": 10.765019791,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 8,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 1.7228599257726414
+    },
+    {
+      "background": "idle",
+      "block": 0,
+      "kernel_seconds": 10.76358699,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 8,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.2025371922015047
+    },
+    {
+      "background": "other_compute",
+      "block": 0,
+      "kernel_seconds": 13.698529718,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 16,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 2.116766983127427
+    },
+    {
+      "background": "other_stream",
+      "block": 0,
+      "kernel_seconds": 14.15708758,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 8,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 2.6466735352646666
+    },
+    {
+      "background": "other_cache",
+      "block": 0,
+      "kernel_seconds": 13.619730577,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 8,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.1829403026119249
+    },
+    {
+      "background": "same_compute",
+      "block": 0,
+      "kernel_seconds": 25.88096555,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 8,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.19191552544614396
+    },
+    {
+      "background": "other_stream",
+      "block": 0,
+      "kernel_seconds": 14.48420811,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 16,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 3.2572025342544317
+    },
+    {
+      "background": "same_compute",
+      "block": 1,
+      "kernel_seconds": 26.157967092,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 8,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 1.734665342645427
+    },
+    {
+      "background": "other_stream",
+      "block": 1,
+      "kernel_seconds": 14.354967131,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 8,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.19681314135422492
+    },
+    {
+      "background": "other_compute",
+      "block": 1,
+      "kernel_seconds": 13.291393358,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 8,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 1.693676544148852
+    },
+    {
+      "background": "idle",
+      "block": 1,
+      "kernel_seconds": 10.773636181,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 8,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.20386490195548182
+    },
+    {
+      "background": "same_compute",
+      "block": 1,
+      "kernel_seconds": 41.332660326,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 8,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.1685992743954933
+    },
+    {
+      "background": "same_compute",
+      "block": 1,
+      "kernel_seconds": 30.92594148,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 16,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 2.156042873662002
+    },
+    {
+      "background": "other_compute",
+      "block": 1,
+      "kernel_seconds": 13.663156935,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 16,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 2.112490929024937
+    },
+    {
+      "background": "other_stream",
+      "block": 1,
+      "kernel_seconds": 14.47809936,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 16,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 3.235011040673273
+    },
+    {
+      "background": "idle",
+      "block": 1,
+      "kernel_seconds": 12.547559247,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 16,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 2.1254907377625836
+    },
+    {
+      "background": "idle",
+      "block": 1,
+      "kernel_seconds": 10.757818046,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 8,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 1.787337815075176
+    },
+    {
+      "background": "other_cache",
+      "block": 1,
+      "kernel_seconds": 13.313666276,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 8,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.18709361512248482
+    },
+    {
+      "background": "other_stream",
+      "block": 1,
+      "kernel_seconds": 14.118541522,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 8,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 2.731453924447251
+    },
+    {
+      "background": "idle",
+      "block": 1,
+      "kernel_seconds": 12.61795691,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 16,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.27226910527227216
+    },
+    {
+      "background": "other_compute",
+      "block": 1,
+      "kernel_seconds": 14.034581676,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 16,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.27020504316896543
+    },
+    {
+      "background": "other_cache",
+      "block": 1,
+      "kernel_seconds": 13.732255833,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 16,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.263130283727676
+    },
+    {
+      "background": "other_cache",
+      "block": 1,
+      "kernel_seconds": 13.720446515,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 16,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 2.1343417986714295
+    },
+    {
+      "background": "other_cache",
+      "block": 1,
+      "kernel_seconds": 13.633607453,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 8,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 1.674187333890613
+    },
+    {
+      "background": "other_compute",
+      "block": 1,
+      "kernel_seconds": 13.18053237,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 8,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.19020243376549273
+    },
+    {
+      "background": "other_stream",
+      "block": 1,
+      "kernel_seconds": 14.465822222,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 16,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.28789992903409556
+    },
+    {
+      "background": "same_compute",
+      "block": 1,
+      "kernel_seconds": 30.800960829,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 16,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.2721336236665435
+    },
+    {
+      "background": "other_stream",
+      "block": 2,
+      "kernel_seconds": 14.514296239,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 16,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 3.1878097186853402
+    },
+    {
+      "background": "idle",
+      "block": 2,
+      "kernel_seconds": 12.575491129,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 16,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 2.114126594189547
+    },
+    {
+      "background": "other_cache",
+      "block": 2,
+      "kernel_seconds": 14.073922944,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 16,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 2.1722856953983203
+    },
+    {
+      "background": "other_cache",
+      "block": 2,
+      "kernel_seconds": 13.750207784,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 16,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.26412869630290825
+    },
+    {
+      "background": "other_cache",
+      "block": 2,
+      "kernel_seconds": 13.214200624,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 8,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 1.713569608998064
+    },
+    {
+      "background": "other_cache",
+      "block": 2,
+      "kernel_seconds": 13.458646624,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 8,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.18243784333598795
+    },
+    {
+      "background": "same_compute",
+      "block": 2,
+      "kernel_seconds": 25.621963263,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 8,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 1.765659294475918
+    },
+    {
+      "background": "other_compute",
+      "block": 2,
+      "kernel_seconds": 13.305417208,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 8,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 1.709546143815467
+    },
+    {
+      "background": "other_stream",
+      "block": 2,
+      "kernel_seconds": 14.190866943,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 8,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 2.6384648363144576
+    },
+    {
+      "background": "other_compute",
+      "block": 2,
+      "kernel_seconds": 13.393421182,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 8,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.18893450022111816
+    },
+    {
+      "background": "other_compute",
+      "block": 2,
+      "kernel_seconds": 13.737619765,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 16,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.2688598671759331
+    },
+    {
+      "background": "same_compute",
+      "block": 2,
+      "kernel_seconds": 25.701965715,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 8,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.19278536445803438
+    },
+    {
+      "background": "same_compute",
+      "block": 2,
+      "kernel_seconds": 30.83798912,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 16,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 2.1607353285162123
+    },
+    {
+      "background": "other_stream",
+      "block": 2,
+      "kernel_seconds": 14.505377255,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 16,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.2859690191930241
+    },
+    {
+      "background": "idle",
+      "block": 2,
+      "kernel_seconds": 10.775613209,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 8,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.2039253619342968
+    },
+    {
+      "background": "other_compute",
+      "block": 2,
+      "kernel_seconds": 13.698510086,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 16,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 2.145997284254974
+    },
+    {
+      "background": "idle",
+      "block": 2,
+      "kernel_seconds": 10.757747682,
+      "plan": "stall",
+      "running_percent": {
+        "cycles:u": 100.0,
+        "r4005:u": 100.0
+      },
+      "threads": 8,
+      "unit": "stall cycles per 100 CPU cycles",
+      "value": 1.766941704538764
+    },
+    {
+      "background": "same_compute",
+      "block": 2,
+      "kernel_seconds": 30.841993631,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 16,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.26616494730994383
+    },
+    {
+      "background": "other_stream",
+      "block": 2,
+      "kernel_seconds": 14.260754372,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 8,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.2000155680337756
+    },
+    {
+      "background": "idle",
+      "block": 2,
+      "kernel_seconds": 12.582305573,
+      "plan": "refill",
+      "running_percent": {
+        "instructions:u": 100.0,
+        "r17:u": 100.0
+      },
+      "threads": 16,
+      "unit": "L2D refills per 1000 instructions",
+      "value": 0.2697769112540119
+    }
+  ],
+  "status": "complete",
+  "thermal_and_frequency_scope": "One cloud host, three randomized blocks. Frequency and package traffic were not held fixed."
+}

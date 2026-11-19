@@ -1,0 +1,420 @@
+{
+  "status": "complete",
+  "heldout_transition_scenarios": 48,
+  "gem5_executions": 288,
+  "comparisons": {
+    "shared_vs_telemetry": {
+      "foreground_responses_per_second": {
+        "ratio": 0.9802523921954324,
+        "paired_case_bootstrap_95": [
+          0.9509302522765467,
+          0.9998056886162534
+        ]
+      },
+      "responses_per_second": {
+        "ratio": 0.9931895836358515,
+        "paired_case_bootstrap_95": [
+          0.9824992239599868,
+          1.000030571341193
+        ]
+      },
+      "weighted_speedup": {
+        "ratio": 0.9952093545050039,
+        "paired_case_bootstrap_95": [
+          0.9877719966165969,
+          0.9999687858818591
+        ]
+      },
+      "first_foreground_rate": {
+        "ratio": 0.9976056770463148,
+        "paired_case_bootstrap_95": [
+          0.9940249372920982,
+          1.0
+        ]
+      },
+      "last_foreground_rate": {
+        "ratio": 0.9745548685303014,
+        "paired_case_bootstrap_95": [
+          0.93759459036471,
+          1.0
+        ]
+      }
+    },
+    "shared_vs_fixed_ways": {
+      "foreground_responses_per_second": {
+        "ratio": 1.0648327509537736,
+        "paired_case_bootstrap_95": [
+          1.0312653786094077,
+          1.1050165072395854
+        ]
+      },
+      "responses_per_second": {
+        "ratio": 1.0393148544905197,
+        "paired_case_bootstrap_95": [
+          1.0173565113943221,
+          1.064667907284101
+        ]
+      },
+      "weighted_speedup": {
+        "ratio": 1.0300418767959332,
+        "paired_case_bootstrap_95": [
+          1.0147317326664218,
+          1.0481664880581487
+        ]
+      },
+      "first_foreground_rate": {
+        "ratio": 1.062631047022507,
+        "paired_case_bootstrap_95": [
+          1.0305765892717509,
+          1.100056765176594
+        ]
+      },
+      "last_foreground_rate": {
+        "ratio": 1.0654749073894558,
+        "paired_case_bootstrap_95": [
+          1.0312281463062478,
+          1.1066054765817568
+        ]
+      }
+    },
+    "telemetry_vs_shared": {
+      "foreground_responses_per_second": {
+        "ratio": 1.020145431892637,
+        "paired_case_bootstrap_95": [
+          1.0001943491479985,
+          1.0516018368392206
+        ]
+      },
+      "responses_per_second": {
+        "ratio": 1.0068571161803943,
+        "paired_case_bootstrap_95": [
+          0.9999694295933853,
+          1.0178125087666492
+        ]
+      },
+      "weighted_speedup": {
+        "ratio": 1.0048137062551816,
+        "paired_case_bootstrap_95": [
+          1.0000312150924926,
+          1.0123793784651596
+        ]
+      },
+      "first_foreground_rate": {
+        "ratio": 1.002400069495168,
+        "paired_case_bootstrap_95": [
+          1.0,
+          1.0060109786824654
+        ]
+      },
+      "last_foreground_rate": {
+        "ratio": 1.0261094908982105,
+        "paired_case_bootstrap_95": [
+          1.0,
+          1.0665590547093655
+        ]
+      }
+    },
+    "telemetry_vs_fixed_ways": {
+      "foreground_responses_per_second": {
+        "ratio": 1.0862842666151622,
+        "paired_case_bootstrap_95": [
+          1.0449248281922936,
+          1.13358632300008
+        ]
+      },
+      "responses_per_second": {
+        "ratio": 1.046441557195771,
+        "paired_case_bootstrap_95": [
+          1.023453791732991,
+          1.0721852732418125
+        ]
+      },
+      "weighted_speedup": {
+        "ratio": 1.0350001958213648,
+        "paired_case_bootstrap_95": [
+          1.0179032697350607,
+          1.0534704682717229
+        ]
+      },
+      "first_foreground_rate": {
+        "ratio": 1.0651814353830842,
+        "paired_case_bootstrap_95": [
+          1.0319946378450975,
+          1.10405088102659
+        ]
+      },
+      "last_foreground_rate": {
+        "ratio": 1.0932939147862126,
+        "paired_case_bootstrap_95": [
+          1.0459798957342603,
+          1.1494007719933867
+        ]
+      }
+    },
+    "fixed_ways_vs_shared": {
+      "foreground_responses_per_second": {
+        "ratio": 0.9391146159848083,
+        "paired_case_bootstrap_95": [
+          0.9049638569844597,
+          0.9696825092197393
+        ]
+      },
+      "responses_per_second": {
+        "ratio": 0.9621723346677343,
+        "paired_case_bootstrap_95": [
+          0.9392600201042389,
+          0.9829395976733432
+        ]
+      },
+      "weighted_speedup": {
+        "ratio": 0.9708343151160204,
+        "paired_case_bootstrap_95": [
+          0.954046910862157,
+          0.9854821405582497
+        ]
+      },
+      "first_foreground_rate": {
+        "ratio": 0.9410604017283334,
+        "paired_case_bootstrap_95": [
+          0.9090439981523528,
+          0.9703305998078839
+        ]
+      },
+      "last_foreground_rate": {
+        "ratio": 0.9385486162692677,
+        "paired_case_bootstrap_95": [
+          0.9036644234663872,
+          0.9697175194275838
+        ]
+      }
+    },
+    "fixed_ways_vs_telemetry": {
+      "foreground_responses_per_second": {
+        "ratio": 0.9205693488648031,
+        "paired_case_bootstrap_95": [
+          0.8821560208677608,
+          0.9570066415876758
+        ]
+      },
+      "responses_per_second": {
+        "ratio": 0.9556195404545822,
+        "paired_case_bootstrap_95": [
+          0.9326746272085663,
+          0.9770836828085538
+        ]
+      },
+      "weighted_speedup": {
+        "ratio": 0.9661833920779223,
+        "paired_case_bootstrap_95": [
+          0.9492435053169807,
+          0.9824116197810375
+        ]
+      },
+      "first_foreground_rate": {
+        "ratio": 0.938807199207671,
+        "paired_case_bootstrap_95": [
+          0.9057553573924658,
+          0.9689972828619495
+        ]
+      },
+      "last_foreground_rate": {
+        "ratio": 0.9146671233375925,
+        "paired_case_bootstrap_95": [
+          0.8700185585233565,
+          0.956041319798548
+        ]
+      }
+    },
+    "joint_vs_shared": {
+      "foreground_responses_per_second": {
+        "ratio": 0.9399987344379431,
+        "paired_case_bootstrap_95": [
+          0.9055228763949993,
+          0.9750637786572601
+        ]
+      },
+      "responses_per_second": {
+        "ratio": 0.9586791111916052,
+        "paired_case_bootstrap_95": [
+          0.9383501018563171,
+          0.9775819305656263
+        ]
+      },
+      "weighted_speedup": {
+        "ratio": 0.9648404429657078,
+        "paired_case_bootstrap_95": [
+          0.9493151190501842,
+          0.9794936691951568
+        ]
+      },
+      "first_foreground_rate": {
+        "ratio": 0.9276202216173278,
+        "paired_case_bootstrap_95": [
+          0.8963826827273547,
+          0.9582615071553742
+        ]
+      },
+      "last_foreground_rate": {
+        "ratio": 0.9472204772101548,
+        "paired_case_bootstrap_95": [
+          0.9111886833162447,
+          0.9846388219497877
+        ]
+      }
+    },
+    "joint_vs_telemetry": {
+      "foreground_responses_per_second": {
+        "ratio": 0.9214360080934727,
+        "paired_case_bootstrap_95": [
+          0.8895694670236133,
+          0.9518274417474083
+        ]
+      },
+      "responses_per_second": {
+        "ratio": 0.9521501072847786,
+        "paired_case_bootstrap_95": [
+          0.931192094400746,
+          0.9715201786671157
+        ]
+      },
+      "weighted_speedup": {
+        "ratio": 0.960218234444224,
+        "paired_case_bootstrap_95": [
+          0.9436708775545544,
+          0.9755235698519973
+        ]
+      },
+      "first_foreground_rate": {
+        "ratio": 0.9253991992284069,
+        "paired_case_bootstrap_95": [
+          0.8930717403274785,
+          0.9569746351408237
+        ]
+      },
+      "last_foreground_rate": {
+        "ratio": 0.9231183276367517,
+        "paired_case_bootstrap_95": [
+          0.8889299183031072,
+          0.9551447230204957
+        ]
+      }
+    },
+    "joint_vs_fixed_ways": {
+      "foreground_responses_per_second": {
+        "ratio": 1.0009414382846205,
+        "paired_case_bootstrap_95": [
+          0.9695973376373297,
+          1.0323596895130647
+        ]
+      },
+      "responses_per_second": {
+        "ratio": 0.996369440951204,
+        "paired_case_bootstrap_95": [
+          0.9789294594881204,
+          1.014098288336089
+        ]
+      },
+      "weighted_speedup": {
+        "ratio": 0.9938260606810171,
+        "paired_case_bootstrap_95": [
+          0.9806590249763045,
+          1.0062568510002927
+        ]
+      },
+      "first_foreground_rate": {
+        "ratio": 0.9857180473364711,
+        "paired_case_bootstrap_95": [
+          0.9623953210042674,
+          1.0066136196609268
+        ]
+      },
+      "last_foreground_rate": {
+        "ratio": 1.009239650232886,
+        "paired_case_bootstrap_95": [
+          0.9736050464628317,
+          1.0473525538716704
+        ]
+      }
+    }
+  },
+  "telemetry_times_ways_interaction": {
+    "foreground_responses_per_second": {
+      "ratio": 0.9811752393260361,
+      "paired_case_bootstrap_95": [
+        0.9513291984370077,
+        1.0111935858882168
+      ]
+    },
+    "responses_per_second": {
+      "ratio": 0.9895837502058125,
+      "paired_case_bootstrap_95": [
+        0.9698920411633463,
+        1.0095126740106362
+      ]
+    },
+    "weighted_speedup": {
+      "ratio": 0.9890649923406059,
+      "paired_case_bootstrap_95": [
+        0.9738410350561719,
+        1.0038294090456812
+      ]
+    }
+  },
+  "p95_slowdown_relative_to_solo": {
+    "shared": 1.0126425822854392,
+    "telemetry": 1.0128392026749022,
+    "fixed_ways": 1.37248867974423,
+    "joint": 1.3375774774102012
+  },
+  "p95_joint_to_shared_ratio_bootstrap_95": [
+    1.049879323125664,
+    1.3363002323451372
+  ],
+  "joint_control_fraction": {
+    "median": 0.0035590277777777777,
+    "p95": 0.004173611111111111,
+    "max_epoch": 0.0065625,
+    "modeled_cycles": {
+      "sample": 100,
+      "decide": 200,
+      "limit": 80,
+      "mask": 250
+    },
+    "controller_host_wall_fraction_median": 0.0004474817899334042
+  },
+  "transition_adaptation": {
+    "scenarios_with_joint_way_update_after_transition_observation": 34,
+    "scenarios_with_joint_limit_update_after_transition_observation": 8,
+    "by_transition": {
+      "background_to_hot": {
+        "ratio": 0.9289779202893534,
+        "paired_case_bootstrap_95": [
+          0.8766541976809974,
+          0.9822463861476762
+        ]
+      },
+      "background_to_stream": {
+        "ratio": 1.0174457467295726,
+        "paired_case_bootstrap_95": [
+          0.9621744694151565,
+          1.0805080070763469
+        ]
+      },
+      "foreground_to_hot": {
+        "ratio": 0.8260665990103755,
+        "paired_case_bootstrap_95": [
+          0.7686195794515616,
+          0.8880426072293636
+        ]
+      },
+      "foreground_to_stream": {
+        "ratio": 0.9999478723675078,
+        "paired_case_bootstrap_95": [
+          0.9996644634763866,
+          1.0001908869714686
+        ]
+      }
+    }
+  },
+  "scope": "Synthetic memory clients in gem5 classic timing model. Slowdown equals matched solo rate divided by mixed rate."
+}

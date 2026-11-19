@@ -1,0 +1,8 @@
+{
+  "derived/figures/gem5_ablation.pdf": "af044332dc2f1c4f8aee95cb4bf3a84676d6b6cb234bf5ad57278fb51d955530",
+  "derived/figures/gem5_ablation.png": "09d90df1d7ddeba1a7ae16468f9671614d825bc50af2b4f39ae011f21460f7b8",
+  "derived/scenario_rows.csv": "8eb48597cd198701dc9478c3148465cfcb629d9ea5e12491044bcf855455fae6",
+  "derived/summary.json": "91c1d54caad7b3ad189e0476cbfcc989ab102fa4456d92b975b1d8915a099725",
+  "protocol.json": "deca599aaa640ef49a1f1839b69be8b04db1f24f4b3997347a4715294085947c",
+  "README.md": "02a3c44cca24e1fc233707172fdbe20cbc7b0bfbfc4321c89d7b104d5ea8371f"
+}

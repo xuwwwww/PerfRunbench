@@ -1,0 +1,1622 @@
+{
+  "contrasts": [
+    {
+      "contrast": "same_compute minus other_compute",
+      "estimate": {
+        "descriptive_paired_bootstrap_95": [
+          0.4405441673488515,
+          0.47258680310819434
+        ],
+        "mean": 0.45224108277090813,
+        "median": 0.4435922778556785,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "feature": "queue_fraction",
+      "threads": 8
+    },
+    {
+      "contrast": "same_compute minus other_compute",
+      "estimate": {
+        "descriptive_paired_bootstrap_95": [
+          0.03686207992792448,
+          0.052791035333890055
+        ],
+        "mean": 0.04291003548770902,
+        "median": 0.03907699120131253,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "feature": "futex_sleep_fraction",
+      "threads": 8
+    },
+    {
+      "contrast": "same_compute minus other_compute",
+      "estimate": null,
+      "feature": "l2_refills_per_ki",
+      "threads": 8
+    },
+    {
+      "contrast": "same_compute minus other_compute",
+      "estimate": null,
+      "feature": "memory_stall_cycles_fraction",
+      "threads": 8
+    },
+    {
+      "contrast": "same_compute minus other_compute",
+      "estimate": {
+        "descriptive_paired_bootstrap_95": [
+          12.213204902000001,
+          17.792129436000003
+        ],
+        "mean": 14.102257346333335,
+        "median": 12.301437701,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "feature": "kernel_seconds",
+      "threads": 8
+    },
+    {
+      "contrast": "other_cache minus other_compute",
+      "estimate": {
+        "descriptive_paired_bootstrap_95": [
+          -0.006274569548352371,
+          0.0025265975123734685
+        ],
+        "mean": -0.0024785701030865894,
+        "median": -0.003687738273280866,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "feature": "queue_fraction",
+      "threads": 8
+    },
+    {
+      "contrast": "other_cache minus other_compute",
+      "estimate": {
+        "descriptive_paired_bootstrap_95": [
+          -0.0034476918976671517,
+          -0.0008861050217294775
+        ],
+        "mean": -0.002553900226739713,
+        "median": -0.0033279037608225093,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "feature": "futex_sleep_fraction",
+      "threads": 8
+    },
+    {
+      "contrast": "other_cache minus other_compute",
+      "estimate": null,
+      "feature": "l2_refills_per_ki",
+      "threads": 8
+    },
+    {
+      "contrast": "other_cache minus other_compute",
+      "estimate": null,
+      "feature": "memory_stall_cycles_fraction",
+      "threads": 8
+    },
+    {
+      "contrast": "other_cache minus other_compute",
+      "estimate": {
+        "descriptive_paired_bootstrap_95": [
+          -0.09830362900000011,
+          0.0876104790000003
+        ],
+        "mean": 0.006074225333332943,
+        "median": 0.028915825999998646,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "feature": "kernel_seconds",
+      "threads": 8
+    },
+    {
+      "contrast": "other_stream minus other_compute",
+      "estimate": {
+        "descriptive_paired_bootstrap_95": [
+          -0.004689286914190141,
+          8.538302265215236e-06
+        ],
+        "mean": -0.0018948797648300625,
+        "median": -0.0010038906825652616,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "feature": "queue_fraction",
+      "threads": 8
+    },
+    {
+      "contrast": "other_stream minus other_compute",
+      "estimate": {
+        "descriptive_paired_bootstrap_95": [
+          -0.002388125767143909,
+          0.001005304882242583
+        ],
+        "mean": -0.0005627673374478068,
+        "median": -0.0003054811274420949,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "feature": "futex_sleep_fraction",
+      "threads": 8
+    },
+    {
+      "contrast": "other_stream minus other_compute",
+      "estimate": null,
+      "feature": "l2_refills_per_ki",
+      "threads": 8
+    },
+    {
+      "contrast": "other_stream minus other_compute",
+      "estimate": null,
+      "feature": "memory_stall_cycles_fraction",
+      "threads": 8
+    },
+    {
+      "contrast": "other_stream minus other_compute",
+      "estimate": {
+        "descriptive_paired_bootstrap_95": [
+          0.6532464820000001,
+          0.8181632329999999
+        ],
+        "mean": 0.7502269619999998,
+        "median": 0.7792711709999995,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "feature": "kernel_seconds",
+      "threads": 8
+    },
+    {
+      "contrast": "same_compute minus other_compute",
+      "estimate": {
+        "descriptive_paired_bootstrap_95": [
+          0.25066986382978634,
+          0.2524442628486106
+        ],
+        "mean": 0.25134418917574425,
+        "median": 0.25091844084883574,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "feature": "queue_fraction",
+      "threads": 16
+    },
+    {
+      "contrast": "same_compute minus other_compute",
+      "estimate": {
+        "descriptive_paired_bootstrap_95": [
+          0.038333619925867674,
+          0.042272806724478085
+        ],
+        "mean": 0.04074224641957488,
+        "median": 0.04162031260837887,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "feature": "futex_sleep_fraction",
+      "threads": 16
+    },
+    {
+      "contrast": "same_compute minus other_compute",
+      "estimate": null,
+      "feature": "l2_refills_per_ki",
+      "threads": 16
+    },
+    {
+      "contrast": "same_compute minus other_compute",
+      "estimate": null,
+      "feature": "memory_stall_cycles_fraction",
+      "threads": 16
+    },
+    {
+      "contrast": "same_compute minus other_compute",
+      "estimate": {
+        "descriptive_paired_bootstrap_95": [
+          18.170576439,
+          18.250640607
+        ],
+        "mean": 18.2050016,
+        "median": 18.193787754,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "feature": "kernel_seconds",
+      "threads": 16
+    },
+    {
+      "contrast": "other_cache minus other_compute",
+      "estimate": {
+        "descriptive_paired_bootstrap_95": [
+          -0.0007591401864830427,
+          0.0012239507203232747
+        ],
+        "mean": 9.850760889843861e-05,
+        "median": -0.00016928770714491614,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "feature": "queue_fraction",
+      "threads": 16
+    },
+    {
+      "contrast": "other_cache minus other_compute",
+      "estimate": {
+        "descriptive_paired_bootstrap_95": [
+          0.0006373400981802835,
+          0.0018058024112256044
+        ],
+        "mean": 0.0011005574562663971,
+        "median": 0.0008585298593933033,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "feature": "futex_sleep_fraction",
+      "threads": 16
+    },
+    {
+      "contrast": "other_cache minus other_compute",
+      "estimate": null,
+      "feature": "l2_refills_per_ki",
+      "threads": 16
+    },
+    {
+      "contrast": "other_cache minus other_compute",
+      "estimate": null,
+      "feature": "memory_stall_cycles_fraction",
+      "threads": 16
+    },
+    {
+      "contrast": "other_cache minus other_compute",
+      "estimate": {
+        "descriptive_paired_bootstrap_95": [
+          -0.018072601000000077,
+          0.05911986600000141
+        ],
+        "mean": 0.01687729100000072,
+        "median": 0.009584608000000827,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "feature": "kernel_seconds",
+      "threads": 16
+    },
+    {
+      "contrast": "other_stream minus other_compute",
+      "estimate": {
+        "descriptive_paired_bootstrap_95": [
+          -0.00016928141844224642,
+          0.0028962413911697293
+        ],
+        "mean": 0.0010369372718391223,
+        "median": 0.00038385184278988405,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "feature": "queue_fraction",
+      "threads": 16
+    },
+    {
+      "contrast": "other_stream minus other_compute",
+      "estimate": {
+        "descriptive_paired_bootstrap_95": [
+          0.0008325292360525649,
+          0.0032751617744234685
+        ],
+        "mean": 0.0022238988603643186,
+        "median": 0.002564005570616923,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "feature": "futex_sleep_fraction",
+      "threads": 16
+    },
+    {
+      "contrast": "other_stream minus other_compute",
+      "estimate": null,
+      "feature": "l2_refills_per_ki",
+      "threads": 16
+    },
+    {
+      "contrast": "other_stream minus other_compute",
+      "estimate": null,
+      "feature": "memory_stall_cycles_fraction",
+      "threads": 16
+    },
+    {
+      "contrast": "other_stream minus other_compute",
+      "estimate": {
+        "descriptive_paired_bootstrap_95": [
+          0.6885323120000013,
+          0.7472163130000009
+        ],
+        "mean": 0.7212260446666677,
+        "median": 0.7279295090000009,
+        "pairs": 3,
+        "resampling_unit": "paired_block_contrast"
+      },
+      "feature": "kernel_seconds",
+      "threads": 16
+    }
+  ],
+  "diagnostics": [
+    {
+      "background": "other_compute",
+      "block": 0,
+      "cpu_fraction": 0.4366757817685428,
+      "futex_sleep_fraction": 0.1339038907007304,
+      "kernel_seconds": 12.496057807,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.4958114035152021,
+      "threads": 16,
+      "trace_status": "ok"
+    },
+    {
+      "background": "same_compute",
+      "block": 0,
+      "cpu_fraction": 0.3981388096318802,
+      "futex_sleep_fraction": 0.14608789382839557,
+      "kernel_seconds": 31.128932072,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.5337473180736599,
+      "threads": 8,
+      "trace_status": "ok"
+    },
+    {
+      "background": "other_stream",
+      "block": 0,
+      "cpu_fraction": 0.4328820419770915,
+      "futex_sleep_fraction": 0.1364678962713473,
+      "kernel_seconds": 13.223987316,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.4987076449063718,
+      "threads": 16,
+      "trace_status": "ok"
+    },
+    {
+      "background": "idle",
+      "block": 0,
+      "cpu_fraction": 0.9842265058948134,
+      "futex_sleep_fraction": 0.01571740500990372,
+      "kernel_seconds": 10.73906607,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 5.698474764087555e-05,
+      "threads": 8,
+      "trace_status": "ok"
+    },
+    {
+      "background": "other_compute",
+      "block": 0,
+      "cpu_fraction": 0.851248710450213,
+      "futex_sleep_fraction": 0.09329685849450552,
+      "kernel_seconds": 13.336802636,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.061160514965465616,
+      "threads": 8,
+      "trace_status": "ok"
+    },
+    {
+      "background": "other_cache",
+      "block": 0,
+      "cpu_fraction": 0.43638939488965406,
+      "futex_sleep_fraction": 0.1347624205601237,
+      "kernel_seconds": 12.477985206,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.49564211580805717,
+      "threads": 16,
+      "trace_status": "ok"
+    },
+    {
+      "background": "other_stream",
+      "block": 0,
+      "cpu_fraction": 0.8544034054684525,
+      "futex_sleep_fraction": 0.09090873272736161,
+      "kernel_seconds": 13.990049118,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.060156624282900355,
+      "threads": 8,
+      "trace_status": "ok"
+    },
+    {
+      "background": "other_cache",
+      "block": 0,
+      "cpu_fraction": 0.8554275724333366,
+      "futex_sleep_fraction": 0.09241075347277604,
+      "kernel_seconds": 13.238499007,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.05747277669218475,
+      "threads": 8,
+      "trace_status": "ok"
+    },
+    {
+      "background": "same_compute",
+      "block": 0,
+      "cpu_fraction": 0.20755711003711297,
+      "futex_sleep_fraction": 0.17552420330910926,
+      "kernel_seconds": 30.689845561,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.7482556663638127,
+      "threads": 16,
+      "trace_status": "ok"
+    },
+    {
+      "background": "idle",
+      "block": 0,
+      "cpu_fraction": 0.46622356163374956,
+      "futex_sleep_fraction": 0.11246755355252872,
+      "kernel_seconds": 11.621122096,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.47469688178736,
+      "threads": 16,
+      "trace_status": "ok"
+    },
+    {
+      "background": "other_compute",
+      "block": 1,
+      "cpu_fraction": 0.8537443381613234,
+      "futex_sleep_fraction": 0.09084587986338671,
+      "kernel_seconds": 13.039528359,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.0609465224300625,
+      "threads": 8,
+      "trace_status": "ok"
+    },
+    {
+      "background": "other_stream",
+      "block": 1,
+      "cpu_fraction": 0.4332853254329418,
+      "futex_sleep_fraction": 0.1368245724851333,
+      "kernel_seconds": 13.249609143,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.4980332947146144,
+      "threads": 16,
+      "trace_status": "ok"
+    },
+    {
+      "background": "other_cache",
+      "block": 1,
+      "cpu_fraction": 0.43207243964178993,
+      "futex_sleep_fraction": 0.13779784566030634,
+      "kernel_seconds": 12.511977438,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.4988733935921478,
+      "threads": 16,
+      "trace_status": "ok"
+    },
+    {
+      "background": "other_compute",
+      "block": 1,
+      "cpu_fraction": 0.4340348784370009,
+      "futex_sleep_fraction": 0.13599204324908074,
+      "kernel_seconds": 12.50239283,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.4976494428718245,
+      "threads": 16,
+      "trace_status": "ok"
+    },
+    {
+      "background": "same_compute",
+      "block": 1,
+      "cpu_fraction": 0.43484570327577726,
+      "futex_sleep_fraction": 0.1277079597913112,
+      "kernel_seconds": 25.34096606,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.501490689778914,
+      "threads": 8,
+      "trace_status": "ok"
+    },
+    {
+      "background": "idle",
+      "block": 1,
+      "cpu_fraction": 0.9831557342039832,
+      "futex_sleep_fraction": 0.01585662333685339,
+      "kernel_seconds": 10.73901488,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.0010035554600917377,
+      "threads": 8,
+      "trace_status": "ok"
+    },
+    {
+      "background": "other_cache",
+      "block": 1,
+      "cpu_fraction": 0.8625948496815077,
+      "futex_sleep_fraction": 0.0875179761025642,
+      "kernel_seconds": 13.127138838,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.05467195288171013,
+      "threads": 8,
+      "trace_status": "ok"
+    },
+    {
+      "background": "same_compute",
+      "block": 1,
+      "cpu_fraction": 0.20780628953081662,
+      "futex_sleep_fraction": 0.1743256631749484,
+      "kernel_seconds": 30.672969269,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.7483193067016108,
+      "threads": 16,
+      "trace_status": "ok"
+    },
+    {
+      "background": "other_stream",
+      "block": 1,
+      "cpu_fraction": 0.8582959182835721,
+      "futex_sleep_fraction": 0.09054039873594462,
+      "kernel_seconds": 13.81879953,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.05625723551587236,
+      "threads": 8,
+      "trace_status": "ok"
+    },
+    {
+      "background": "idle",
+      "block": 1,
+      "cpu_fraction": 0.46529284882685834,
+      "futex_sleep_fraction": 0.11286835438032987,
+      "kernel_seconds": 11.633619566,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.47550867887048853,
+      "threads": 16,
+      "trace_status": "ok"
+    },
+    {
+      "background": "same_compute",
+      "block": 2,
+      "cpu_fraction": 0.4339851464896467,
+      "futex_sleep_fraction": 0.12896913236572263,
+      "kernel_seconds": 25.357944323,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.5017568692274342,
+      "threads": 8,
+      "trace_status": "ok"
+    },
+    {
+      "background": "other_cache",
+      "block": 2,
+      "cpu_fraction": 0.43609994985588035,
+      "futex_sleep_fraction": 0.13408152938532775,
+      "kernel_seconds": 12.483410725,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.4963729673691857,
+      "threads": 16,
+      "trace_status": "ok"
+    },
+    {
+      "background": "other_stream",
+      "block": 2,
+      "cpu_fraction": 0.4342622578924085,
+      "futex_sleep_fraction": 0.13671935106157093,
+      "kernel_seconds": 13.112823171,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.4969628261372265,
+      "threads": 16,
+      "trace_status": "ok"
+    },
+    {
+      "background": "idle",
+      "block": 2,
+      "cpu_fraction": 0.9836828900753614,
+      "futex_sleep_fraction": 0.016294147759860763,
+      "kernel_seconds": 10.740244051,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 2.3342511102835728e-05,
+      "threads": 8,
+      "trace_status": "ok"
+    },
+    {
+      "background": "idle",
+      "block": 2,
+      "cpu_fraction": 0.4665359101771279,
+      "futex_sleep_fraction": 0.11209659463009661,
+      "kernel_seconds": 11.612553421,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.4745645670963864,
+      "threads": 16,
+      "trace_status": "ok"
+    },
+    {
+      "background": "other_compute",
+      "block": 2,
+      "cpu_fraction": 0.435763094218561,
+      "futex_sleep_fraction": 0.13344418928714746,
+      "kernel_seconds": 12.424290859,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.4971321075556687,
+      "threads": 16,
+      "trace_status": "ok"
+    },
+    {
+      "background": "same_compute",
+      "block": 2,
+      "cpu_fraction": 0.2076776508143586,
+      "futex_sleep_fraction": 0.17571699601162555,
+      "kernel_seconds": 30.674931466,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.7480505484045045,
+      "threads": 16,
+      "trace_status": "ok"
+    },
+    {
+      "background": "other_cache",
+      "block": 2,
+      "cpu_fraction": 0.8581107782475603,
+      "futex_sleep_fraction": 0.08644444926674295,
+      "kernel_seconds": 13.173655247,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.06069118888412919,
+      "threads": 8,
+      "trace_status": "ok"
+    },
+    {
+      "background": "other_stream",
+      "block": 2,
+      "cpu_fraction": 0.8562172131952356,
+      "futex_sleep_fraction": 0.09089744604665269,
+      "kernel_seconds": 13.962902654,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.05817312967402093,
+      "threads": 8,
+      "trace_status": "ok"
+    },
+    {
+      "background": "other_compute",
+      "block": 2,
+      "cpu_fraction": 0.8571718071221943,
+      "futex_sleep_fraction": 0.0898921411644101,
+      "kernel_seconds": 13.144739421,
+      "l2_refills_per_ki": null,
+      "memory_stall_cycles_fraction": null,
+      "queue_fraction": 0.05816459137175572,
+      "threads": 8,
+      "trace_status": "ok"
+    }
+  ],
+  "invalid": [
+    {
+      "background": "idle",
+      "block": 0,
+      "kind": "overhead",
+      "mode": "combined",
+      "shape": [
+        64,
+        16
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 0,
+      "kind": "overhead",
+      "mode": "counters",
+      "shape": [
+        64,
+        16
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 0,
+      "kind": "overhead",
+      "mode": "counters",
+      "shape": [
+        512,
+        16
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 0,
+      "kind": "overhead",
+      "mode": "counters",
+      "shape": [
+        128,
+        64
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 0,
+      "kind": "overhead",
+      "mode": "combined",
+      "shape": [
+        512,
+        16
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 0,
+      "kind": "overhead",
+      "mode": "combined",
+      "shape": [
+        128,
+        64
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 1,
+      "kind": "overhead",
+      "mode": "combined",
+      "shape": [
+        64,
+        16
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 1,
+      "kind": "overhead",
+      "mode": "counters",
+      "shape": [
+        512,
+        16
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 1,
+      "kind": "overhead",
+      "mode": "counters",
+      "shape": [
+        64,
+        16
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 1,
+      "kind": "overhead",
+      "mode": "combined",
+      "shape": [
+        512,
+        16
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 1,
+      "kind": "overhead",
+      "mode": "counters",
+      "shape": [
+        128,
+        64
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 1,
+      "kind": "overhead",
+      "mode": "combined",
+      "shape": [
+        128,
+        64
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 2,
+      "kind": "overhead",
+      "mode": "combined",
+      "shape": [
+        64,
+        16
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 2,
+      "kind": "overhead",
+      "mode": "combined",
+      "shape": [
+        128,
+        64
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 2,
+      "kind": "overhead",
+      "mode": "counters",
+      "shape": [
+        512,
+        16
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 2,
+      "kind": "overhead",
+      "mode": "counters",
+      "shape": [
+        128,
+        64
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 2,
+      "kind": "overhead",
+      "mode": "combined",
+      "shape": [
+        512,
+        16
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 2,
+      "kind": "overhead",
+      "mode": "counters",
+      "shape": [
+        64,
+        16
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 3,
+      "kind": "overhead",
+      "mode": "counters",
+      "shape": [
+        512,
+        16
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 3,
+      "kind": "overhead",
+      "mode": "combined",
+      "shape": [
+        64,
+        16
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 3,
+      "kind": "overhead",
+      "mode": "counters",
+      "shape": [
+        128,
+        64
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 3,
+      "kind": "overhead",
+      "mode": "counters",
+      "shape": [
+        64,
+        16
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 3,
+      "kind": "overhead",
+      "mode": "combined",
+      "shape": [
+        512,
+        16
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 3,
+      "kind": "overhead",
+      "mode": "combined",
+      "shape": [
+        128,
+        64
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 4,
+      "kind": "overhead",
+      "mode": "counters",
+      "shape": [
+        512,
+        16
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 4,
+      "kind": "overhead",
+      "mode": "counters",
+      "shape": [
+        64,
+        16
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 4,
+      "kind": "overhead",
+      "mode": "combined",
+      "shape": [
+        512,
+        16
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 4,
+      "kind": "overhead",
+      "mode": "combined",
+      "shape": [
+        128,
+        64
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 4,
+      "kind": "overhead",
+      "mode": "counters",
+      "shape": [
+        128,
+        64
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    },
+    {
+      "background": "idle",
+      "block": 4,
+      "kind": "overhead",
+      "mode": "combined",
+      "shape": [
+        64,
+        16
+      ],
+      "status": "unsupported_counters",
+      "threads": 8
+    }
+  ],
+  "limits": [
+    "Intervals describe a finite paired sequence on one host",
+    "Diagnostic queue fraction uses CPU plus runnable-wait intervals. Futex-sleep fraction uses CPU plus wait plus observed futex-sleep intervals.",
+    "PMU whole-call intervals and benchmark kernel intervals differ",
+    "Generic misses are not shared-LLC misses; memory stalls are not exclusive DRAM attribution",
+    "No cache allocation or CPU-service-matched causal rescue is established"
+  ],
+  "overhead": {
+    "combined": {
+      "full_call_vs_bare_percent": null,
+      "full_call_vs_framework_off_percent": null,
+      "kernel_vs_bare_percent": null
+    },
+    "counters": {
+      "full_call_vs_bare_percent": null,
+      "full_call_vs_framework_off_percent": null,
+      "kernel_vs_bare_percent": null
+    },
+    "off": {
+      "full_call_vs_bare_percent": {
+        "descriptive_paired_bootstrap_95": [
+          0.3817991137942567,
+          0.573357274716019
+        ],
+        "mean": 0.48155648343849816,
+        "median": 0.3809737867208618,
+        "pairs": 15,
+        "resampling_unit": "block"
+      },
+      "full_call_vs_framework_off_percent": {
+        "descriptive_paired_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "median": 0.0,
+        "pairs": 15,
+        "resampling_unit": "block"
+      },
+      "kernel_vs_bare_percent": {
+        "descriptive_paired_bootstrap_95": [
+          -0.5349437391237855,
+          -0.3079184204538203
+        ],
+        "mean": -0.42218566401893254,
+        "median": -0.36370199990076735,
+        "pairs": 15,
+        "resampling_unit": "block"
+      }
+    },
+    "trace": {
+      "full_call_vs_bare_percent": {
+        "descriptive_paired_bootstrap_95": [
+          17.609105759992808,
+          20.889410205551886
+        ],
+        "mean": 19.24698595619389,
+        "median": 17.023423050321497,
+        "pairs": 15,
+        "resampling_unit": "block"
+      },
+      "full_call_vs_framework_off_percent": {
+        "descriptive_paired_bootstrap_95": [
+          17.04037292868999,
+          20.295665243319316
+        ],
+        "mean": 18.66801908600465,
+        "median": 15.95562297446751,
+        "pairs": 15,
+        "resampling_unit": "block"
+      },
+      "kernel_vs_bare_percent": {
+        "descriptive_paired_bootstrap_95": [
+          -0.12349924696593757,
+          0.03839559600422963
+        ],
+        "mean": -0.04781625968996339,
+        "median": -0.07871115514880289,
+        "pairs": 15,
+        "resampling_unit": "block"
+      }
+    }
+  },
+  "scope": "Single C7g, one Qwen model, fifteen overhead pairs/mode and three diagnostic blocks",
+  "signal_issues": [
+    {
+      "block": 0,
+      "kind": "overhead",
+      "mode": "combined",
+      "reason": "trace_quality",
+      "status": null
+    },
+    {
+      "block": 0,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "combined"
+    },
+    {
+      "block": 0,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "counters"
+    },
+    {
+      "block": 0,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "counters"
+    },
+    {
+      "block": 0,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "counters"
+    },
+    {
+      "block": 0,
+      "kind": "overhead",
+      "mode": "combined",
+      "reason": "trace_quality",
+      "status": null
+    },
+    {
+      "block": 0,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "combined"
+    },
+    {
+      "block": 0,
+      "kind": "overhead",
+      "mode": "combined",
+      "reason": "trace_quality",
+      "status": null
+    },
+    {
+      "block": 0,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "combined"
+    },
+    {
+      "block": 1,
+      "kind": "overhead",
+      "mode": "combined",
+      "reason": "trace_quality",
+      "status": null
+    },
+    {
+      "block": 1,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "combined"
+    },
+    {
+      "block": 1,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "counters"
+    },
+    {
+      "block": 1,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "counters"
+    },
+    {
+      "block": 1,
+      "kind": "overhead",
+      "mode": "combined",
+      "reason": "trace_quality",
+      "status": null
+    },
+    {
+      "block": 1,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "combined"
+    },
+    {
+      "block": 1,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "counters"
+    },
+    {
+      "block": 1,
+      "kind": "overhead",
+      "mode": "combined",
+      "reason": "trace_quality",
+      "status": null
+    },
+    {
+      "block": 1,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "combined"
+    },
+    {
+      "block": 2,
+      "kind": "overhead",
+      "mode": "combined",
+      "reason": "trace_quality",
+      "status": null
+    },
+    {
+      "block": 2,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "combined"
+    },
+    {
+      "block": 2,
+      "kind": "overhead",
+      "mode": "combined",
+      "reason": "trace_quality",
+      "status": null
+    },
+    {
+      "block": 2,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "combined"
+    },
+    {
+      "block": 2,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "counters"
+    },
+    {
+      "block": 2,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "counters"
+    },
+    {
+      "block": 2,
+      "kind": "overhead",
+      "mode": "combined",
+      "reason": "trace_quality",
+      "status": null
+    },
+    {
+      "block": 2,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "combined"
+    },
+    {
+      "block": 2,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "counters"
+    },
+    {
+      "block": 3,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "counters"
+    },
+    {
+      "block": 3,
+      "kind": "overhead",
+      "mode": "combined",
+      "reason": "trace_quality",
+      "status": null
+    },
+    {
+      "block": 3,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "combined"
+    },
+    {
+      "block": 3,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "counters"
+    },
+    {
+      "block": 3,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "counters"
+    },
+    {
+      "block": 3,
+      "kind": "overhead",
+      "mode": "combined",
+      "reason": "trace_quality",
+      "status": null
+    },
+    {
+      "block": 3,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "combined"
+    },
+    {
+      "block": 3,
+      "kind": "overhead",
+      "mode": "combined",
+      "reason": "trace_quality",
+      "status": null
+    },
+    {
+      "block": 3,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "combined"
+    },
+    {
+      "block": 4,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "counters"
+    },
+    {
+      "block": 4,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "counters"
+    },
+    {
+      "block": 4,
+      "kind": "overhead",
+      "mode": "combined",
+      "reason": "trace_quality",
+      "status": null
+    },
+    {
+      "block": 4,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "combined"
+    },
+    {
+      "block": 4,
+      "kind": "overhead",
+      "mode": "combined",
+      "reason": "trace_quality",
+      "status": null
+    },
+    {
+      "block": 4,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "combined"
+    },
+    {
+      "block": 4,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "counters"
+    },
+    {
+      "block": 4,
+      "kind": "overhead",
+      "mode": "combined",
+      "reason": "trace_quality",
+      "status": null
+    },
+    {
+      "block": 4,
+      "kind": "overhead",
+      "missing_events": [
+        "cycles:u",
+        "instructions:u",
+        "cache-misses:u",
+        "r17:u",
+        "r4005:u"
+      ],
+      "mode": "combined"
+    }
+  ],
+  "status": "incomplete_or_invalid_observations"
+}

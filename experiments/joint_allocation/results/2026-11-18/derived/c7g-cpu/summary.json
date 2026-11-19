@@ -1,0 +1,124 @@
+{
+  "matched_cells": 108,
+  "planned_cells": 108,
+  "planned_scenarios": 36,
+  "primary": {
+    "cost_scope": "Measured default probe, decision and selected-profile excess full-call cost over useful time (startup, warmup, readback, output and cleanup), plus summed training-cell wall time shared equally over 36 contexts. Excludes global provisioning, initial capability/quality/pilot work, compilation and initial protocol setup. Scoring server startup/cleanup is excluded from gross steady useful rate but charged once in the modeled cold path. Horizons are modeled, not executed future reuse. This is a scoped partial-cost estimate, not all-inclusive deployment overhead.",
+    "fixed_profile_guard_interactions": {
+      "4": {
+        "definition": "(guard_threads4/guard_threads16)/(shared_threads4/shared_threads16)",
+        "descriptive_hierarchical_scenario_repeat_bootstrap_95": [
+          0.7611144432255286,
+          0.9943746365870003
+        ],
+        "ratio": 0.8687109556524218
+      },
+      "8": {
+        "definition": "(guard_threads8/guard_threads16)/(shared_threads8/shared_threads16)",
+        "descriptive_hierarchical_scenario_repeat_bootstrap_95": [
+          0.8111905095208963,
+          1.0683750010143829
+        ],
+        "ratio": 0.9315065751937998
+      }
+    },
+    "guard_tuning_multiplicative_interaction": {
+      "definition": "(tuned_guard/threads16_guard)/(tuned_shared/threads16_shared)",
+      "descriptive_hierarchical_scenario_repeat_bootstrap_95": [
+        0.8040391546617668,
+        1.0206702250070623
+      ],
+      "descriptive_scenario_bootstrap_95": [
+        0.8051056584413577,
+        1.024695481228849
+      ],
+      "ratio": 0.9052449557670523
+    },
+    "median_observed_best_regret_fraction": 0.0,
+    "modeled_cold_cost_reuse": [
+      {
+        "declared_future_windows": 1,
+        "modeled_geometric_speedup_vs_capacity": 0.1275668815528219
+      },
+      {
+        "declared_future_windows": 10,
+        "modeled_geometric_speedup_vs_capacity": 0.6177777416538907
+      },
+      {
+        "declared_future_windows": 100,
+        "modeled_geometric_speedup_vs_capacity": 1.0476737948462667
+      },
+      {
+        "declared_future_windows": 1000,
+        "modeled_geometric_speedup_vs_capacity": 1.132081723346168
+      }
+    ],
+    "queue_probe_ablation": {
+      "changed_decisions": 0,
+      "descriptive_hierarchical_scenario_repeat_bootstrap_95": [
+        1.0,
+        1.0
+      ],
+      "geometric_gross_rate_ratio": 1.0,
+      "scope": "Post hoc replay without the queue feature, using the same frozen examples and measured scoring runs. Excludes probe cost.",
+      "total_decisions": 108
+    },
+    "selected_thread_counts": {
+      "16": 9,
+      "4": 0,
+      "8": 99
+    },
+    "selector_vs_capacity_scenarios": {
+      "faster": 10,
+      "slower": 5,
+      "tied": 21
+    },
+    "static_profile_threads_from_training": 8,
+    "summed_training_cell_seconds": 1387.982137338,
+    "vs_capacity": {
+      "descriptive_hierarchical_scenario_repeat_bootstrap_95": [
+        1.0483338793177752,
+        1.2507814366339949
+      ],
+      "descriptive_scenario_bootstrap_95": [
+        1.0536909508505783,
+        1.2526522656897714
+      ],
+      "geometric_speedup": 1.1424718760500767
+    },
+    "vs_fixed16": {
+      "descriptive_hierarchical_scenario_repeat_bootstrap_95": [
+        1.1469567417428694,
+        1.3459980278157018
+      ],
+      "descriptive_scenario_bootstrap_95": [
+        1.1507289156579086,
+        1.3483098476226694
+      ],
+      "geometric_speedup": 1.2418641573233054
+    },
+    "vs_static": {
+      "descriptive_hierarchical_scenario_repeat_bootstrap_95": [
+        0.9975799946235897,
+        1.0386670914575689
+      ],
+      "descriptive_scenario_bootstrap_95": [
+        0.9982209887965683,
+        1.038479088478453
+      ],
+      "geometric_speedup": 1.014401553503802
+    },
+    "worst_background_slowdown": {
+      "capacity_rule": {
+        "case_id": "heldout-guard-llc_capacity-w16-p128-n64",
+        "fraction": 1.1966508051176965
+      },
+      "selector": {
+        "case_id": "heldout-guard-llc_capacity-w16-p128-n64",
+        "fraction": 1.1966508051176965
+      }
+    }
+  },
+  "scope": "36 resource/input configurations of one public model on one C7g host",
+  "status": "complete"
+}

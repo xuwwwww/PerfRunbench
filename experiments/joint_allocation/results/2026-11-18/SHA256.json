@@ -1,0 +1,12 @@
+{
+  "derived/c7g-capacity/summary.json": "aa37413c654d29a02daa8e05a97ff2073e6b3118697fd7ad02de3a57ef96b8b1",
+  "derived/c7g-cpu/figures/guard_tuning.pdf": "46fdf5c9fd36ba4ec7de03d309e2c0b27156d4323030f207390016dd4fecf45c",
+  "derived/c7g-cpu/figures/heldout_selector.pdf": "342858dd114e83d0a4fb1213296749c3c7efc57ee92d9350c889be133cdb36ef",
+  "derived/c7g-cpu/heldout_rows.csv": "ad5376a1d73fd87fa0907ce79a411c8ec6decae3043da7ccdade78224fa9d321",
+  "derived/c7g-cpu/raw-audit.json": "486a042d2015de720ab0c043f94dfb60679d05f0b41a44831f111ba68675ef11",
+  "derived/c7g-cpu/summary.json": "f01fb05225bdf63f0d40fde74b67eb31de057fa6860482128ea57517aba1c987",
+  "derived/c7g-pmu/figures/c7g_mechanisms.pdf": "31714648b8947d410d2bd11d444debae52251f76d75abeb67cc492e9ce507a6f",
+  "derived/c7g-pmu/summary.json": "0ddbc1b135b674e1581bfb60fd3b7cc1f60fb98a8ae418703c986b49240b3e38",
+  "derived/c7g-trace/summary.json": "81f2529de435ebdc55209599f88f89b3c9a40b5c43e2284e40164550d48ecc82",
+  "README.md": "211ad03aa92781e6c9cc3a2e5b2f8f3dfee325ecee945e4c9207a9b02b9b9c57"
+}

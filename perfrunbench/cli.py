@@ -65,6 +65,8 @@ from perfrunbench.golden_path.doctor import format_doctor_result, run_doctor
 from perfrunbench.platform_validation import add_platform_parser
 from perfrunbench.serving.cli import add_serve_parser
 from perfrunbench.system_profiles.cli import add_system_parser
+from perfrunbench.contention.__main__ import add_contention_parser
+from perfrunbench.resource_allocation.cli import add_allocation_parser
 from perfrunbench.training_adapter.errors import TrainingConfigError
 from perfrunbench.training_adapter.init_config import write_init_config
 from perfrunbench.arm_tune.experience import (
@@ -170,6 +172,8 @@ def build_parser() -> argparse.ArgumentParser:
     recommendation.set_defaults(handler=_cmd_recommendation)
 
     add_system_parser(subparsers)
+    add_contention_parser(subparsers)
+    add_allocation_parser(subparsers)
     add_serve_parser(subparsers)
     add_platform_parser(subparsers)
 

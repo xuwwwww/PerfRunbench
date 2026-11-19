@@ -1,0 +1,56 @@
+{
+  "historical_cache_failure_attribution": "unresolved",
+  "limits": [
+    "Three paired blocks on one new host do not reconstruct historical PMU state",
+    "Equal configured weights do not guarantee equal CPU service. Actual service is separately reported.",
+    "Changing CPU service can also change generated memory traffic. This is not an exclusive cache intervention."
+  ],
+  "reproduction": {
+    "all_three_ratios_below_one": false,
+    "descriptive_paired_block_bootstrap_95": [
+      0.6840614657341226,
+      1.0459619499731145
+    ],
+    "paired_blocks": 3,
+    "pairs": [
+      {
+        "block": 0,
+        "ratio_8_over_16": 0.6840614657341226,
+        "threads16_output_tokens_per_second": 0.38870534166914267,
+        "threads8_output_tokens_per_second": 0.2658983457608767
+      },
+      {
+        "block": 1,
+        "ratio_8_over_16": 0.6986745527231322,
+        "threads16_output_tokens_per_second": 0.38727495660582745,
+        "threads8_output_tokens_per_second": 0.2705791570874469
+      },
+      {
+        "block": 2,
+        "ratio_8_over_16": 1.0459619499731145,
+        "threads16_output_tokens_per_second": 0.2436781977103974,
+        "threads8_output_tokens_per_second": 0.2548781228431014
+      }
+    ],
+    "process_service": {
+      "16": {
+        "mean_cpu_core_equivalents": {
+          "background": 6.137357855659473,
+          "llm": 1.6446324001208739
+        },
+        "observations": 3
+      },
+      "8": {
+        "mean_cpu_core_equivalents": {
+          "background": 6.322837085266968,
+          "llm": 1.4545652630637682
+        },
+        "observations": 3
+      }
+    },
+    "ratio_8_over_16": 0.7936493156049432,
+    "status": "measured"
+  },
+  "scope": "New C7g and OS with the exact historical model, runtime, requests and XOR worker code",
+  "service_control": null
+}

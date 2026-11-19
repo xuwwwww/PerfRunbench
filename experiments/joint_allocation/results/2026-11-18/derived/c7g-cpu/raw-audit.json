@@ -1,0 +1,14 @@
+{
+  "coverage": {
+    "heldout_background_jobs": 403760,
+    "heldout_cells": 108,
+    "heldout_requests": 472,
+    "heldout_windows": 432,
+    "interrupted_attempts": 1,
+    "quality_correct": 48,
+    "quality_responses": 48,
+    "train_cells": 24
+  },
+  "protocol_digest": "786e5deea219befc2a2a4fbf6beab7b0171068f0138b7cec25788161c5893906",
+  "status": "passed"
+}

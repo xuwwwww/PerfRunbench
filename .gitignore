@@ -13,6 +13,7 @@ local-artifacts/
 USER_GUIDE.pdf
 README.pdf
 .autotuneai/
+/paper/
 artifacts/*
 !artifacts/.gitkeep
 !artifacts/onnx/

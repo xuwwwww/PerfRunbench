@@ -1,0 +1,367 @@
+{
+  "arms": [
+    "shared",
+    "telemetry",
+    "fixed_ways",
+    "joint",
+    "solo_foreground",
+    "solo_background"
+  ],
+  "controller_sources": {
+    "control/PrbControl.py": "cf5dd862cf3b5c31707e202f59c20d614f7793b682f198868e5dbc133a5ff681",
+    "control/SConscript": "037a3ea512acf8456b80485b9d76f9fdad0ea91076831a6375b0dd4c72c2f83a",
+    "control/control.cc": "70d8b89c6ffb452cca2070d2c1bf98d0ef90fb84669061a3106504bbbafc85fc",
+    "control/control.hh": "aaff950e49502b19d9d93037cb284e4ee66861ad3670ffc96fb90486573e7491",
+    "experiment.py": "0f63cf949d9258ed83455858a775811e072517d02397459890ab3dcc1310ff7e",
+    "run.py": "769557ef7d0062459a27b26e1a1d1bdf97dcfe859b409125fba2aec54a4ebc24",
+    "simulate.py": "34785c40094dda81f54efa0faca88e9099aeaadc79c32af56b931e6aa7c6a041"
+  },
+  "cost_scale": 1,
+  "gem5_binary_sha256": "21db45359bad0e62b4b69cf7196f6e9b8578966429d56cd633702ddc36102067",
+  "gem5_commit": "c8222cc67a399bfc01e8658dd14b30d5bfd634f9",
+  "purpose": "heldout",
+  "scenarios": [
+    {
+      "background_period_ns": 5,
+      "hot_kib": 16,
+      "name": "foreground_to_stream-16k-5ns-3e",
+      "post_epochs": 3,
+      "transition": "foreground_to_stream"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 16,
+      "name": "foreground_to_stream-16k-5ns-6e",
+      "post_epochs": 6,
+      "transition": "foreground_to_stream"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 16,
+      "name": "foreground_to_stream-16k-30ns-3e",
+      "post_epochs": 3,
+      "transition": "foreground_to_stream"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 16,
+      "name": "foreground_to_stream-16k-30ns-6e",
+      "post_epochs": 6,
+      "transition": "foreground_to_stream"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 32,
+      "name": "foreground_to_stream-32k-5ns-3e",
+      "post_epochs": 3,
+      "transition": "foreground_to_stream"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 32,
+      "name": "foreground_to_stream-32k-5ns-6e",
+      "post_epochs": 6,
+      "transition": "foreground_to_stream"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 32,
+      "name": "foreground_to_stream-32k-30ns-3e",
+      "post_epochs": 3,
+      "transition": "foreground_to_stream"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 32,
+      "name": "foreground_to_stream-32k-30ns-6e",
+      "post_epochs": 6,
+      "transition": "foreground_to_stream"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 48,
+      "name": "foreground_to_stream-48k-5ns-3e",
+      "post_epochs": 3,
+      "transition": "foreground_to_stream"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 48,
+      "name": "foreground_to_stream-48k-5ns-6e",
+      "post_epochs": 6,
+      "transition": "foreground_to_stream"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 48,
+      "name": "foreground_to_stream-48k-30ns-3e",
+      "post_epochs": 3,
+      "transition": "foreground_to_stream"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 48,
+      "name": "foreground_to_stream-48k-30ns-6e",
+      "post_epochs": 6,
+      "transition": "foreground_to_stream"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 16,
+      "name": "foreground_to_hot-16k-5ns-3e",
+      "post_epochs": 3,
+      "transition": "foreground_to_hot"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 16,
+      "name": "foreground_to_hot-16k-5ns-6e",
+      "post_epochs": 6,
+      "transition": "foreground_to_hot"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 16,
+      "name": "foreground_to_hot-16k-30ns-3e",
+      "post_epochs": 3,
+      "transition": "foreground_to_hot"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 16,
+      "name": "foreground_to_hot-16k-30ns-6e",
+      "post_epochs": 6,
+      "transition": "foreground_to_hot"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 32,
+      "name": "foreground_to_hot-32k-5ns-3e",
+      "post_epochs": 3,
+      "transition": "foreground_to_hot"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 32,
+      "name": "foreground_to_hot-32k-5ns-6e",
+      "post_epochs": 6,
+      "transition": "foreground_to_hot"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 32,
+      "name": "foreground_to_hot-32k-30ns-3e",
+      "post_epochs": 3,
+      "transition": "foreground_to_hot"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 32,
+      "name": "foreground_to_hot-32k-30ns-6e",
+      "post_epochs": 6,
+      "transition": "foreground_to_hot"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 48,
+      "name": "foreground_to_hot-48k-5ns-3e",
+      "post_epochs": 3,
+      "transition": "foreground_to_hot"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 48,
+      "name": "foreground_to_hot-48k-5ns-6e",
+      "post_epochs": 6,
+      "transition": "foreground_to_hot"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 48,
+      "name": "foreground_to_hot-48k-30ns-3e",
+      "post_epochs": 3,
+      "transition": "foreground_to_hot"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 48,
+      "name": "foreground_to_hot-48k-30ns-6e",
+      "post_epochs": 6,
+      "transition": "foreground_to_hot"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 16,
+      "name": "background_to_stream-16k-5ns-3e",
+      "post_epochs": 3,
+      "transition": "background_to_stream"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 16,
+      "name": "background_to_stream-16k-5ns-6e",
+      "post_epochs": 6,
+      "transition": "background_to_stream"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 16,
+      "name": "background_to_stream-16k-30ns-3e",
+      "post_epochs": 3,
+      "transition": "background_to_stream"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 16,
+      "name": "background_to_stream-16k-30ns-6e",
+      "post_epochs": 6,
+      "transition": "background_to_stream"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 32,
+      "name": "background_to_stream-32k-5ns-3e",
+      "post_epochs": 3,
+      "transition": "background_to_stream"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 32,
+      "name": "background_to_stream-32k-5ns-6e",
+      "post_epochs": 6,
+      "transition": "background_to_stream"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 32,
+      "name": "background_to_stream-32k-30ns-3e",
+      "post_epochs": 3,
+      "transition": "background_to_stream"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 32,
+      "name": "background_to_stream-32k-30ns-6e",
+      "post_epochs": 6,
+      "transition": "background_to_stream"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 48,
+      "name": "background_to_stream-48k-5ns-3e",
+      "post_epochs": 3,
+      "transition": "background_to_stream"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 48,
+      "name": "background_to_stream-48k-5ns-6e",
+      "post_epochs": 6,
+      "transition": "background_to_stream"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 48,
+      "name": "background_to_stream-48k-30ns-3e",
+      "post_epochs": 3,
+      "transition": "background_to_stream"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 48,
+      "name": "background_to_stream-48k-30ns-6e",
+      "post_epochs": 6,
+      "transition": "background_to_stream"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 16,
+      "name": "background_to_hot-16k-5ns-3e",
+      "post_epochs": 3,
+      "transition": "background_to_hot"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 16,
+      "name": "background_to_hot-16k-5ns-6e",
+      "post_epochs": 6,
+      "transition": "background_to_hot"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 16,
+      "name": "background_to_hot-16k-30ns-3e",
+      "post_epochs": 3,
+      "transition": "background_to_hot"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 16,
+      "name": "background_to_hot-16k-30ns-6e",
+      "post_epochs": 6,
+      "transition": "background_to_hot"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 32,
+      "name": "background_to_hot-32k-5ns-3e",
+      "post_epochs": 3,
+      "transition": "background_to_hot"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 32,
+      "name": "background_to_hot-32k-5ns-6e",
+      "post_epochs": 6,
+      "transition": "background_to_hot"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 32,
+      "name": "background_to_hot-32k-30ns-3e",
+      "post_epochs": 3,
+      "transition": "background_to_hot"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 32,
+      "name": "background_to_hot-32k-30ns-6e",
+      "post_epochs": 6,
+      "transition": "background_to_hot"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 48,
+      "name": "background_to_hot-48k-5ns-3e",
+      "post_epochs": 3,
+      "transition": "background_to_hot"
+    },
+    {
+      "background_period_ns": 5,
+      "hot_kib": 48,
+      "name": "background_to_hot-48k-5ns-6e",
+      "post_epochs": 6,
+      "transition": "background_to_hot"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 48,
+      "name": "background_to_hot-48k-30ns-3e",
+      "post_epochs": 3,
+      "transition": "background_to_hot"
+    },
+    {
+      "background_period_ns": 30,
+      "hot_kib": 48,
+      "name": "background_to_hot-48k-30ns-6e",
+      "post_epochs": 6,
+      "transition": "background_to_hot"
+    }
+  ],
+  "service_cycles": {
+    "decide": 200,
+    "limit": 80,
+    "mask": 250,
+    "sample": 100
+  }
+}
