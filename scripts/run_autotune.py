@@ -7,14 +7,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from autotune.cost_model.predict import synthetic_predict
-from autotune.profiler.benchmark_runner import synthetic_profile
-from autotune.tuner.cost_model_search import run_cost_model_search
-from autotune.tuner.exhaustive_search import run_exhaustive_search
-from autotune.tuner.objective import Objective
-from autotune.tuner.random_search import run_random_search
-from autotune.tuner.search_space import build_search_space
-from autotune.utils.config import load_config
+from perfrunbench.cost_model.predict import synthetic_predict
+from perfrunbench.profiler.benchmark_runner import synthetic_profile
+from perfrunbench.tuner.cost_model_search import run_cost_model_search
+from perfrunbench.tuner.exhaustive_search import run_exhaustive_search
+from perfrunbench.tuner.objective import Objective
+from perfrunbench.tuner.random_search import run_random_search
+from perfrunbench.tuner.search_space import build_search_space
+from perfrunbench.utils.config import load_config
 
 
 def main() -> None:

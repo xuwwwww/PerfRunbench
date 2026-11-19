@@ -3,7 +3,7 @@
 Run one bounded, non-installing validation:
 
 ```bash
-autotuneai platform validate --preset quick --output validation.json
+perfrunbench platform validate --preset quick --output validation.json
 ```
 
 The report records sanitized OS, architecture, logical CPU count, memory,
@@ -37,7 +37,7 @@ are `failed`.
 Install the same PerfRunbench source commit or wheel, then run:
 
 ```bash
-autotuneai platform validate --preset quick --output validation.json
+perfrunbench platform validate --preset quick --output validation.json
 ```
 
 Collect the resulting JSON file. It excludes usernames, hostnames, machine

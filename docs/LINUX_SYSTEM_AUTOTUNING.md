@@ -147,19 +147,19 @@ hide-restore-failure
 Read-only by default:
 
 ```bash
-autotuneai system doctor --json
-autotuneai system snapshot --output host-state.json
-autotuneai system plan --catalog safe-system --json
-autotuneai system show-profile cpufreq-performance --json
-autotuneai system boot-plan --profile aws-4k-default --json
-autotuneai system compare --run-id <run-id> --json
+perfrunbench system doctor --json
+perfrunbench system snapshot --output host-state.json
+perfrunbench system plan --catalog safe-system --json
+perfrunbench system show-profile cpufreq-performance --json
+perfrunbench system boot-plan --profile aws-4k-default --json
+perfrunbench system compare --run-id <run-id> --json
 ```
 
 Real-host reversible apply requires an explicit opt-in and is intended for
 controlled validation only:
 
 ```bash
-autotuneai system apply \
+perfrunbench system apply \
   --profile cpufreq-performance \
   --lease-minutes 30 \
   --snapshot host-state.json \
@@ -167,14 +167,14 @@ autotuneai system apply \
   --allow-real-system \
   --json
 
-autotuneai system verify \
+perfrunbench system verify \
   --profile cpufreq-performance \
   --snapshot host-state.json \
   --lease lease.json \
   --allow-real-system \
   --json
 
-autotuneai system rollback \
+perfrunbench system rollback \
   --snapshot host-state.json \
   --lease lease.json \
   --allow-real-system \

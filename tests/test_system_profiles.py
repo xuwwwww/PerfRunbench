@@ -8,12 +8,12 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from autotune.cli import main as autotune_main
-from autotune.recommendation.bundle import create_recommendation_bundle, validate_recommendation_bundle
-from autotune.recommendation.schemas import atomic_write_json
-from autotune.system_profiles.boot import build_boot_profile
-from autotune.system_profiles import boot_readiness as boot_readiness_module
-from autotune.system_profiles.boot_readiness import (
+from perfrunbench.cli import main as autotune_main
+from perfrunbench.recommendation.bundle import create_recommendation_bundle, validate_recommendation_bundle
+from perfrunbench.recommendation.schemas import atomic_write_json
+from perfrunbench.system_profiles.boot import build_boot_profile
+from perfrunbench.system_profiles import boot_readiness as boot_readiness_module
+from perfrunbench.system_profiles.boot_readiness import (
     audit_boot_readiness,
     build_one_time_boot_plan,
     build_recovery_plan,
@@ -24,17 +24,17 @@ from autotune.system_profiles.boot_readiness import (
     verify_one_time_boot_plan,
     verify_boot_experiment_result,
 )
-from autotune.system_profiles.catalog import (
+from perfrunbench.system_profiles.catalog import (
     PROHIBITED_PROFILE_IDS,
     collect_capabilities,
     create_plan,
     list_profiles,
     staged_search_policy,
 )
-from autotune.system_profiles.lease import _read_effective, _selected_bracketed_mode, apply_system_profile_plan, rollback_system_profile, verify_system_profile
-from autotune.system_profiles.protocols import list_protocols
-from autotune.system_profiles.schemas import NOT_AVAILABLE, SystemProfileError
-from autotune.system_profiles.snapshot import RootReader, _queue_masks, collect_host_state_snapshot
+from perfrunbench.system_profiles.lease import _read_effective, _selected_bracketed_mode, apply_system_profile_plan, rollback_system_profile, verify_system_profile
+from perfrunbench.system_profiles.protocols import list_protocols
+from perfrunbench.system_profiles.schemas import NOT_AVAILABLE, SystemProfileError
+from perfrunbench.system_profiles.snapshot import RootReader, _queue_masks, collect_host_state_snapshot
 
 
 class SystemProfilesTest(unittest.TestCase):

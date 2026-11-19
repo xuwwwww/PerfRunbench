@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from autotune.profiler.hardware_info import collect_hardware_info, write_hardware_info
+from perfrunbench.profiler.hardware_info import collect_hardware_info, write_hardware_info
 
 
 def main() -> None:

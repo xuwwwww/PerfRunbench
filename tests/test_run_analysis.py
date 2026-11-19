@@ -4,8 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from autotune.resource.run_analysis import analyze_run, format_analysis
-from autotune.resource.run_state import write_json
+from perfrunbench.resource.run_analysis import analyze_run, format_analysis
+from perfrunbench.resource.run_state import write_json
 
 
 class RunAnalysisTest(unittest.TestCase):

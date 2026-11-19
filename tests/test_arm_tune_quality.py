@@ -5,11 +5,11 @@ import unittest
 import unittest.mock
 from pathlib import Path
 
-from autotune.arm_tune.errors import ArmTuneConfigError
-from autotune.arm_tune.quality.aggregation import aggregate_quality_results
-from autotune.arm_tune.quality.normalization import NormalizationPolicy
-from autotune.arm_tune.quality.suite import load_quality_suite
-from autotune.arm_tune.quality.validators import validate_quality_case
+from perfrunbench.arm_tune.errors import ArmTuneConfigError
+from perfrunbench.arm_tune.quality.aggregation import aggregate_quality_results
+from perfrunbench.arm_tune.quality.normalization import NormalizationPolicy
+from perfrunbench.arm_tune.quality.suite import load_quality_suite
+from perfrunbench.arm_tune.quality.validators import validate_quality_case
 
 
 GENERIC_SUITE = {

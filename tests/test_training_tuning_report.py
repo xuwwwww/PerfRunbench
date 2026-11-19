@@ -7,11 +7,11 @@ from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 
-from autotune.cli import main
-from autotune.golden_path.config import load_golden_path_config
-from autotune.report.training_tuning_report import generate_training_tuning_report
-from autotune.training_adapter.candidates import generate_training_candidates
-from autotune.training_adapter.config import validate_training_config
+from perfrunbench.cli import main
+from perfrunbench.golden_path.config import load_golden_path_config
+from perfrunbench.report.training_tuning_report import generate_training_tuning_report
+from perfrunbench.training_adapter.candidates import generate_training_candidates
+from perfrunbench.training_adapter.config import validate_training_config
 
 
 class TrainingTuningReportTest(unittest.TestCase):

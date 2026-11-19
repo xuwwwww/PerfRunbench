@@ -5,10 +5,10 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from autotune.arm_tune.errors import ArmTuneProtocolError
-from autotune.arm_tune.schemas import WorkerJobSpec
-from autotune.arm_tune.targets.protocol import atomic_write_json, read_json, safe_remote_path, validate_worker_job
-from autotune.arm_tune.targets.worker import run_worker
+from perfrunbench.arm_tune.errors import ArmTuneProtocolError
+from perfrunbench.arm_tune.schemas import WorkerJobSpec
+from perfrunbench.arm_tune.targets.protocol import atomic_write_json, read_json, safe_remote_path, validate_worker_job
+from perfrunbench.arm_tune.targets.worker import run_worker
 
 
 class ArmTuneProtocolTest(unittest.TestCase):
@@ -37,7 +37,7 @@ class ArmTuneProtocolTest(unittest.TestCase):
                     "schema_version": "1.0",
                     "operation": "inspect_host",
                     "target_type": "ssh",
-                    "remote_worker_command": "python3 -m autotune.cli arm worker",
+                    "remote_worker_command": "python3 -m perfrunbench.cli arm worker",
                 }
             )
 

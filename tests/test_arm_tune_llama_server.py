@@ -13,12 +13,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from autotune.arm_tune.benchmark.artifact_validation import validate_artifact_manifest
-from autotune.arm_tune.benchmark.hashes import sha256_file
-from autotune.arm_tune.benchmark.llama_server import SERVER_BENCHMARK_OPERATION, decide_server_provenance
-from autotune.arm_tune.config import parse_benchmark_config
-from autotune.arm_tune.errors import ArmTuneConfigError, ArmTuneProtocolError
-from autotune.arm_tune.schemas import (
+from perfrunbench.arm_tune.benchmark.artifact_validation import validate_artifact_manifest
+from perfrunbench.arm_tune.benchmark.hashes import sha256_file
+from perfrunbench.arm_tune.benchmark.llama_server import SERVER_BENCHMARK_OPERATION, decide_server_provenance
+from perfrunbench.arm_tune.config import parse_benchmark_config
+from perfrunbench.arm_tune.errors import ArmTuneConfigError, ArmTuneProtocolError
+from perfrunbench.arm_tune.schemas import (
     ArchitectureInfo,
     ArmCpuIdentity,
     ArmHostCapabilities,
@@ -35,10 +35,10 @@ from autotune.arm_tune.schemas import (
     TargetSpec,
     WorkerResult,
 )
-from autotune.arm_tune.targets.local import LocalArmTarget
-from autotune.arm_tune.targets.protocol import validate_worker_job
-from autotune.arm_tune.targets.ssh import SshArmTarget
-from autotune.cli import main
+from perfrunbench.arm_tune.targets.local import LocalArmTarget
+from perfrunbench.arm_tune.targets.protocol import validate_worker_job
+from perfrunbench.arm_tune.targets.ssh import SshArmTarget
+from perfrunbench.cli import main
 
 
 FIXTURE_SCRIPT = Path(__file__).parent / "fixtures" / "arm_tune" / "fake_llama_server.py"

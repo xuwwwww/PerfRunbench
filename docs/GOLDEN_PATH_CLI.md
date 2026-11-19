@@ -3,7 +3,7 @@
 PerfRunbench's default command workflow is:
 
 ```bash
-autotuneai run --auto --config autotune.yaml -- python train.py
+perfrunbench run --auto --config perfrunbench.yaml -- python train.py
 ```
 
 The command after `--` is preserved as an argv list. PerfRunbench does not
@@ -18,12 +18,12 @@ system interpreter.
 ## Commands
 
 ```bash
-autotuneai init --adapter pytorch-training --output autotune.yaml
-autotuneai doctor --config autotune.yaml -- python train.py
-autotuneai run -- python train.py
-autotuneai tune --config autotune.yaml -- python train.py
-autotuneai run --best --config autotune.yaml -- python train.py
-autotuneai run --auto --config autotune.yaml -- python train.py
+perfrunbench init --adapter pytorch-training --output perfrunbench.yaml
+perfrunbench doctor --config perfrunbench.yaml -- python train.py
+perfrunbench run -- python train.py
+perfrunbench tune --config perfrunbench.yaml -- python train.py
+perfrunbench run --best --config perfrunbench.yaml -- python train.py
+perfrunbench run --auto --config perfrunbench.yaml -- python train.py
 ```
 
 - `init` writes a public adapter config and refuses to overwrite an existing

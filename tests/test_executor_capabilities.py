@@ -3,7 +3,7 @@ from __future__ import annotations
 import unittest
 from unittest.mock import patch
 
-from autotune.resource.executor_capabilities import collect_executor_capabilities, recommend_executor
+from perfrunbench.resource.executor_capabilities import collect_executor_capabilities, recommend_executor
 
 
 class ExecutorCapabilitiesTest(unittest.TestCase):
@@ -27,13 +27,13 @@ class ExecutorCapabilitiesTest(unittest.TestCase):
         )
         self.assertEqual(result, "local")
 
-    @patch("autotune.resource.executor_capabilities.importlib.util.find_spec")
-    @patch("autotune.resource.executor_capabilities.probe_systemd_scope")
-    @patch("autotune.resource.executor_capabilities._path_exists")
-    @patch("autotune.resource.executor_capabilities.is_wsl")
-    @patch("autotune.resource.executor_capabilities.read_systemd_state")
-    @patch("autotune.resource.executor_capabilities.shutil.which")
-    @patch("autotune.resource.executor_capabilities.platform.system")
+    @patch("perfrunbench.resource.executor_capabilities.importlib.util.find_spec")
+    @patch("perfrunbench.resource.executor_capabilities.probe_systemd_scope")
+    @patch("perfrunbench.resource.executor_capabilities._path_exists")
+    @patch("perfrunbench.resource.executor_capabilities.is_wsl")
+    @patch("perfrunbench.resource.executor_capabilities.read_systemd_state")
+    @patch("perfrunbench.resource.executor_capabilities.shutil.which")
+    @patch("perfrunbench.resource.executor_capabilities.platform.system")
     def test_collect_linux_systemd_capabilities(
         self,
         system,
@@ -63,10 +63,10 @@ class ExecutorCapabilitiesTest(unittest.TestCase):
         self.assertFalse(result["executors"]["systemd"]["transient_scope_without_sudo"])
         self.assertTrue(result["executors"]["docker"]["implemented"])
 
-    @patch("autotune.resource.executor_capabilities.importlib.util.find_spec")
-    @patch("autotune.resource.executor_capabilities.is_wsl")
-    @patch("autotune.resource.executor_capabilities.shutil.which")
-    @patch("autotune.resource.executor_capabilities.platform.system")
+    @patch("perfrunbench.resource.executor_capabilities.importlib.util.find_spec")
+    @patch("perfrunbench.resource.executor_capabilities.is_wsl")
+    @patch("perfrunbench.resource.executor_capabilities.shutil.which")
+    @patch("perfrunbench.resource.executor_capabilities.platform.system")
     def test_collect_windows_marks_job_object_planned(self, system, which, is_wsl, find_spec) -> None:
         system.return_value = "Windows"
         which.return_value = None

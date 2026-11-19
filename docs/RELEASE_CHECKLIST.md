@@ -16,7 +16,7 @@ This checklist records the v0.2 release-candidate validation boundary.
 - package version before release-candidate validation: `0.1.0`
 - target package version after validation: `0.2.0`
 - Python support metadata: `>=3.10`
-- console script: `autotuneai = autotune.cli:main`
+- console script: `perfrunbench = perfrunbench.cli:main` (with `autotuneai` compatibility alias)
 - base dependency: `psutil`
 - optional extras: `benchmark`, `dev`
 - package data policy: Python packages under `autotune*`; public docs,

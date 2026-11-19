@@ -6,7 +6,7 @@ PerfRunbench currently supports Python 3.10 or newer.
 
 ```bash
 python -m pip install .
-autotuneai --help
+perfrunbench --help
 ```
 
 ## Editable Development Install
@@ -30,9 +30,9 @@ python -m pip install dist/perfrunbench-<version>-py3-none-any.whl
 Validate the installed console script:
 
 ```bash
-autotuneai --help
-autotuneai init --adapter pytorch-training --output autotune.yaml
-autotuneai doctor --config autotune.yaml -- python train.py
+perfrunbench --help
+perfrunbench init --adapter pytorch-training --output perfrunbench.yaml
+perfrunbench doctor --config perfrunbench.yaml -- python train.py
 ```
 
 ## Dependencies
@@ -59,10 +59,10 @@ those packages are needed.
 The package installs:
 
 ```text
-autotuneai = autotune.cli:main
+perfrunbench = perfrunbench.cli:main
 ```
 
-Use `autotuneai --help` to confirm the installed command is visible on `PATH`.
+Use `perfrunbench --help` to confirm the installed command is visible on `PATH`.
 
 ## Fresh-Install Validation
 

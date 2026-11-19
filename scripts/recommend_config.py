@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from autotune.tuner.recommend import RecommendationRequest, recommend_config
+from perfrunbench.tuner.recommend import RecommendationRequest, recommend_config
 
 
 def main() -> None:

@@ -111,8 +111,8 @@ planning. It deliberately avoids AWS access and real host mutation.
 
 Key decisions:
 
-- Add `autotune.system_profiles` instead of extending the legacy
-  `autotune.system_tuner` sysctl helper in place.
+- Add `perfrunbench.system_profiles` instead of extending the legacy
+  `perfrunbench.system_tuner` sysctl helper in place.
 - Treat unavailable host interfaces as `not_available`, not false or zero.
 - Generate profiles from discovered capabilities instead of assuming CPUFreq,
   cpuidle, cgroup v2 partitions, IRQ affinity, THP sizes, HugeTLB, RPS/XPS,

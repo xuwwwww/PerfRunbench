@@ -103,7 +103,7 @@ class ArmTuneReleasePackagingTest(unittest.TestCase):
         )
 
         matches: list[str] = []
-        for root in [ROOT / "autotune", ROOT / "configs"]:
+        for root in [ROOT / "perfrunbench", ROOT / "configs"]:
             for path in root.rglob("*"):
                 if not path.is_file():
                     continue

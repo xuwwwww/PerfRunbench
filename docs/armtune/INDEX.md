@@ -11,6 +11,28 @@ details.
 
 ## Documents
 
+Start with [USER_GUIDE.md](USER_GUIDE.md), then consult
+[GLOSSARY.md](GLOSSARY.md) for terms and
+[REMOTE_TARGETS.md](REMOTE_TARGETS.md) for local versus SSH execution.
+
+For implementation and measurement rules, read
+[ARCHITECTURE.md](ARCHITECTURE.md),
+[ARM_SPECIFICITY.md](ARM_SPECIFICITY.md), and
+[BENCHMARK_METHODOLOGY.md](BENCHMARK_METHODOLOGY.md).
+The [Performance Passport specification](PERFORMANCE_PASSPORT_SPEC.md)
+describes the evidence artifact.
+
+Measured results and provenance live under `results/`. `BEFORE_AFTER.md` and
+`LIMITATIONS.md` explain the supported comparison scope. `EXEC_PLAN.md`,
+`IMPLEMENTATION_PLAN.md`, `REUSE_MAP.md`, `RISK_REGISTER.md`,
+`RESEARCH_NOTES.md`, `DEVPOST_DRAFT.md`, and `DEMO_SCRIPT.md` are development
+and submission history; they are not the first-run instructions.
+
+The implementation is under `perfrunbench/arm_tune/`: target transport in
+`targets/`, workload interfaces in `adapters/`, raw measurement handling in
+`benchmark/`, build evidence in `build_profiles/`, bounded search in `search/`
+and `server_search/`, quality checks in `quality/`, and claims in `passport/`.
+
 - `EXEC_PLAN.md`: Phase audit record, repository findings, command log, and
   phase-by-phase execution plan.
 - `IMPLEMENTATION_PLAN.md`: Reviewable implementation phases and expected code

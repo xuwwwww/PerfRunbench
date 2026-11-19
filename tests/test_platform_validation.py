@@ -8,8 +8,8 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
-from autotune.cli import main
-from autotune.platform_validation import validate_platform
+from perfrunbench.cli import main
+from perfrunbench.platform_validation import validate_platform
 
 
 class PlatformValidationTest(unittest.TestCase):
@@ -18,10 +18,10 @@ class PlatformValidationTest(unittest.TestCase):
             output_path = Path(temp_dir) / "validation.json"
             stdout = io.StringIO()
             with (
-                patch("autotune.platform_validation._probe_torch", return_value={"availability": "unavailable"}),
-                patch("autotune.platform_validation._probe_onnxruntime", return_value={"availability": "unavailable"}),
+                patch("perfrunbench.platform_validation._probe_torch", return_value={"availability": "unavailable"}),
+                patch("perfrunbench.platform_validation._probe_onnxruntime", return_value={"availability": "unavailable"}),
                 patch(
-                    "autotune.platform_validation._detect_nvidia",
+                    "perfrunbench.platform_validation._detect_nvidia",
                     return_value={"detected": False, "detection_source": "test", "device_names": []},
                 ),
                 redirect_stdout(stdout),
@@ -60,12 +60,12 @@ class PlatformValidationTest(unittest.TestCase):
             "claim_boundary": "Compatibility only; no performance improvement is claimed.",
         }
         with (
-            patch("autotune.platform_validation._probe_torch", return_value=torch_probe),
-            patch("autotune.platform_validation._torch_cpu_smoke", return_value=cpu_result),
-            patch("autotune.platform_validation._torch_cuda_smoke", side_effect=AssertionError("must not run")),
-            patch("autotune.platform_validation._probe_onnxruntime", return_value={"availability": "unavailable"}),
+            patch("perfrunbench.platform_validation._probe_torch", return_value=torch_probe),
+            patch("perfrunbench.platform_validation._torch_cpu_smoke", return_value=cpu_result),
+            patch("perfrunbench.platform_validation._torch_cuda_smoke", side_effect=AssertionError("must not run")),
+            patch("perfrunbench.platform_validation._probe_onnxruntime", return_value={"availability": "unavailable"}),
             patch(
-                "autotune.platform_validation._detect_nvidia",
+                "perfrunbench.platform_validation._detect_nvidia",
                 return_value={"detected": False, "detection_source": "test", "device_names": []},
             ),
         ):
@@ -78,12 +78,12 @@ class PlatformValidationTest(unittest.TestCase):
     def test_installed_runtime_failure_marks_report_failed(self) -> None:
         with (
             patch(
-                "autotune.platform_validation._probe_torch",
+                "perfrunbench.platform_validation._probe_torch",
                 return_value={"availability": "failed", "error": "broken runtime at C:\\private\\user\\torch.dll"},
             ),
-            patch("autotune.platform_validation._probe_onnxruntime", return_value={"availability": "unavailable"}),
+            patch("perfrunbench.platform_validation._probe_onnxruntime", return_value={"availability": "unavailable"}),
             patch(
-                "autotune.platform_validation._detect_nvidia",
+                "perfrunbench.platform_validation._detect_nvidia",
                 return_value={"detected": False, "detection_source": "test", "device_names": []},
             ),
         ):

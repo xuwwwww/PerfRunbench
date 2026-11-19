@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import unittest
 
-from autotune.resource.budget import ResourceBudget
-from autotune.system_tuner.profile_selector import select_system_profile
+from perfrunbench.resource.budget import ResourceBudget
+from perfrunbench.system_tuner.profile_selector import select_system_profile
 
 
 class ProfileSelectorTest(unittest.TestCase):

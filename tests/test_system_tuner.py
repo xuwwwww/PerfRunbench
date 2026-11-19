@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from autotune.system_tuner.runtime import (
+from perfrunbench.system_tuner.runtime import (
     RuntimeSetting,
     SettingSnapshot,
     _dynamic_profile_settings,
@@ -18,15 +18,15 @@ from autotune.system_tuner.runtime import (
 
 
 class SystemTunerTest(unittest.TestCase):
-    @patch("autotune.system_tuner.runtime.platform.system")
+    @patch("perfrunbench.system_tuner.runtime.platform.system")
     def test_recommend_system_tuning_reports_unsupported_profile_platform(self, system) -> None:
         system.return_value = "Windows"
         result = recommend_system_tuning("linux-training-safe")
         self.assertFalse(result["supported"])
         self.assertTrue(any("not supported on Windows" in note for note in result["notes"]))
 
-    @patch("autotune.system_tuner.runtime.platform.system")
-    @patch("autotune.system_tuner.runtime.read_setting")
+    @patch("perfrunbench.system_tuner.runtime.platform.system")
+    @patch("perfrunbench.system_tuner.runtime.read_setting")
     def test_recommend_system_tuning_supports_windows_profiles(self, read_setting, system) -> None:
         system.return_value = "Windows"
         read_setting.return_value = SettingSnapshot(
@@ -41,9 +41,9 @@ class SystemTunerTest(unittest.TestCase):
         self.assertEqual(result["settings"][0]["source"], "powercfg")
         self.assertEqual(result["settings"][0]["target"], "SCHEME_MIN")
 
-    @patch("autotune.system_tuner.runtime._run_command")
+    @patch("perfrunbench.system_tuner.runtime._run_command")
     def test_read_windows_power_scheme_parses_powercfg_output(self, run_command) -> None:
-        from autotune.system_tuner.runtime import read_setting
+        from perfrunbench.system_tuner.runtime import read_setting
 
         run_command.return_value = subprocess.CompletedProcess(
             ["powercfg", "/getactivescheme"],
@@ -63,8 +63,8 @@ class SystemTunerTest(unittest.TestCase):
         self.assertTrue(snapshot.exists)
         self.assertEqual(snapshot.value, "381b4222-f694-41f0-9685-ff5bb260df2e")
 
-    @patch("autotune.system_tuner.runtime.platform.system")
-    @patch("autotune.system_tuner.runtime.read_setting")
+    @patch("perfrunbench.system_tuner.runtime.platform.system")
+    @patch("perfrunbench.system_tuner.runtime.read_setting")
     def test_apply_system_tuning_writes_before_after_and_diff(self, read_setting, system) -> None:
         system.return_value = "Linux"
         values = {
@@ -105,8 +105,8 @@ class SystemTunerTest(unittest.TestCase):
         self.assertEqual(result["changes"][0]["before"], "60")
         self.assertEqual(result["changes"][0]["after"], "10")
 
-    @patch("autotune.system_tuner.runtime.platform.system")
-    @patch("autotune.system_tuner.runtime.read_setting")
+    @patch("perfrunbench.system_tuner.runtime.platform.system")
+    @patch("perfrunbench.system_tuner.runtime.read_setting")
     def test_apply_windows_system_tuning_uses_powercfg(self, read_setting, system) -> None:
         system.return_value = "Windows"
         values = {"power.active_scheme": "381b4222-f694-41f0-9685-ff5bb260df2e"}
@@ -133,7 +133,7 @@ class SystemTunerTest(unittest.TestCase):
         self.assertEqual(result["changes"][0]["before"], "381b4222-f694-41f0-9685-ff5bb260df2e")
         self.assertEqual(result["changes"][0]["after"], "SCHEME_MIN")
 
-    @patch("autotune.system_tuner.runtime.read_setting")
+    @patch("perfrunbench.system_tuner.runtime.read_setting")
     def test_restore_system_tuning_reapplies_before_values(self, read_setting) -> None:
         values = {"vm.swappiness": "10"}
 
@@ -174,8 +174,8 @@ class SystemTunerTest(unittest.TestCase):
         self.assertIn("windows-low-latency", profiles)
         self.assertIn("windows-cpu-conservative", profiles)
 
-    @patch("autotune.system_tuner.runtime.platform.system")
-    @patch("autotune.system_tuner.runtime.read_setting")
+    @patch("perfrunbench.system_tuner.runtime.platform.system")
+    @patch("perfrunbench.system_tuner.runtime.read_setting")
     def test_recommend_system_tuning_includes_sources_and_paths(self, read_setting, system) -> None:
         system.return_value = "Linux"
 

@@ -294,11 +294,11 @@ BootExperimentResult
 New read-only CLI:
 
 ```text
-autotuneai system boot-doctor --json
-autotuneai system kernel-inventory --json
-autotuneai system boot-plan --profile <profile> --inventory <inventory.json>
-autotuneai system boot-plan verify --plan <plan.json>
-autotuneai system recovery-plan --inventory <inventory.json>
+perfrunbench system boot-doctor --json
+perfrunbench system kernel-inventory --json
+perfrunbench system boot-plan --profile <profile> --inventory <inventory.json>
+perfrunbench system boot-plan verify --plan <plan.json>
+perfrunbench system recovery-plan --inventory <inventory.json>
 ```
 
 Phase 21C0 profile order:

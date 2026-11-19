@@ -2,10 +2,34 @@
 
 ## New-User Commands
 
+For a local command benchmark with saved warmup and repeated runs:
+
 ```bash
-autotuneai init --adapter pytorch-training --output autotune.yaml
-autotuneai doctor --config autotune.yaml -- python train.py
-autotuneai run --auto --config autotune.yaml -- python train.py
+perfrunbench bench --warmup 1 --runs 5 -- python app.py
+perfrunbench compare results/reports/baseline.json results/reports/candidate.json
+```
+
+Use `--output` on each `bench` call to create the named JSON files used by
+`compare`. `benchmark` is an alias for `bench`. Raw output and environment
+details remain in each run directory. These timings describe the controller
+where the command actually ran; they are not Arm target results unless that
+controller is the validated target.
+
+To assess whether the time spent tuning is recovered over repeated complete
+jobs, use `payback` with observed or explicitly assumed durations:
+
+```bash
+perfrunbench payback --baseline-minutes 10 --tuned-minutes 8 --search-minutes 3 --jobs 2
+```
+
+The command reports total elapsed time, net saving, and the first job count
+with strict net saving. Add `--json` for scripts. See [Tuning search cost and
+payback](TUNING_PAYBACK.md) for assumptions and measurement guidance.
+
+```bash
+perfrunbench init --adapter pytorch-training --output perfrunbench.yaml
+perfrunbench doctor --config perfrunbench.yaml -- python train.py
+perfrunbench run --auto --config perfrunbench.yaml -- python train.py
 ```
 
 `init` creates a public placeholder config. It refuses to overwrite an existing
@@ -17,7 +41,7 @@ It returns exit code `0` when no check has status `fail`. Warnings remain
 visible in terminal and JSON output.
 
 ```bash
-autotuneai doctor --json --config autotune.yaml -- python train.py
+perfrunbench doctor --json --config perfrunbench.yaml -- python train.py
 ```
 
 Doctor check statuses:
@@ -32,25 +56,25 @@ Doctor check statuses:
 Plain monitored run:
 
 ```bash
-autotuneai run -- python train.py
+perfrunbench run -- python train.py
 ```
 
 Tune and cache only:
 
 ```bash
-autotuneai tune --config autotune.yaml -- python train.py
+perfrunbench tune --config perfrunbench.yaml -- python train.py
 ```
 
 Automatically tune on cache miss or hard drift according to policy:
 
 ```bash
-autotuneai run --auto --config autotune.yaml -- python train.py
+perfrunbench run --auto --config perfrunbench.yaml -- python train.py
 ```
 
 Reuse an eligible cache match without retuning:
 
 ```bash
-autotuneai run --best --config autotune.yaml -- python train.py
+perfrunbench run --best --config perfrunbench.yaml -- python train.py
 ```
 
 `--best` fails with an actionable missing-cache error when no eligible cache
@@ -59,10 +83,10 @@ entry exists.
 ## Recommendation Cache
 
 ```bash
-autotuneai cache list
-autotuneai cache show <cache-id>
-autotuneai cache invalidate <cache-id>
-autotuneai cache gc
+perfrunbench cache list
+perfrunbench cache show <cache-id>
+perfrunbench cache invalidate <cache-id>
+perfrunbench cache gc
 ```
 
 Cache states:
@@ -79,12 +103,12 @@ Cache states:
 ## Recommendation Safety
 
 ```bash
-autotuneai recommendation show --bundle <bundle.json>
-autotuneai recommendation validate --bundle <bundle.json>
-autotuneai recommendation apply --bundle <bundle.json> --scope process --dry-run
-autotuneai recommendation apply --bundle <bundle.json> --scope process --lease-minutes 30 --canary-runs 1
-autotuneai recommendation status --bundle <bundle.json>
-autotuneai recommendation rollback --bundle <bundle.json>
+perfrunbench recommendation show --bundle <bundle.json>
+perfrunbench recommendation validate --bundle <bundle.json>
+perfrunbench recommendation apply --bundle <bundle.json> --scope process --dry-run
+perfrunbench recommendation apply --bundle <bundle.json> --scope process --lease-minutes 30 --canary-runs 1
+perfrunbench recommendation status --bundle <bundle.json>
+perfrunbench recommendation rollback --bundle <bundle.json>
 ```
 
 Process-scoped apply is the default safety model. It validates the bundle,
@@ -96,35 +120,35 @@ rolls back on failure.
 Inspect an Arm target:
 
 ```bash
-autotuneai arm doctor --target-config configs/armtune/target_ssh.example.json --require-production
-autotuneai arm inspect-host --target-config configs/armtune/target_ssh.example.json
+perfrunbench arm doctor --target-config configs/armtune/target_ssh.example.json --require-production
+perfrunbench arm inspect-host --target-config configs/armtune/target_ssh.example.json
 ```
 
 Run a `llama-bench` baseline:
 
 ```bash
-autotuneai arm benchmark --config configs/armtune/llama_bench.example.json
+perfrunbench arm benchmark --config configs/armtune/llama_bench.example.json
 ```
 
 Build and compare profiles:
 
 ```bash
-autotuneai arm build-plan --config configs/armtune/build_profiles.example.json
-autotuneai arm build-profile --config configs/armtune/build_profiles.example.json
-autotuneai arm profile-compare --config configs/armtune/profile_comparison.example.json
+perfrunbench arm build-plan --config configs/armtune/build_profiles.example.json
+perfrunbench arm build-profile --config configs/armtune/build_profiles.example.json
+perfrunbench arm profile-compare --config configs/armtune/profile_comparison.example.json
 ```
 
 Run bounded runtime search:
 
 ```bash
-autotuneai arm optimize --config configs/armtune/llama_bench_optimize.example.json --max-candidates 12
+perfrunbench arm optimize --config configs/armtune/llama_bench_optimize.example.json --max-candidates 12
 ```
 
 Generate and verify a Performance Passport:
 
 ```bash
-autotuneai arm passport --comparison-result <profile-comparison-result.json>
-autotuneai arm verify-passport --passport <performance-passport.json>
+perfrunbench arm passport --comparison-result <profile-comparison-result.json>
+perfrunbench arm verify-passport --passport <performance-passport.json>
 ```
 
 ## Advanced Legacy Commands

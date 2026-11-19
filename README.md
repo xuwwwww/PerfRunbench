@@ -1,4 +1,24 @@
-# PerfRunbench
+# PerfRunbench: A Cross-Platform Framework for Reproducible Performance Benchmarking and Runtime Tuning
+
+Start with [the getting started guide](docs/GETTING_STARTED.md). The public
+command is `perfrunbench`; `autotuneai` remains available for older scripts.
+
+```bash
+python -m pip install -e .
+perfrunbench guide
+perfrunbench bench --warmup 1 --runs 5 -- python -c "sum(range(1000000))"
+perfrunbench run --auto --preset quick -- python app.py
+```
+
+`bench` measures a local command repeatedly and saves each raw run. `run
+--auto` searches a bounded process-scoped runtime configuration. For an Arm
+inference target, use `perfrunbench init --adapter llama-bench --target ssh`
+and follow the generated project guide; local x86 results are never reported
+as Arm target measurements.
+
+To decide whether a faster setting repays the time spent finding it, use
+`perfrunbench payback` with complete-job and search times. The calculation and
+its limits are in [Tuning search cost and payback](docs/TUNING_PAYBACK.md).
 
 PerfRunbench is a reproducible AI benchmarking and autotuning toolkit. Its
 current release focus is **ArmTune**, an Arm AI inference subsystem for:
@@ -22,13 +42,13 @@ the workload; the controller and target architecture are detected and validated
 by the relevant adapter:
 
 ```bash
-autotuneai guide
-autotuneai run --auto --preset quick -- python app.py
+perfrunbench guide
+perfrunbench run --auto --preset quick -- python app.py
 
-autotuneai init --adapter llama-bench --target ssh \
+perfrunbench init --adapter llama-bench --target ssh \
   --output .autotuneai/perfrunbench-project --preset quick
-autotuneai guide --project .autotuneai/perfrunbench-project
-autotuneai explain decode-heavy
+perfrunbench guide --project .autotuneai/perfrunbench-project
+perfrunbench explain decode-heavy
 ```
 
 For arbitrary local commands, `run --auto` works on supported x86-64 and Arm64
@@ -51,12 +71,12 @@ workflow. The `arm` namespace remains a backward-compatible alias for existing
 automation and advanced ArmTune operations.
 
 ```bash
-autotuneai doctor \
+perfrunbench doctor \
   --target-config .autotuneai/perfrunbench-project/target.json \
   --require-production \
   --summary
 
-autotuneai inference inspect-host \
+perfrunbench inference inspect-host \
   --target-config .autotuneai/perfrunbench-project/target.json \
   --summary
 ```
@@ -75,8 +95,8 @@ The shortest public workflow for a new user is:
 
 ```bash
 python -m pip install .
-autotuneai run --auto --preset quick -- python app.py
-autotuneai platform validate --preset quick --output validation.json
+perfrunbench run --auto --preset quick -- python app.py
+perfrunbench platform validate --preset quick --output validation.json
 ```
 
 Config-free `run --auto` creates an in-memory generic command configuration,
@@ -89,9 +109,9 @@ Use an explicit adapter config when the workload exposes richer metrics or
 semantics:
 
 ```bash
-autotuneai init --adapter pytorch-training --output autotune.yaml
-autotuneai doctor --config autotune.yaml -- python train.py
-autotuneai run --auto --config autotune.yaml -- python train.py
+perfrunbench init --adapter pytorch-training --output perfrunbench.yaml
+perfrunbench doctor --config perfrunbench.yaml -- python train.py
+perfrunbench run --auto --config perfrunbench.yaml -- python train.py
 ```
 
 `init` writes a public placeholder config for the selected adapter. `doctor`
@@ -100,7 +120,7 @@ tuning candidates, applying recommendations, or changing system settings. `run
 --auto` fingerprints the command and environment, checks the local
 RecommendationCache, retunes when policy requires it, validates/canaries the
 selected process-scoped recommendation, launches the full workload, and cleans
-up the apply lease. Use `autotuneai tune` when you want to tune and cache a
+up the apply lease. Use `perfrunbench tune` when you want to tune and cache a
 recommendation without launching the long workload afterward.
 
 The `pytorch-training` adapter tunes bounded training slices with allowlisted
@@ -157,7 +177,7 @@ Development environment:
 
 ```bash
 conda env create -f environment.yml
-conda activate autotuneai
+conda activate perfrunbench
 python -m pip install -e .
 python scripts/run_tests.py --fast
 ```
@@ -172,46 +192,46 @@ Public examples are placeholders. Keep real hostnames, identity files, model
 paths, and private target configs outside git.
 
 The commands below are the explicit inference path. New users can create the
-same bounded workflow with `autotuneai init --adapter llama-bench` and inspect
-it with `autotuneai guide --project <project>` first. PerfRunbench chooses the
+same bounded workflow with `perfrunbench init --adapter llama-bench` and inspect
+it with `perfrunbench guide --project <project>` first. PerfRunbench chooses the
 Arm-aware implementation from the target configuration; users do not select an
 Arm or x86 product edition.
 
 Inspect the controller and an Arm SSH target:
 
 ```bash
-autotuneai doctor \
+perfrunbench doctor \
   --target-config configs/armtune/target_ssh.example.json \
   --require-production
 
-autotuneai inference inspect-host \
+perfrunbench inference inspect-host \
   --target-config configs/armtune/target_ssh.example.json
 ```
 
 Run a fixed `llama-bench` baseline:
 
 ```bash
-autotuneai inference benchmark \
+perfrunbench inference benchmark \
   --config configs/armtune/llama_bench.example.json
 ```
 
 Generate and inspect Arm build-profile evidence:
 
 ```bash
-autotuneai inference build-doctor \
+perfrunbench inference build-doctor \
   --config configs/armtune/build_profiles.example.json
 
-autotuneai inference build-plan \
+perfrunbench inference build-plan \
   --config configs/armtune/build_profiles.example.json
 
-autotuneai inference tune-build \
+perfrunbench inference tune-build \
   --config configs/armtune/build_profiles.example.json
 ```
 
 Run bounded runtime optimization:
 
 ```bash
-autotuneai inference optimize \
+perfrunbench inference optimize \
   --config configs/armtune/llama_bench_optimize.example.json \
   --max-candidates 12 \
   --affinity-modes scheduler-default,compact,spread,reserve-one-core
@@ -220,26 +240,26 @@ autotuneai inference optimize \
 Compare profiles and generate a Passport:
 
 ```bash
-autotuneai inference compare-builds \
+perfrunbench inference compare-builds \
   --config configs/armtune/profile_comparison.example.json
 
-autotuneai inference passport \
+perfrunbench inference passport \
   --comparison-result .autotuneai/runs/<run_id>/armtune/profile_comparison/profile_comparison_result.json
 
-autotuneai inference verify-passport \
+perfrunbench inference verify-passport \
   --passport .autotuneai/runs/<run_id>/armtune/passport/performance_passport.json
 ```
 
 Show, validate, and dry-run a guarded recommendation:
 
 ```bash
-autotuneai recommendation show \
+perfrunbench recommendation show \
   --bundle .autotuneai/recommendations/<bundle_id>.json
 
-autotuneai recommendation validate \
+perfrunbench recommendation validate \
   --bundle .autotuneai/recommendations/<bundle_id>.json
 
-autotuneai recommendation apply \
+perfrunbench recommendation apply \
   --bundle .autotuneai/recommendations/<bundle_id>.json \
   --scope process \
   --dry-run
@@ -248,16 +268,16 @@ autotuneai recommendation apply \
 For a canary apply with rollback support:
 
 ```bash
-autotuneai recommendation apply \
+perfrunbench recommendation apply \
   --bundle .autotuneai/recommendations/<bundle_id>.json \
   --scope process \
   --lease-minutes 30 \
   --canary-runs 1
 
-autotuneai recommendation status \
+perfrunbench recommendation status \
   --bundle .autotuneai/recommendations/<bundle_id>.json
 
-autotuneai recommendation rollback \
+perfrunbench recommendation rollback \
   --bundle .autotuneai/recommendations/<bundle_id>.json
 ```
 
@@ -268,23 +288,23 @@ Workload-aware serving tuning is separate from the fixed single-request
 remote-client recommendation flow while preserving fixture mode for public CI:
 
 ```bash
-autotuneai serve doctor --json
-autotuneai serve workload show interactive-short --json
-autotuneai serve plan \
+perfrunbench serve doctor --json
+perfrunbench serve workload show interactive-short --json
+perfrunbench serve plan \
   --workload interactive-short \
   --traffic closed-loop \
   --concurrency 4
-autotuneai serve search \
+perfrunbench serve search \
   --workload interactive-short \
   --candidate-cap 8 \
   --fixture
-autotuneai serve pareto --experiment results/serving/search
-autotuneai serve network-plan
-autotuneai serve recommend \
+perfrunbench serve pareto --experiment results/serving/search
+perfrunbench serve network-plan
+perfrunbench serve recommend \
   --workload interactive-short \
   --concurrency 4 \
   --recommendation-class maximum_throughput_remote
-autotuneai serve run \
+perfrunbench serve run \
   --best \
   --workload interactive-short \
   --concurrency 4 \
@@ -549,23 +569,23 @@ The repository also includes generic PerfRunbench resource-guard and workload
 tuning commands:
 
 ```bash
-autotuneai run --auto --preset quick -- python app.py
-autotuneai platform validate --preset quick --output validation.json
-autotuneai inspect
-autotuneai executors --probe-systemd --probe-docker --check-sudo-cache
-autotuneai doctor --config autotune.yaml -- python train.py
-autotuneai run --auto --config autotune.yaml -- python train.py
-autotuneai tune --config configs/examples/tune_command.yaml -- <command that writes metrics.json>
-autotuneai run --best --config configs/examples/run_command.yaml -- <command that matches the cached identity>
-autotuneai cache list
-autotuneai run -- python examples/dummy_train.py
-autotuneai tune-system
-autotuneai tune-runtime --profile runtime-pytorch-max-performance
-autotuneai optimize -- python examples/gpu_training_pressure.py --config examples/gpu_training_pressure_config.yaml
-autotuneai report-comparison --input results/reports/tuning_comparison.json
+perfrunbench run --auto --preset quick -- python app.py
+perfrunbench platform validate --preset quick --output validation.json
+perfrunbench inspect
+perfrunbench executors --probe-systemd --probe-docker --check-sudo-cache
+perfrunbench doctor --config perfrunbench.yaml -- python train.py
+perfrunbench run --auto --config perfrunbench.yaml -- python train.py
+perfrunbench tune --config configs/examples/tune_command.yaml -- <command that writes metrics.json>
+perfrunbench run --best --config configs/examples/run_command.yaml -- <command that matches the cached identity>
+perfrunbench cache list
+perfrunbench run -- python examples/dummy_train.py
+perfrunbench tune-system
+perfrunbench tune-runtime --profile runtime-pytorch-max-performance
+perfrunbench optimize -- python examples/gpu_training_pressure.py --config examples/gpu_training_pressure_config.yaml
+perfrunbench report-comparison --input results/reports/tuning_comparison.json
 ```
 
-Use `autotuneai restore --active` if an interrupted run left reversible
+Use `perfrunbench restore --active` if an interrupted run left reversible
 runtime tuning state in `.autotuneai/active_tuning_state.json`.
 
 ## Development Validation
@@ -594,7 +614,7 @@ root privileges, cloud credentials, or network access.
 ## Repository Layout
 
 ```text
-autotune/
+perfrunbench/
   golden_path/    Command identity, metric-source parsing, bounded tuning,
                   recommendation cache lookup, and automatic reuse policy.
   platform_validation.py

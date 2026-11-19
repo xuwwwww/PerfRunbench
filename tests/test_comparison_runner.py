@@ -5,9 +5,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from autotune.resource.budget import ResourceBudget
-from autotune.resource.comparison_runner import build_comparison_result, compare_budget_modes, compare_profiles, compare_tuning
-from autotune.resource.run_state import write_json
+from perfrunbench.resource.budget import ResourceBudget
+from perfrunbench.resource.comparison_runner import build_comparison_result, compare_budget_modes, compare_profiles, compare_tuning
+from perfrunbench.resource.run_state import write_json
 
 
 class ComparisonRunnerTest(unittest.TestCase):
@@ -88,8 +88,8 @@ class ComparisonRunnerTest(unittest.TestCase):
             output = runs_dir / "comparison.json"
 
             with (
-                patch("autotune.resource.comparison_runner.run_with_budget", side_effect=[(2, baseline_dir), (2, tuned_dir)]),
-                patch("autotune.resource.comparison_runner.RUNS_DIR", runs_dir),
+                patch("perfrunbench.resource.comparison_runner.run_with_budget", side_effect=[(2, baseline_dir), (2, tuned_dir)]),
+                patch("perfrunbench.resource.comparison_runner.RUNS_DIR", runs_dir),
             ):
                 with self.assertRaisesRegex(RuntimeError, "compare-tuning workload failed"):
                     compare_tuning(
@@ -142,10 +142,10 @@ class ComparisonRunnerTest(unittest.TestCase):
 
             with (
                 patch(
-                    "autotune.resource.comparison_runner.run_with_budget",
+                    "perfrunbench.resource.comparison_runner.run_with_budget",
                     side_effect=[(2, b1_dir), (0, t1_dir), (0, b2_dir), (0, t2_dir)],
                 ),
-                patch("autotune.resource.comparison_runner.RUNS_DIR", runs_dir),
+                patch("perfrunbench.resource.comparison_runner.RUNS_DIR", runs_dir),
             ):
                 with self.assertRaisesRegex(RuntimeError, "trial1.baseline"):
                     compare_tuning(
@@ -173,10 +173,10 @@ class ComparisonRunnerTest(unittest.TestCase):
 
             with (
                 patch(
-                    "autotune.resource.comparison_runner.run_with_budget",
+                    "perfrunbench.resource.comparison_runner.run_with_budget",
                     side_effect=[(0, runs_dir / "b1"), (0, runs_dir / "t1"), (0, runs_dir / "t2"), (0, runs_dir / "b2")],
                 ),
-                patch("autotune.resource.comparison_runner.RUNS_DIR", runs_dir),
+                patch("perfrunbench.resource.comparison_runner.RUNS_DIR", runs_dir),
             ):
                 result = compare_tuning(
                     ["python", "train.py"],
@@ -204,7 +204,7 @@ class ComparisonRunnerTest(unittest.TestCase):
                     }
                 }
             }
-            with patch("autotune.resource.comparison_runner.compare_tuning", return_value=fake_result):
+            with patch("perfrunbench.resource.comparison_runner.compare_tuning", return_value=fake_result):
                 result = compare_profiles(
                     ["python", "train.py"],
                     ResourceBudget(),
@@ -231,10 +231,10 @@ class ComparisonRunnerTest(unittest.TestCase):
 
             with (
                 patch(
-                    "autotune.resource.comparison_runner.run_with_budget",
+                    "perfrunbench.resource.comparison_runner.run_with_budget",
                     side_effect=[(0, runs_dir / "u1"), (0, runs_dir / "b1"), (0, runs_dir / "b2"), (0, runs_dir / "u2")],
                 ),
-                patch("autotune.resource.comparison_runner.RUNS_DIR", runs_dir),
+                patch("perfrunbench.resource.comparison_runner.RUNS_DIR", runs_dir),
             ):
                 result = compare_budget_modes(
                     ["python", "train.py"],

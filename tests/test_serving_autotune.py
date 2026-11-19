@@ -8,20 +8,20 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from autotune.cli import main
-from autotune.serving.capabilities import discover_server_capabilities
-from autotune.serving.lifecycle import check_server_lifecycle_preflight
-from autotune.serving.network import create_phase21d2_network_plan
-from autotune.serving.recommendations import (
+from perfrunbench.cli import main
+from perfrunbench.serving.capabilities import discover_server_capabilities
+from perfrunbench.serving.lifecycle import check_server_lifecycle_preflight
+from perfrunbench.serving.network import create_phase21d2_network_plan
+from perfrunbench.serving.recommendations import (
     CANONICAL_PROFILE_ID,
     canonical_remote_recommendations,
     get_remote_recommendation,
     recommendation_bundle,
     serving_performance_passport,
 )
-from autotune.serving.safety import validate_serving_reuse
-from autotune.serving.search import create_serving_plan, run_fixture_serving_search, serving_passport_extension
-from autotune.serving.schemas import ServerRuntimeProfile, ServingExperimentResult, ServingMetricSummary, ServingTrafficProfile
+from perfrunbench.serving.safety import validate_serving_reuse
+from perfrunbench.serving.search import create_serving_plan, run_fixture_serving_search, serving_passport_extension
+from perfrunbench.serving.schemas import ServerRuntimeProfile, ServingExperimentResult, ServingMetricSummary, ServingTrafficProfile
 
 
 class ServingAutotuneTest(unittest.TestCase):

@@ -82,7 +82,7 @@ distributions.
 
 ## Golden-Path CLI Limits
 
-`autotuneai run --auto` is a convenience workflow for command identity,
+`perfrunbench run --auto` is a convenience workflow for command identity,
 bounded retuning, cache reuse, guarded process-scoped apply, and command
 launch. It is not a guarantee that a cached recommendation is globally optimal
 or portable to another machine, model, dataset, container image, or workload

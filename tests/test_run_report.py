@@ -4,9 +4,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from autotune.report.run_report import generate_run_report
-from autotune.report.comparison_report import generate_comparison_report
-from autotune.resource.run_state import write_json
+from perfrunbench.report.run_report import generate_run_report
+from perfrunbench.report.comparison_report import generate_comparison_report
+from perfrunbench.resource.run_state import write_json
 
 
 class RunReportTest(unittest.TestCase):

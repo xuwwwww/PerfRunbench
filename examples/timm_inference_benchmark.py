@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import time
 
 from training_workload import load_flat_config, summarize_step_latencies, write_training_metrics
@@ -42,8 +43,10 @@ def main() -> int:
     latency_sample_limit = int(config.get("latency_sample_limit", 512))
     use_tf32 = bool(config.get("allow_tf32", True))
     use_channels_last = bool(config.get("channels_last", True))
+    use_cudnn_benchmark = _config_or_env_bool(config, "cudnn_benchmark", "CUDNN_BENCHMARK", default=False)
     amp_dtype_name = str(config.get("amp_dtype", "float16"))
     amp_dtype = _amp_dtype(torch, amp_dtype_name)
+    float32_matmul_precision = str(config.get("float32_matmul_precision", "high" if use_tf32 else "highest"))
     extra_gpu_memory_target_mb = int(config.get("extra_gpu_memory_target_mb", 0))
     loader_workers = int(config.get("loader_workers", 4))
     pin_memory = bool(config.get("pin_memory", True))
@@ -55,6 +58,9 @@ def main() -> int:
 
     torch.backends.cuda.matmul.allow_tf32 = use_tf32
     torch.backends.cudnn.allow_tf32 = use_tf32
+    torch.backends.cudnn.benchmark = use_cudnn_benchmark
+    if hasattr(torch, "set_float32_matmul_precision"):
+        torch.set_float32_matmul_precision(float32_matmul_precision)
     torch.cuda.set_device(device_index)
     torch.cuda.reset_peak_memory_stats(device_index)
 
@@ -133,6 +139,8 @@ def main() -> int:
         "amp_dtype": amp_dtype_name,
         "allow_tf32": use_tf32,
         "channels_last": use_channels_last,
+        "cudnn_benchmark": use_cudnn_benchmark,
+        "float32_matmul_precision": float32_matmul_precision,
         "loader_workers": loader_workers,
         "pin_memory": pin_memory,
         "prefetch_factor": prefetch_factor if loader_workers > 0 else None,
@@ -237,17 +245,19 @@ def _build_loader(
 
 class _SyntheticImageDataset:
     def __init__(self, torch, *, sample_count: int, channels: int, image_size: int) -> None:
-        self._torch = torch
         self._sample_count = max(1, sample_count)
         self._shape = (channels, image_size, image_size)
+        self._dtype = torch.float32
 
     def __len__(self) -> int:
         return self._sample_count
 
     def __getitem__(self, index: int):
-        generator = self._torch.Generator()
+        import torch
+
+        generator = torch.Generator()
         generator.manual_seed(index)
-        sample = self._torch.randn(self._shape, generator=generator, dtype=self._torch.float32)
+        sample = torch.randn(self._shape, generator=generator, dtype=self._dtype)
         label = int(index % 1000)
         return sample, label
 
@@ -282,6 +292,28 @@ def _amp_dtype(torch, name: str):
     if normalized in {"bfloat16", "bf16"}:
         return torch.bfloat16
     raise SystemExit(f"unsupported amp dtype for timm benchmark: {name}")
+
+
+def _config_or_env_bool(config: dict[str, object], config_key: str, env_key: str, *, default: bool) -> bool:
+    value = config.get(config_key)
+    if value is not None:
+        return bool(value)
+    env_value = _truthy_env(env_key)
+    if env_value is not None:
+        return env_value
+    return default
+
+
+def _truthy_env(key: str) -> bool | None:
+    raw = os.environ.get(key)
+    if raw is None:
+        return None
+    normalized = raw.strip().lower()
+    if normalized in {"1", "true", "yes", "on"}:
+        return True
+    if normalized in {"0", "false", "no", "off"}:
+        return False
+    return None
 
 
 if __name__ == "__main__":

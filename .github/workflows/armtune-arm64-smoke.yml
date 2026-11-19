@@ -4,8 +4,8 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
-      - "autotune/arm_tune/**"
-      - "autotune/cli.py"
+      - "perfrunbench/arm_tune/**"
+      - "perfrunbench/cli.py"
       - "tests/test_arm_tune_*.py"
       - "tests/fixtures/arm_tune/**"
       - "configs/armtune/**"
@@ -13,8 +13,8 @@ on:
       - "pyproject.toml"
   push:
     paths:
-      - "autotune/arm_tune/**"
-      - "autotune/cli.py"
+      - "perfrunbench/arm_tune/**"
+      - "perfrunbench/cli.py"
       - "tests/test_arm_tune_*.py"
       - "tests/fixtures/arm_tune/**"
       - "configs/armtune/**"
@@ -58,11 +58,11 @@ jobs:
 
       - name: Validate package and CLI
         run: |
-          python -m compileall autotune/arm_tune
-          autotuneai --help
-          autotuneai arm --help
-          autotuneai arm doctor --require-production
-          autotuneai arm inspect-host
+          python -m compileall perfrunbench/arm_tune
+          perfrunbench --help
+          perfrunbench arm --help
+          perfrunbench arm doctor --require-production
+          perfrunbench arm inspect-host
           python -m unittest discover -s tests -p "test_arm_tune*.py" -v
 
       - name: Run public CLI fake llama-bench E2E
@@ -104,7 +104,7 @@ jobs:
               }
           }, indent=2), encoding="utf-8")
           completed = subprocess.run(
-              ["autotuneai", "arm", "benchmark", "--config", str(config)],
+              ["perfrunbench", "arm", "benchmark", "--config", str(config)],
               check=False,
               capture_output=True,
               text=True,

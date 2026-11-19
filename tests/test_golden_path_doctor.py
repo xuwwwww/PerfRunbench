@@ -9,7 +9,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
-from autotune.cli import main
+from perfrunbench.cli import main
 
 
 class GoldenPathDoctorTest(unittest.TestCase):
@@ -52,7 +52,7 @@ class GoldenPathDoctorTest(unittest.TestCase):
             config = _write_training_config(root, script)
 
             with patch(
-                "autotune.golden_path.doctor._probe_python_torch",
+                "perfrunbench.golden_path.doctor._probe_python_torch",
                 return_value={"status": "pass", "torch_version": "2.0.0", "cuda_available": False},
             ):
                 output = io.StringIO()
@@ -72,7 +72,7 @@ class GoldenPathDoctorTest(unittest.TestCase):
             config = _write_training_config(root, script)
 
             with patch(
-                "autotune.golden_path.doctor._probe_python_torch",
+                "perfrunbench.golden_path.doctor._probe_python_torch",
                 return_value={"status": "warning", "error": "No module named torch"},
             ):
                 output = io.StringIO()
@@ -104,7 +104,7 @@ class GoldenPathDoctorTest(unittest.TestCase):
             script = _write_marker_workload(root)
             config = _generic_config(root, script)
             config["metrics"]["source"] = "private_socket"
-            path = _write_json(root / "autotune.json", config)
+            path = _write_json(root / "perfrunbench.json", config)
 
             output = io.StringIO()
             with redirect_stdout(output):
@@ -119,7 +119,7 @@ class GoldenPathDoctorTest(unittest.TestCase):
             script = _write_marker_workload(root)
             config = _training_config(root, script)
             config["training"]["slice"]["mode"] = "none"
-            path = _write_json(root / "autotune.json", config)
+            path = _write_json(root / "perfrunbench.json", config)
 
             output = io.StringIO()
             with redirect_stdout(output):
@@ -134,7 +134,7 @@ class GoldenPathDoctorTest(unittest.TestCase):
             script = _write_marker_workload(root)
             config = _training_config(root, script)
             config["training"]["knobs"][0]["baseline"] = 0
-            path = _write_json(root / "autotune.json", config)
+            path = _write_json(root / "perfrunbench.json", config)
 
             output = io.StringIO()
             with redirect_stdout(output):
@@ -151,7 +151,7 @@ class GoldenPathDoctorTest(unittest.TestCase):
             cache_file = root / "cache-is-file"
             cache_file.write_text("not a directory", encoding="utf-8")
             config["cache"]["root"] = str(cache_file)
-            path = _write_json(root / "autotune.json", config)
+            path = _write_json(root / "perfrunbench.json", config)
 
             output = io.StringIO()
             with redirect_stdout(output):
@@ -181,7 +181,7 @@ def _write_marker_workload(root: Path) -> Path:
 
 
 def _write_generic_config(root: Path, script: Path) -> Path:
-    return _write_json(root / "autotune.json", _generic_config(root, script))
+    return _write_json(root / "perfrunbench.json", _generic_config(root, script))
 
 
 def _generic_config(root: Path, script: Path) -> dict:
@@ -207,7 +207,7 @@ def _generic_config(root: Path, script: Path) -> dict:
 
 
 def _write_training_config(root: Path, script: Path) -> Path:
-    return _write_json(root / "autotune.json", _training_config(root, script))
+    return _write_json(root / "perfrunbench.json", _training_config(root, script))
 
 
 def _training_config(root: Path, script: Path) -> dict:

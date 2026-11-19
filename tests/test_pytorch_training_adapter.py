@@ -9,26 +9,26 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
-from autotune.cli import main
-from autotune.golden_path.config import load_golden_path_config
-from autotune.golden_path.runner import tune_command
-from autotune.training_adapter.bindings import build_candidate_plan
-from autotune.training_adapter.candidates import generate_training_candidates
-from autotune.training_adapter.config import validate_training_config
-from autotune.training_adapter.errors import TrainingConfigError
+from perfrunbench.cli import main
+from perfrunbench.golden_path.config import load_golden_path_config
+from perfrunbench.golden_path.runner import tune_command
+from perfrunbench.training_adapter.bindings import build_candidate_plan
+from perfrunbench.training_adapter.candidates import generate_training_candidates
+from perfrunbench.training_adapter.config import validate_training_config
+from perfrunbench.training_adapter.errors import TrainingConfigError
 
 
 class PyTorchTrainingAdapterTest(unittest.TestCase):
     def test_init_writes_valid_public_config_and_refuses_overwrite(self) -> None:
         with tempfile.TemporaryDirectory(dir=Path.cwd()) as temp_dir:
-            output = Path(temp_dir) / "autotune.yaml"
+            output = Path(temp_dir) / "perfrunbench.yaml"
             stdout = io.StringIO()
             with redirect_stdout(stdout):
                 self.assertEqual(main(["init", "--adapter", "pytorch-training", "--output", str(output)]), 0)
             payload = load_golden_path_config(output)
             validate_training_config(payload)
             text = output.read_text(encoding="utf-8")
-            self.assertIn("autotuneai run --auto --config", stdout.getvalue())
+            self.assertIn("perfrunbench run --auto --config", stdout.getvalue())
             self.assertNotIn(".pem", text.lower())
             self.assertNotRegex(text, r"\b[A-Za-z]:\\")
             with self.assertRaises(SystemExit):
@@ -36,10 +36,10 @@ class PyTorchTrainingAdapterTest(unittest.TestCase):
 
     def test_init_config_validates_without_pyyaml(self) -> None:
         with tempfile.TemporaryDirectory(dir=Path.cwd()) as temp_dir:
-            output = Path(temp_dir) / "autotune.yaml"
+            output = Path(temp_dir) / "perfrunbench.yaml"
             with redirect_stdout(io.StringIO()):
                 self.assertEqual(main(["init", "--adapter", "pytorch-training", "--output", str(output)]), 0)
-            with patch("autotune.utils.config.yaml", None):
+            with patch("perfrunbench.utils.config.yaml", None):
                 payload = load_golden_path_config(output)
             validate_training_config(payload)
 
@@ -133,7 +133,7 @@ class PyTorchTrainingAdapterTest(unittest.TestCase):
             script = _write_fixture(root)
             config = _training_config(root)
             config["training"]["slice"]["mode"] = "none"
-            config_path = root / "autotune.json"
+            config_path = root / "perfrunbench.json"
             config_path.write_text(json.dumps(config), encoding="utf-8")
 
             output = io.StringIO()

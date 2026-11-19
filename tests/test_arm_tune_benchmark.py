@@ -12,9 +12,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from autotune.arm_tune.benchmark.hashes import sha256_file
-from autotune.arm_tune.config import parse_benchmark_config
-from autotune.arm_tune.schemas import (
+from perfrunbench.arm_tune.benchmark.hashes import sha256_file
+from perfrunbench.arm_tune.config import parse_benchmark_config
+from perfrunbench.arm_tune.schemas import (
     ArchitectureInfo,
     ArmBenchmarkResult,
     ArmCpuIdentity,
@@ -29,9 +29,9 @@ from autotune.arm_tune.schemas import (
     TargetSpec,
     WorkerResult,
 )
-from autotune.arm_tune.targets.local import LocalArmTarget
-from autotune.arm_tune.targets.ssh import SshArmTarget
-from autotune.cli import main
+from perfrunbench.arm_tune.targets.local import LocalArmTarget
+from perfrunbench.arm_tune.targets.ssh import SshArmTarget
+from perfrunbench.cli import main
 
 
 FIXTURE_SCRIPT = Path(__file__).parent / "fixtures" / "arm_tune" / "fake_llama_bench.py"
@@ -255,7 +255,7 @@ class ArmTuneBenchmarkTest(unittest.TestCase):
         self.assertEqual(runner.commands[0][-3:], ["mkdir", "-p", "~/armtune-runs/fixture-run/armtune/benchmark"])
         self.assertIn("scp", runner.commands[1][0])
         self.assertIn("-m", runner.commands[2])
-        self.assertIn("autotune.cli", runner.commands[2])
+        self.assertIn("perfrunbench.cli", runner.commands[2])
         self.assertIn("-r", runner.commands[3])
 
 

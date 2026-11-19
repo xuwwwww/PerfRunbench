@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from autotune.resource.cgroup_monitor import cgroup_path, read_cgroup_stats, read_systemd_control_group
+from perfrunbench.resource.cgroup_monitor import cgroup_path, read_cgroup_stats, read_systemd_control_group
 
 
 class CgroupMonitorTest(unittest.TestCase):
@@ -35,7 +35,7 @@ class CgroupMonitorTest(unittest.TestCase):
         self.assertEqual(stats.cpu_user_usec, 700_000)
         self.assertEqual(stats.cpu_system_usec, 300_000)
 
-    @patch("autotune.resource.cgroup_monitor.subprocess.run")
+    @patch("perfrunbench.resource.cgroup_monitor.subprocess.run")
     def test_read_systemd_control_group_uses_systemctl_show(self, run) -> None:
         run.return_value.stdout = "/user.slice/autotuneai.scope\n"
         result = read_systemd_control_group("autotuneai.scope")

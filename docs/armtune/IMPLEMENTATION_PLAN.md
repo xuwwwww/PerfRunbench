@@ -3,7 +3,7 @@
 ## Principles
 
 - Preserve existing PerfRunbench commands and behavior.
-- Keep Arm-specific orchestration inside `autotune.arm_tune`.
+- Keep Arm-specific orchestration inside `perfrunbench.arm_tune`.
 - Reuse PerfRunbench run storage, process execution, resource controls,
   comparison, reporting, recommendation, and rollback infrastructure.
 - Version every serialized top-level artifact.

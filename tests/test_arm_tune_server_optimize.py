@@ -12,9 +12,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from autotune.arm_tune.benchmark.artifact_validation import validate_artifact_manifest
-from autotune.arm_tune.config import parse_optimize_config
-from autotune.arm_tune.schemas import (
+from perfrunbench.arm_tune.benchmark.artifact_validation import validate_artifact_manifest
+from perfrunbench.arm_tune.config import parse_optimize_config
+from perfrunbench.arm_tune.schemas import (
     ArchitectureInfo,
     ArmCpuIdentity,
     ArmHostCapabilities,
@@ -23,8 +23,8 @@ from autotune.arm_tune.schemas import (
     HostInspectionResult,
     ProductionValidation,
 )
-from autotune.arm_tune.targets.local import LocalArmTarget
-from autotune.cli import main
+from perfrunbench.arm_tune.targets.local import LocalArmTarget
+from perfrunbench.cli import main
 
 
 FIXTURE_SCRIPT = Path(__file__).parent / "fixtures" / "arm_tune" / "fake_llama_server.py"

@@ -8,13 +8,15 @@ proof is detected.
 ## Core Flow
 
 ```text
+bench -> saved local command runs -> compare
 run --auto
 -> platform validate
 -> serving recommendations
 -> ArmTune
 ```
 
-`run --auto` is the simplest command-workload entry. Without `--config`, it
+`bench` is the measurement-only entry and reuses the generic run store.
+`run --auto` is the tuning entry. Without `--config`, it
 builds an in-memory process-scoped configuration and uses a hard preset budget.
 `platform validate` records sanitized compatibility evidence for the current
 OS, architecture, accelerator, and already-installed runtimes. Serving and
@@ -37,20 +39,27 @@ workload identity
 
 | Component | Responsibility |
 | --- | --- |
-| `autotune.golden_path` | Public `init`, `doctor`, `tune`, `run --auto`, and `run --best` workflows. |
-| `autotune.recommendation` | RecommendationBundle generation, validation, canary, lease, status, rollback, and cache integration. |
-| `autotune.training_adapter` | Dependency-free and PyTorch-backed bounded training slice adapter. |
-| `autotune.platform_validation` | Sanitized, dependency-preserving local platform and runtime compatibility validation. |
-| `autotune.arm_tune` | Arm target inspection, SSH/local target orchestration, `llama.cpp` benchmarking, runtime search, build profiles, and Performance Passport evidence. |
-| `autotune.serving` | Workload-aware `llama-server` capability discovery, traffic profiles, deterministic load generation, Pareto selection, network plans, and serving recommendation guards. |
-| `autotune.system_profiles` | Host state snapshots, Linux system-profile planning, reversible leases, rollback, protocol separation, and boot-profile planning using fake-root validation. |
-| `autotune.resource` | Run directories, process execution, monitoring, CPU affinity, resource budgets, and cleanup. |
-| `autotune.report` | Markdown and HTML report helpers. |
+| `perfrunbench.golden_path` | Public `init`, `doctor`, `tune`, `run --auto`, and `run --best` workflows. |
+| `perfrunbench.recommendation` | RecommendationBundle generation, validation, canary, lease, status, rollback, and cache integration. |
+| `perfrunbench.training_adapter` | Dependency-free and PyTorch-backed bounded training slice adapter. |
+| `perfrunbench.platform_validation` | Sanitized, dependency-preserving local platform and runtime compatibility validation. |
+| `perfrunbench.arm_tune` | Arm target inspection, SSH/local target orchestration, `llama.cpp` benchmarking, runtime search, build profiles, and Performance Passport evidence. |
+| `perfrunbench.serving` | Workload-aware `llama-server` capability discovery, traffic profiles, deterministic load generation, Pareto selection, network plans, and serving recommendation guards. |
+| `perfrunbench.system_profiles` | Host state snapshots, Linux system-profile planning, reversible leases, rollback, protocol separation, and boot-profile planning using fake-root validation. |
+| `perfrunbench.resource` | Run directories, process execution, monitoring, CPU affinity, resource budgets, and cleanup. |
+| `perfrunbench.report` | Markdown and HTML report helpers. |
 
 BootTraceBench is external and experimental. It does not participate in default
 PerfRunbench recommendation eligibility.
 
 ## ArmTune Build/Runtime Path
+
+`perfrunbench/arm_tune/` is organized by role: `targets/` handles local or SSH
+execution, `adapters/` defines workload integration, `benchmark/` parses and
+preserves measurements, `build_profiles/` inspects and builds variants,
+`search/` and `server_search/` select bounded runtime candidates, `quality/`
+validates workload output, and `passport/` records claim eligibility. Generic
+run storage, execution, and reports remain in sibling core packages.
 
 ```mermaid
 flowchart LR

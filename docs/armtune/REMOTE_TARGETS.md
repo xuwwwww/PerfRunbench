@@ -54,7 +54,7 @@ Remote worker flow:
 The internal worker command shape is fixed:
 
 ```text
-python3 -m autotune.cli arm worker --job-spec <remote-json-path> --run-dir <remote-run-dir>
+python3 -m perfrunbench.cli arm worker --job-spec <remote-json-path> --run-dir <remote-run-dir>
 ```
 
 User-provided benchmark parameters are represented inside the uploaded JSON job
@@ -128,7 +128,7 @@ preserving downloaded files for debugging.
 
 ## Recommendation Operations
 
-`autotuneai arm passport` and `verify-passport` are controller-side evidence
+`perfrunbench arm passport` and `verify-passport` are controller-side evidence
 operations. RecommendationBundle validation and process-scoped guarded apply
 reuse PerfRunbench's generic recommendation safety model. They do not provision
 cloud resources, change AWS state, or require workload-specific semantic

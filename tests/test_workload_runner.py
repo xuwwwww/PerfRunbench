@@ -5,10 +5,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from autotune.resource.advanced_tuning import AdvancedRunOptions
-from autotune.resource.budget import ResourceBudget
-from autotune.resource.run_state import ACTIVE_TUNING_STATE, clear_active_tuning_state, load_active_tuning_state, load_manifest
-from autotune.resource.workload_runner import (
+from perfrunbench.resource.advanced_tuning import AdvancedRunOptions
+from perfrunbench.resource.budget import ResourceBudget
+from perfrunbench.resource.run_state import ACTIVE_TUNING_STATE, clear_active_tuning_state, load_active_tuning_state, load_manifest
+from perfrunbench.resource.workload_runner import (
     ChildSample,
     _resolve_command_executable,
     _resolve_executor,
@@ -154,7 +154,7 @@ class WorkloadRunnerTest(unittest.TestCase):
             ["numactl", "--cpunodebind", "0", "--membind", "0", "python", "tests/fixtures/write_metrics_workload.py"]
         )
 
-    @patch("autotune.resource.workload_runner.subprocess.run")
+    @patch("perfrunbench.resource.workload_runner.subprocess.run")
     def test_systemd_termination_kills_scope_before_wrapper(self, run_command) -> None:
         class FakeProcess:
             def __init__(self) -> None:
@@ -185,7 +185,7 @@ class WorkloadRunnerTest(unittest.TestCase):
         self.assertTrue(process.terminated)
         self.assertFalse(process.killed)
 
-    @patch("autotune.resource.workload_runner.collect_executor_capabilities")
+    @patch("perfrunbench.resource.workload_runner.collect_executor_capabilities")
     def test_auto_executor_falls_back_to_local(self, collect_capabilities) -> None:
         collect_capabilities.return_value = {
             "platform": "windows",
@@ -197,7 +197,7 @@ class WorkloadRunnerTest(unittest.TestCase):
         self.assertFalse(use_sudo)
         self.assertIn("selected_executor=local", notes)
 
-    @patch("autotune.resource.workload_runner.collect_executor_capabilities")
+    @patch("perfrunbench.resource.workload_runner.collect_executor_capabilities")
     def test_auto_executor_requires_explicit_sudo_permission(self, collect_capabilities) -> None:
         collect_capabilities.return_value = {
             "platform": "linux-wsl",
@@ -214,7 +214,7 @@ class WorkloadRunnerTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "requires sudo"):
             _resolve_executor("auto", use_sudo=False, allow_sudo_auto=False)
 
-    @patch("autotune.resource.workload_runner.collect_executor_capabilities")
+    @patch("perfrunbench.resource.workload_runner.collect_executor_capabilities")
     def test_auto_executor_can_use_sudo_when_allowed(self, collect_capabilities) -> None:
         collect_capabilities.return_value = {
             "platform": "linux-wsl",
@@ -233,7 +233,7 @@ class WorkloadRunnerTest(unittest.TestCase):
         self.assertTrue(use_sudo)
         self.assertIn("sudo_used=True", notes)
 
-    @patch("autotune.resource.workload_runner.collect_executor_capabilities")
+    @patch("perfrunbench.resource.workload_runner.collect_executor_capabilities")
     def test_auto_executor_can_select_docker(self, collect_capabilities) -> None:
         collect_capabilities.return_value = {
             "platform": "windows",
@@ -251,7 +251,7 @@ class WorkloadRunnerTest(unittest.TestCase):
         self.assertFalse(use_sudo)
         self.assertIn("selected_executor=docker", notes)
 
-    @patch("autotune.resource.workload_runner.shutil.which")
+    @patch("perfrunbench.resource.workload_runner.shutil.which")
     def test_resolve_command_executable_for_systemd_environment(self, which) -> None:
         which.return_value = "/env/bin/python"
         self.assertEqual(
@@ -259,7 +259,7 @@ class WorkloadRunnerTest(unittest.TestCase):
             ["/env/bin/python", "train.py"],
         )
 
-    @patch("autotune.resource.workload_runner.shutil.which")
+    @patch("perfrunbench.resource.workload_runner.shutil.which")
     def test_resolve_command_executable_leaves_explicit_paths(self, which) -> None:
         self.assertEqual(
             _resolve_command_executable(["/env/bin/python", "train.py"]),
@@ -282,8 +282,8 @@ class WorkloadRunnerTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "workload script does not exist: train.py"):
             validate_workload_command(["conda", "run", "-n", "demo", "python", "train.py"])
 
-    @patch("autotune.resource.workload_runner.restore_system_tuning")
-    @patch("autotune.resource.workload_runner.apply_system_tuning_to_run")
+    @patch("perfrunbench.resource.workload_runner.restore_system_tuning")
+    @patch("perfrunbench.resource.workload_runner.apply_system_tuning_to_run")
     def test_run_with_budget_applies_and_restores_system_tuning(self, apply_tuning, restore_tuning) -> None:
         apply_tuning.return_value = {"changes": [{"applied": True}]}
         restore_tuning.return_value = [{"key": "vm.swappiness", "return_code": 0}]
@@ -305,7 +305,7 @@ class WorkloadRunnerTest(unittest.TestCase):
         self.assertTrue(any(note.startswith("system_tuning_restore_seconds=") for note in manifest["notes"]))
         self.assertFalse(ACTIVE_TUNING_STATE.exists())
 
-    @patch("autotune.resource.workload_runner.apply_system_tuning_to_run")
+    @patch("perfrunbench.resource.workload_runner.apply_system_tuning_to_run")
     def test_run_with_budget_persists_active_tuning_when_restore_is_disabled(self, apply_tuning) -> None:
         apply_tuning.return_value = {"changes": [{"applied": True}]}
         clear_active_tuning_state()
@@ -327,8 +327,8 @@ class WorkloadRunnerTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "workload script does not exist: train.py"):
             run_with_budget(["python", "train.py"], ResourceBudget())
 
-    @patch("autotune.resource.workload_runner.restore_system_tuning")
-    @patch("autotune.resource.workload_runner.apply_system_tuning_to_run")
+    @patch("perfrunbench.resource.workload_runner.restore_system_tuning")
+    @patch("perfrunbench.resource.workload_runner.apply_system_tuning_to_run")
     def test_launch_performance_restores_system_tuning(self, apply_tuning, restore_tuning) -> None:
         apply_tuning.return_value = {"changes": [{"applied": True}]}
         restore_tuning.return_value = [{"key": "vm.swappiness", "return_code": 0}]

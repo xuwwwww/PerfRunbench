@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import unittest
 
-from autotune.arm_tune.benchmark.provenance import decide_benchmark_provenance
-from autotune.arm_tune.schemas import (
+from perfrunbench.arm_tune.benchmark.provenance import decide_benchmark_provenance
+from perfrunbench.arm_tune.schemas import (
     ArchitectureInfo,
     ArmCpuIdentity,
     ArmHostCapabilities,

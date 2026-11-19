@@ -12,8 +12,8 @@ so inside the workload only and skips when `torch` is unavailable.
 ## Quick Start
 
 ```bash
-autotuneai init --adapter pytorch-training --output autotune.yaml
-autotuneai run --auto --config autotune.yaml -- python train.py
+perfrunbench init --adapter pytorch-training --output perfrunbench.yaml
+perfrunbench run --auto --config perfrunbench.yaml -- python train.py
 ```
 
 `init` refuses to overwrite an existing config unless `--overwrite` is
@@ -115,7 +115,7 @@ stalled, or invalid-metric candidates into zero-valued measurements.
 reusable evidence without changing the underlying benchmark data:
 
 ```bash
-autotuneai report-training \
+perfrunbench report-training \
   --input .autotuneai/runs/<run-id>/pytorch_training/tuning_result.json \
   --output-dir results/reports/training-visuals
 ```

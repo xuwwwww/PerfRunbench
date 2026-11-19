@@ -5,7 +5,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 
 ## Run ID and Run-Directory Creation
 
-- Exact file path: `autotune/resource/run_state.py`
+- Exact file path: `perfrunbench/resource/run_state.py`
 - Exact class/function/symbol name: `RUNS_DIR`
 - Current responsibility: Defines the PerfRunbench run artifact root as
   `.autotuneai/runs`.
@@ -16,7 +16,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 - Planned tests: `tests/test_arm_tune_cli.py` verifies ArmTune output paths are
   nested under the existing run root when a run directory is supplied.
 
-- Exact file path: `autotune/resource/run_state.py`
+- Exact file path: `perfrunbench/resource/run_state.py`
 - Exact class/function/symbol name: `RunManifest`
 - Current responsibility: Dataclass for existing PerfRunbench run metadata.
 - How ArmTune will reuse it: Phase 1 will not instantiate it directly, but later
@@ -27,7 +27,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 - Planned tests: Later benchmark-phase tests should assert existing manifest
   fields remain unchanged.
 
-- Exact file path: `autotune/resource/run_state.py`
+- Exact file path: `perfrunbench/resource/run_state.py`
 - Exact class/function/symbol name: `create_run`
 - Current responsibility: Creates unique run IDs, run directories, initial
   manifests, git snapshots, and environment snapshots.
@@ -40,7 +40,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 
 ## Process Execution
 
-- Exact file path: `autotune/resource/workload_runner.py`
+- Exact file path: `perfrunbench/resource/workload_runner.py`
 - Exact class/function/symbol name: `run_with_budget`
 - Current responsibility: Runs a workload with resource monitoring, executor
   selection, tuning lifecycle, and run artifact writes.
@@ -53,7 +53,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 - Planned tests: Later fake workload tests should assert existing commands still
   work and ArmTune stores extra artifacts only under `armtune/`.
 
-- Exact file path: `autotune/resource/workload_runner.py`
+- Exact file path: `perfrunbench/resource/workload_runner.py`
 - Exact class/function/symbol name: `launch_performance`
 - Current responsibility: Runs a workload without resource sampling after
   applying cached performance tuning, then restores tuning.
@@ -65,7 +65,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 - Planned tests: Later confirmation-run tests should assert raw stdout/stderr
   are still captured by ArmTune-specific wrappers.
 
-- Exact file path: `autotune/resource/workload_runner.py`
+- Exact file path: `perfrunbench/resource/workload_runner.py`
 - Exact class/function/symbol name: `_open_process`
 - Current responsibility: Internal `subprocess.Popen` wrapper that starts a
   local process with process-group handling.
@@ -78,7 +78,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 
 ## Process Lifecycle and Cleanup
 
-- Exact file path: `autotune/resource/workload_runner.py`
+- Exact file path: `perfrunbench/resource/workload_runner.py`
 - Exact class/function/symbol name: `_tuning_lifecycle`
 - Current responsibility: Applies system/GPU tuning and restores it in a
   `finally` block.
@@ -90,7 +90,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 - Planned tests: Later target benchmark tests should simulate failure and
   verify cleanup artifacts.
 
-- Exact file path: `autotune/resource/workload_runner.py`
+- Exact file path: `perfrunbench/resource/workload_runner.py`
 - Exact class/function/symbol name: `_terminate_process_tree`
 - Current responsibility: Terminates local child processes and process groups,
   escalating from graceful termination to kill.
@@ -100,7 +100,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 - Backward-compatibility risk: High if called directly due to private API.
 - Planned tests: Existing workload runner tests plus later worker cleanup tests.
 
-- Exact file path: `autotune/resource/workload_runner.py`
+- Exact file path: `perfrunbench/resource/workload_runner.py`
 - Exact class/function/symbol name: `_terminate_systemd_scope`
 - Current responsibility: Kills a systemd scope and waits for the child process.
 - How ArmTune will reuse it: Reuse only through existing workload runner.
@@ -111,7 +111,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 
 ## Signal Handling
 
-- Exact file path: `autotune/resource/workload_runner.py`
+- Exact file path: `perfrunbench/resource/workload_runner.py`
 - Exact class/function/symbol name: `_interrupt_restore_guard`
 - Current responsibility: Temporarily handles SIGINT/SIGTERM, terminates the
   child process, and restores prior handlers.
@@ -126,7 +126,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 
 ## CPU Affinity
 
-- Exact file path: `autotune/resource/affinity.py`
+- Exact file path: `perfrunbench/resource/affinity.py`
 - Exact class/function/symbol name: `apply_cpu_affinity`
 - Current responsibility: Applies Linux process CPU affinity based on
   `ResourceBudget.allowed_threads`.
@@ -138,7 +138,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 - Planned tests: Later affinity-mode tests using monkeypatched psutil; Phase 1
   parser tests only inspect topology.
 
-- Exact file path: `autotune/resource/budget.py`
+- Exact file path: `perfrunbench/resource/budget.py`
 - Exact class/function/symbol name: `ResourceBudget.allowed_threads`
 - Current responsibility: Computes allowed thread count from reserved cores and
   CPU quota.
@@ -151,7 +151,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 
 ## Resource Sampling
 
-- Exact file path: `autotune/resource/workload_runner.py`
+- Exact file path: `perfrunbench/resource/workload_runner.py`
 - Exact class/function/symbol name: `ChildSample`
 - Current responsibility: Dataclass for sampled RSS, CPU, cgroup, and per-CPU
   metrics.
@@ -161,7 +161,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 - Backward-compatibility risk: Low if treated as generic resource data.
 - Planned tests: Existing run report and workload runner tests.
 
-- Exact file path: `autotune/resource/workload_runner.py`
+- Exact file path: `perfrunbench/resource/workload_runner.py`
 - Exact class/function/symbol name: `_monitor_child`
 - Current responsibility: Samples local process-tree CPU/memory usage.
 - How ArmTune will reuse it: Indirectly through `run_with_budget` only.
@@ -170,7 +170,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 - Planned tests: Existing workload runner tests; later ArmTune local benchmark
   smoke tests.
 
-- Exact file path: `autotune/resource/workload_runner.py`
+- Exact file path: `perfrunbench/resource/workload_runner.py`
 - Exact class/function/symbol name: `_summarize_timeline`
 - Current responsibility: Converts `ChildSample` rows into resource summary
   metrics.
@@ -181,7 +181,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 
 ## Cgroup, Systemd, Docker, and Local Execution
 
-- Exact file path: `autotune/resource/workload_runner.py`
+- Exact file path: `perfrunbench/resource/workload_runner.py`
 - Exact class/function/symbol name: `_resolve_executor`
 - Current responsibility: Chooses `local`, `systemd`, or `docker` executor and
   sudo mode.
@@ -192,7 +192,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 - Planned tests: Existing CLI and executor tests; later ArmTune local benchmark
   tests.
 
-- Exact file path: `autotune/resource/systemd_executor.py`
+- Exact file path: `perfrunbench/resource/systemd_executor.py`
 - Exact class/function/symbol name: `build_systemd_run_command`
 - Current responsibility: Builds a safe `systemd-run --scope` command with
   memory/CPU limits and environment variables.
@@ -204,7 +204,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 - Planned tests: Existing `tests/test_systemd_executor.py`; later ArmTune local
   target tests.
 
-- Exact file path: `autotune/resource/cgroup_monitor.py`
+- Exact file path: `perfrunbench/resource/cgroup_monitor.py`
 - Exact class/function/symbol name: `read_cgroup_stats`
 - Current responsibility: Reads cgroup memory and CPU counters.
 - How ArmTune will reuse it: Later target-side local benchmark monitoring can
@@ -214,7 +214,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 - Planned tests: Existing `tests/test_cgroup_monitor.py`; later ArmTune
   artifact tests.
 
-- Exact file path: `autotune/resource/docker_executor.py`
+- Exact file path: `perfrunbench/resource/docker_executor.py`
 - Exact class/function/symbol name: `build_docker_run_command`
 - Current responsibility: Builds a Docker command with CPU/memory limits.
 - How ArmTune will reuse it: Not used in Phase 1. Docker is not an initial
@@ -223,7 +223,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 - Backward-compatibility risk: Low if left untouched.
 - Planned tests: Existing `tests/test_docker_executor.py`.
 
-- Exact file path: `autotune/resource/executor_capabilities.py`
+- Exact file path: `perfrunbench/resource/executor_capabilities.py`
 - Exact class/function/symbol name: `collect_executor_capabilities`
 - Current responsibility: Reports local/systemd/Docker capability status.
 - How ArmTune will reuse it: `arm doctor` may report controller-side executor
@@ -235,7 +235,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 
 ## Paired Baseline Comparison
 
-- Exact file path: `autotune/resource/comparison_runner.py`
+- Exact file path: `perfrunbench/resource/comparison_runner.py`
 - Exact class/function/symbol name: `compare_tuning`
 - Current responsibility: Runs baseline/tuned pairs and records comparison
   JSON.
@@ -248,7 +248,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 - Planned tests: Existing `tests/test_comparison_runner.py`; later ArmTune
   search tests.
 
-- Exact file path: `autotune/resource/comparison_runner.py`
+- Exact file path: `perfrunbench/resource/comparison_runner.py`
 - Exact class/function/symbol name: `build_comparison_result`
 - Current responsibility: Builds comparison records from two existing run IDs.
 - How ArmTune will reuse it: Later passport/report phases may reuse or mirror
@@ -259,7 +259,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 
 ## Noise-Band Logic
 
-- Exact file path: `autotune/recommendation/optimizer.py`
+- Exact file path: `perfrunbench/recommendation/optimizer.py`
 - Exact class/function/symbol name: `DEFAULT_NOISE_BAND_PERCENT`
 - Current responsibility: Defines the default `+/-2%` noise band for existing
   recommendation decisions.
@@ -271,7 +271,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 - Planned tests: Existing `tests/test_optimizer.py`; later ArmTune statistics
   tests.
 
-- Exact file path: `autotune/recommendation/optimizer.py`
+- Exact file path: `perfrunbench/recommendation/optimizer.py`
 - Exact class/function/symbol name: `_decision_summary`
 - Current responsibility: Produces baseline-best, within-noise,
   meaningful-speedup, or regression interpretation.
@@ -281,7 +281,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 - Backward-compatibility risk: High if ArmTune depends on a private function.
 - Planned tests: Later public helper extraction tests if extraction is needed.
 
-- Exact file path: `autotune/recommendation/optimizer.py`
+- Exact file path: `perfrunbench/recommendation/optimizer.py`
 - Exact class/function/symbol name: `_run_thermal_controlled_trials`
 - Current responsibility: Runs candidate trials with nearby paired baseline
   controls for performance sweeps.
@@ -293,7 +293,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 
 ## Generic Serialization
 
-- Exact file path: `autotune/resource/run_state.py`
+- Exact file path: `perfrunbench/resource/run_state.py`
 - Exact class/function/symbol name: `write_json`
 - Current responsibility: Writes JSON with sorted keys and UTF-8 encoding.
 - How ArmTune will reuse it: Phase 1 should not use it for important ArmTune
@@ -303,7 +303,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 - Planned tests: `tests/test_arm_tune_protocol.py` should verify atomic JSON
   writes for ArmTune manifests.
 
-- Exact file path: `autotune/utils/config.py`
+- Exact file path: `perfrunbench/utils/config.py`
 - Exact class/function/symbol name: `load_config`
 - Current responsibility: Loads JSON/YAML config files with a PyYAML fallback.
 - How ArmTune will reuse it: Phase 1 config loading should call it, then apply
@@ -317,27 +317,27 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 - Exact class/function/symbol name: atomic JSON manifest writer
 - Current responsibility: Does not exist in generic PerfRunbench.
 - How ArmTune will reuse it: Not reusable; Phase 1 must add an ArmTune-local
-  atomic writer in `autotune/arm_tune/targets/protocol.py`.
+  atomic writer in `perfrunbench/arm_tune/targets/protocol.py`.
 - Modification required: Add new ArmTune-local implementation.
 - Backward-compatibility risk: Low because generic code is untouched.
 - Planned tests: `tests/test_arm_tune_protocol.py`.
 
 ## HTML and JSON Report Helpers
 
-- Exact file path: `autotune/report/run_report.py`
+- Exact file path: `perfrunbench/report/run_report.py`
 - Exact class/function/symbol name: `generate_run_report`
 - Current responsibility: Generates Markdown or HTML reports for existing
   PerfRunbench run directories.
 - How ArmTune will reuse it: Not used in Phase 1. Later ArmTune reports should
   reuse styling/helper patterns but keep Arm-specific sections under
-  `autotune.arm_tune.report`.
+  `perfrunbench.arm_tune.report`.
 - Modification required: No for Phase 1.
 - Backward-compatibility risk: Medium if Arm-specific sections are inserted
   into generic reports too early.
 - Planned tests: Existing `tests/test_run_report.py`; later ArmTune report
   smoke tests.
 
-- Exact file path: `autotune/report/comparison_report.py`
+- Exact file path: `perfrunbench/report/comparison_report.py`
 - Exact class/function/symbol name: `generate_comparison_report`
 - Current responsibility: Generates Markdown or HTML reports for comparison
   JSON files.
@@ -348,7 +348,7 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 - Planned tests: Existing `tests/test_run_report.py`; later ArmTune comparison
   report tests.
 
-- Exact file path: `autotune/resource/run_state.py`
+- Exact file path: `perfrunbench/resource/run_state.py`
 - Exact class/function/symbol name: `write_json`
 - Current responsibility: Generic JSON artifact helper.
 - How ArmTune will reuse it: Non-critical JSON only; important ArmTune manifests
@@ -360,20 +360,20 @@ reuse. If a required capability is missing, the gap is stated explicitly.
 
 ## CLI Parser Insertion Point
 
-- Exact file path: `autotune/cli.py`
+- Exact file path: `perfrunbench/cli.py`
 - Exact class/function/symbol name: `build_parser`
-- Current responsibility: Creates the top-level `autotuneai` argparse parser
+- Current responsibility: Creates the top-level `perfrunbench` argparse parser
   and all existing subcommands.
 - How ArmTune will reuse it: Add a minimal `arm` subparser that forwards
-  remaining arguments to `autotune.arm_tune.cli.main`.
+  remaining arguments to `perfrunbench.arm_tune.cli.main`.
 - Modification required: Yes, minimal insertion only.
 - Backward-compatibility risk: Medium because this is the top-level CLI; tests
   must verify existing commands still dispatch.
-- Planned tests: `tests/test_arm_tune_cli.py` for `autotuneai arm doctor` and
-  `autotuneai arm inspect-host`; existing `tests/test_cli.py` remains covered
+- Planned tests: `tests/test_arm_tune_cli.py` for `perfrunbench arm doctor` and
+  `perfrunbench arm inspect-host`; existing `tests/test_cli.py` remains covered
   by the fast suite.
 
-- Exact file path: `autotune/cli.py`
+- Exact file path: `perfrunbench/cli.py`
 - Exact class/function/symbol name: `main`
 - Current responsibility: Parses top-level args and dispatches to a subcommand
   handler.

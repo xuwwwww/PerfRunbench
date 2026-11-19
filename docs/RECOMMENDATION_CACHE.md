@@ -21,10 +21,10 @@ Each cache entry points at a validated RecommendationBundle and records:
 Cache operations:
 
 ```bash
-autotuneai cache list
-autotuneai cache show <cache-id>
-autotuneai cache invalidate <cache-id>
-autotuneai cache gc
+perfrunbench cache list
+perfrunbench cache show <cache-id>
+perfrunbench cache invalidate <cache-id>
+perfrunbench cache gc
 ```
 
 ## Match States

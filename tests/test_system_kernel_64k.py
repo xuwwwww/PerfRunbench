@@ -7,10 +7,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from autotune.cli import main as autotune_main
-from autotune.recommendation.schemas import atomic_write_json
-from autotune.system_profiles.boot_readiness import collect_boot_inventory, build_one_time_boot_plan, verify_one_time_boot_plan
-from autotune.system_profiles.kernel_64k import (
+from perfrunbench.cli import main as autotune_main
+from perfrunbench.recommendation.schemas import atomic_write_json
+from perfrunbench.system_profiles.boot_readiness import collect_boot_inventory, build_one_time_boot_plan, verify_one_time_boot_plan
+from perfrunbench.system_profiles.kernel_64k import (
     build_grub_default_plan,
     build_kernel_cleanup_plan,
     build_kernel_experiment_plan,

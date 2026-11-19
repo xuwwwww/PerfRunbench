@@ -7,8 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from autotune.resource.budget import ResourceBudget
-from autotune.source_tuner.tuned_runner import SourceEdit, run_tuned_with_budget
+from perfrunbench.resource.budget import ResourceBudget
+from perfrunbench.source_tuner.tuned_runner import SourceEdit, run_tuned_with_budget
 
 
 def main() -> None:

@@ -7,16 +7,16 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from autotune.arm_tune.build_profiles.builder import run_build_profile
-from autotune.arm_tune.build_profiles.comparison import run_profile_comparison
-from autotune.arm_tune.build_profiles.compiler import duplicate_effective_profiles, effective_signature, probe_compiler_target
-from autotune.arm_tune.build_profiles.portability import evaluate_native_binary_reuse
-from autotune.arm_tune.build_profiles.schemas import NativeBinaryScope
-from autotune.arm_tune.benchmark.artifact_validation import validate_artifact_manifest
-from autotune.arm_tune.errors import ArmTuneConfigError
-from autotune.arm_tune.passport.generator import generate_passport
-from autotune.arm_tune.passport.verification import verify_passport
-from autotune.arm_tune.targets.protocol import atomic_write_json
+from perfrunbench.arm_tune.build_profiles.builder import run_build_profile
+from perfrunbench.arm_tune.build_profiles.comparison import run_profile_comparison
+from perfrunbench.arm_tune.build_profiles.compiler import duplicate_effective_profiles, effective_signature, probe_compiler_target
+from perfrunbench.arm_tune.build_profiles.portability import evaluate_native_binary_reuse
+from perfrunbench.arm_tune.build_profiles.schemas import NativeBinaryScope
+from perfrunbench.arm_tune.benchmark.artifact_validation import validate_artifact_manifest
+from perfrunbench.arm_tune.errors import ArmTuneConfigError
+from perfrunbench.arm_tune.passport.generator import generate_passport
+from perfrunbench.arm_tune.passport.verification import verify_passport
+from perfrunbench.arm_tune.targets.protocol import atomic_write_json
 
 
 class ArmTuneCpuBuildProfileTest(unittest.TestCase):

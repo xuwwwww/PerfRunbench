@@ -72,7 +72,7 @@ command string. The MVP fields are:
 The fixed worker invocation shape is:
 
 ```text
-python3 -m autotune.cli arm worker --job-spec <path> --run-dir <path>
+python3 -m perfrunbench.cli arm worker --job-spec <path> --run-dir <path>
 ```
 
 The controller may configure a different Python executable or module path, but
@@ -93,7 +93,7 @@ Before production benchmark commands, the SSH target must verify:
 Initial target:
 
 ```text
-autotune/
+perfrunbench/
   arm_tune/
     __init__.py
     cli.py
@@ -135,7 +135,7 @@ report/
 Phase 3B.1 introduces a narrow runtime adapter boundary:
 
 ```text
-autotune/arm_tune/adapters/
+perfrunbench/arm_tune/adapters/
   base.py
   llama_bench.py
   llama_server.py
@@ -167,40 +167,40 @@ ArmTune-specific artifacts live under:
 
 ## CLI Shape
 
-The top-level CLI remains `autotuneai`. The guided product entry asks for a
+The top-level CLI remains `perfrunbench`. The guided product entry asks for a
 workload adapter and detects architecture from the controller and target:
 
 ```text
-autotuneai guide
-autotuneai init --adapter llama-bench
-autotuneai inference doctor
-autotuneai inference inspect-host
-autotuneai inference benchmark
-autotuneai inference optimize
+perfrunbench guide
+perfrunbench init --adapter llama-bench
+perfrunbench inference doctor
+perfrunbench inference inspect-host
+perfrunbench inference benchmark
+perfrunbench inference optimize
 ```
 
 The historical ArmTune command group remains a backward-compatible alias:
 
 ```text
-autotuneai arm doctor
-autotuneai arm inspect-host
-autotuneai arm inspect-build
-autotuneai arm benchmark
-autotuneai arm optimize
-autotuneai arm profile
-autotuneai arm passport
-autotuneai arm compare
-autotuneai arm ci-check
-autotuneai arm demo
+perfrunbench arm doctor
+perfrunbench arm inspect-host
+perfrunbench arm inspect-build
+perfrunbench arm benchmark
+perfrunbench arm optimize
+perfrunbench arm profile
+perfrunbench arm passport
+perfrunbench arm compare
+perfrunbench arm ci-check
+perfrunbench arm demo
 ```
 
-`autotune/cli.py` contains thin dispatchers for both `inference` and the legacy
+`perfrunbench/cli.py` contains thin dispatchers for both `inference` and the legacy
 `arm` alias. Both route to the same ArmTune implementation and therefore cannot
 diverge in benchmark or evidence semantics.
 
 ## Doctor Status Semantics
 
-`autotuneai arm doctor` reports diagnostics, not benchmark success. It may
+`perfrunbench arm doctor` reports diagnostics, not benchmark success. It may
 return exit code 0 when diagnostics complete successfully even if no production
 Arm target is ready.
 
@@ -238,7 +238,7 @@ path, not an optimization search and not a production performance claim.
 The public command is:
 
 ```text
-autotuneai arm benchmark --config <path>
+perfrunbench arm benchmark --config <path>
 ```
 
 The command creates a PerfRunbench run directory and stores ArmTune artifacts
@@ -363,7 +363,7 @@ real-Arm smoke scaffolding.
 
 ## Phase 3A Repeated Search Architecture
 
-Phase 3A introduces `autotuneai arm optimize` as a performance-only search
+Phase 3A introduces `perfrunbench arm optimize` as a performance-only search
 command built on top of the Phase 2A/2B `benchmark.llama_bench` worker
 operation. It does not introduce arbitrary remote shell commands and does not
 add cloud instance control.
@@ -371,7 +371,7 @@ add cloud instance control.
 The controller owns search orchestration:
 
 - load and validate the same benchmark target, executable, model, and token
-  configuration used by `autotuneai arm benchmark`
+  configuration used by `perfrunbench arm benchmark`
 - inspect the target once before search
 - inspect the `llama-bench` binary help output before generating optional flags
 - generate a small staged candidate set from visible target topology
@@ -420,7 +420,7 @@ Recommendation semantics are conservative:
 
 ## Phase 3B.1 llama-server Benchmark Foundation
 
-Phase 3B.1 extends `autotuneai arm benchmark --config <path>` with a validated
+Phase 3B.1 extends `perfrunbench arm benchmark --config <path>` with a validated
 runtime mode:
 
 ```json
@@ -496,7 +496,7 @@ operations against local files and loopback-only server endpoints.
 New Phase 5 packages:
 
 ```text
-autotune/arm_tune/build_profiles/
+perfrunbench/arm_tune/build_profiles/
   __init__.py
   schemas.py
   definitions.py
@@ -505,7 +505,7 @@ autotune/arm_tune/build_profiles/
   evidence.py
   comparison.py
 
-autotune/arm_tune/passport/
+perfrunbench/arm_tune/passport/
   __init__.py
   schemas.py
   generator.py
@@ -534,12 +534,12 @@ libraries, runtime logs, or build output.
 Phase 5 exposes these public commands:
 
 ```text
-autotuneai arm build-plan --config <path>
-autotuneai arm build-profile --config <path>
-autotuneai arm inspect-build --config <path>
-autotuneai arm profile-compare --config <path>
-autotuneai arm passport --comparison-result <path>
-autotuneai arm verify-passport --passport <path>
+perfrunbench arm build-plan --config <path>
+perfrunbench arm build-profile --config <path>
+perfrunbench arm inspect-build --config <path>
+perfrunbench arm profile-compare --config <path>
+perfrunbench arm passport --comparison-result <path>
+perfrunbench arm verify-passport --passport <path>
 ```
 
 Profile comparison reuses the server benchmark layer. It compares only
@@ -717,10 +717,10 @@ controller CLI
 The public entrypoints are:
 
 ```bash
-autotuneai run -- <command>
-autotuneai tune --config <config> -- <command>
-autotuneai run --best --config <config> -- <command>
-autotuneai run --auto --config <config> -- <command>
+perfrunbench run -- <command>
+perfrunbench tune --config <config> -- <command>
+perfrunbench run --best --config <config> -- <command>
+perfrunbench run --auto --config <config> -- <command>
 ```
 
 The command after `--` remains an argv list. The golden-path code validates
@@ -823,15 +823,15 @@ guide
 -> recommendation validate / dry-run apply / canary / rollback
 ```
 
-`autotuneai init --adapter llama-bench` writes configuration only.
-`autotuneai guide` either describes local workflows or reads and validates a
+`perfrunbench init --adapter llama-bench` writes configuration only.
+`perfrunbench guide` either describes local workflows or reads and validates a
 generated project bundle. Neither command contacts an SSH
 target, executes a benchmark, creates cloud resources, or promotes evidence.
 
 The entrypoint is architecture-neutral. A Windows or Linux x86-64 controller
 can run local command workloads and can orchestrate a remote Linux Arm64
 target. ArmTune activates when target inspection, build profiles, topology, or
-inference evidence is Arm-specific. The `autotuneai arm` namespace remains an
+inference evidence is Arm-specific. The `perfrunbench arm` namespace remains an
 advanced and backward-compatible command surface.
 
 The `quick`, `standard`, and `deep` presets constrain warm-up, measured,

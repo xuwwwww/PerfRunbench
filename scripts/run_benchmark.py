@@ -7,11 +7,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from autotune.profiler.benchmark_runner import filter_real_configs, real_profile, synthetic_profile, write_records
-from autotune.resource.affinity import apply_cpu_affinity, filter_thread_budget
-from autotune.resource.budget import ResourceBudget
-from autotune.tuner.search_space import build_search_space
-from autotune.utils.config import load_config
+from perfrunbench.profiler.benchmark_runner import filter_real_configs, real_profile, synthetic_profile, write_records
+from perfrunbench.resource.affinity import apply_cpu_affinity, filter_thread_budget
+from perfrunbench.resource.budget import ResourceBudget
+from perfrunbench.tuner.search_space import build_search_space
+from perfrunbench.utils.config import load_config
 
 
 def main() -> None:

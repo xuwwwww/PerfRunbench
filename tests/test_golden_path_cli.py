@@ -8,16 +8,16 @@ import unittest
 from contextlib import chdir, redirect_stdout
 from pathlib import Path
 
-from autotune.cli import main
-from autotune.golden_path.cache import invalidate_cache_entry, lookup_cache
-from autotune.golden_path.config import (
+from perfrunbench.cli import main
+from perfrunbench.golden_path.cache import invalidate_cache_entry, lookup_cache
+from perfrunbench.golden_path.config import (
     PRESET_DEFAULTS,
     cache_root,
     default_command_config,
     load_golden_path_config,
 )
-from autotune.golden_path.identity import build_workload_identity, environment_fingerprint_for_command, resolved_argv
-from autotune.golden_path.runner import tune_command_config
+from perfrunbench.golden_path.identity import build_workload_identity, environment_fingerprint_for_command, resolved_argv
+from perfrunbench.golden_path.runner import tune_command_config
 
 
 class GoldenPathCliTest(unittest.TestCase):
@@ -94,7 +94,7 @@ class GoldenPathCliTest(unittest.TestCase):
             self.assertEqual(code, 0)
             payload = json.loads(output.getvalue())
             self.assertIn(payload["auto_status"], {"cache_hit", "newly_tuned", "no_eligible_candidate"})
-            self.assertFalse((temp_path / "autotune.generated.json").exists())
+            self.assertFalse((temp_path / "perfrunbench.generated.json").exists())
 
     def test_config_free_auto_saves_only_when_requested(self) -> None:
         with tempfile.TemporaryDirectory(dir=Path.cwd()) as temp_dir:
@@ -250,7 +250,7 @@ def _write_fake_workload(root: Path) -> Path:
 
 
 def _write_config(root: Path) -> Path:
-    config = root / "autotune.json"
+    config = root / "perfrunbench.json"
     payload = {
         "schema_version": "1.0",
         "workload": {"adapter": "generic-command", "timeout_seconds": 20},

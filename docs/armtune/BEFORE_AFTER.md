@@ -93,7 +93,7 @@ review before public before/after claims.
 
 The audited repository already had:
 
-- `autotuneai` CLI.
+- `perfrunbench` CLI.
 - Resource budgets.
 - Local, systemd, and Docker execution support.
 - CPU affinity helpers.
@@ -124,8 +124,8 @@ for the Phase 1 checkpoint are:
 
 ```text
 AGENTS.md
-autotune/cli.py
-autotune/arm_tune/
+perfrunbench/cli.py
+perfrunbench/arm_tune/
 docs/armtune/
 tests/test_arm_tune_cli.py
 tests/test_arm_tune_config.py
@@ -136,7 +136,7 @@ tests/test_arm_tune_targets.py
 
 Phase 1 implements configuration validation, versioned schemas, target
 abstractions, local host inspection, structured SSH worker invocation, worker
-protocol validation, `autotuneai arm doctor`, and `autotuneai arm
+protocol validation, `perfrunbench arm doctor`, and `perfrunbench arm
 inspect-host`.
 
 Phase 1 does not implement llama.cpp execution, candidate search, quality
@@ -156,9 +156,9 @@ checkpoint:
 
 ```text
 README.md
-autotune/resource/run_state.py
-autotune/resource/workload_runner.py
-autotune/runtime_tuner/env.py
+perfrunbench/resource/run_state.py
+perfrunbench/resource/workload_runner.py
+perfrunbench/runtime_tuner/env.py
 examples/timm_inference_benchmark.py
 examples/timm_inference_benchmark_config.yaml
 ```

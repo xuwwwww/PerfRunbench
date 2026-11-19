@@ -8,12 +8,12 @@ from contextlib import contextmanager, redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from autotune.arm_tune.build_profiles.builder import run_build_profile, write_build_plan
-from autotune.arm_tune.build_profiles.comparison import run_profile_comparison
-from autotune.arm_tune.passport.generator import generate_passport
-from autotune.arm_tune.passport.verification import verify_passport
-from autotune.arm_tune.targets.protocol import atomic_write_json
-from autotune.cli import main
+from perfrunbench.arm_tune.build_profiles.builder import run_build_profile, write_build_plan
+from perfrunbench.arm_tune.build_profiles.comparison import run_profile_comparison
+from perfrunbench.arm_tune.passport.generator import generate_passport
+from perfrunbench.arm_tune.passport.verification import verify_passport
+from perfrunbench.arm_tune.targets.protocol import atomic_write_json
+from perfrunbench.cli import main
 
 
 class ArmTuneCompetitionEvidenceTest(unittest.TestCase):

@@ -13,10 +13,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from autotune.arm_tune.cli import main as arm_main
-from autotune.arm_tune.config import parse_optimize_config
-from autotune.arm_tune.errors import ArmTuneConfigError
-from autotune.arm_tune.schemas import (
+from perfrunbench.arm_tune.cli import main as arm_main
+from perfrunbench.arm_tune.config import parse_optimize_config
+from perfrunbench.arm_tune.errors import ArmTuneConfigError
+from perfrunbench.arm_tune.schemas import (
     ArchitectureInfo,
     ArmCpuIdentity,
     ArmHostCapabilities,
@@ -25,16 +25,16 @@ from autotune.arm_tune.schemas import (
     HostInspectionResult,
     ProductionValidation,
 )
-from autotune.arm_tune.search.candidates import (
+from perfrunbench.arm_tune.search.candidates import (
     SearchCandidate,
     generate_affinity_candidates,
     generate_batch_candidates,
     generate_thread_candidates,
     generate_thread_counts,
 )
-from autotune.arm_tune.search.runner import SearchConfig, build_stage_schedule, run_search
-from autotune.arm_tune.search.statistics import classify_noise_band, summarize_metric
-from autotune.arm_tune.targets.local import LocalArmTarget
+from perfrunbench.arm_tune.search.runner import SearchConfig, build_stage_schedule, run_search
+from perfrunbench.arm_tune.search.statistics import classify_noise_band, summarize_metric
+from perfrunbench.arm_tune.targets.local import LocalArmTarget
 
 
 FIXTURE_SCRIPT = Path(__file__).parent / "fixtures" / "arm_tune" / "fake_llama_bench.py"
@@ -381,7 +381,7 @@ class ArmTuneSearchTest(unittest.TestCase):
                     },
                 ),
             )
-            with _cwd(root), patch("autotune.arm_tune.cli._target_from_spec", return_value=_SyntheticLocalTarget(logical_cpus=2)):
+            with _cwd(root), patch("perfrunbench.arm_tune.cli._target_from_spec", return_value=_SyntheticLocalTarget(logical_cpus=2)):
                 with patch.dict(os.environ, {"FAKE_LLAMA_BENCH_HELP_MODE": "full"}), redirect_stdout(io.StringIO()):
                     exit_code = arm_main(
                         [

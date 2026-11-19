@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "perfrunbench"
 version = "0.3.1"
-description = "PerfRunbench: resource-aware workload benchmarking, tuning, and performance comparison toolkit."
+description = "PerfRunbench: A Cross-Platform Framework for Reproducible Performance Benchmarking and Runtime Tuning."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -33,7 +33,8 @@ dev = [
 ]
 
 [project.scripts]
-autotuneai = "autotune.cli:main"
+perfrunbench = "perfrunbench.cli:main"
+autotuneai = "perfrunbench.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["autotune*"]
+include = ["perfrunbench*", "autotune*"]

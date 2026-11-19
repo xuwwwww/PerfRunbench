@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import unittest
 
-from autotune.profiler.benchmark_runner import synthetic_profile
-from autotune.profiler.benchmark_runner import filter_real_configs
-from autotune.tuner.exhaustive_search import run_exhaustive_search
-from autotune.tuner.objective import Objective
-from autotune.tuner.search_space import InferenceConfig
+from perfrunbench.profiler.benchmark_runner import synthetic_profile
+from perfrunbench.profiler.benchmark_runner import filter_real_configs
+from perfrunbench.tuner.exhaustive_search import run_exhaustive_search
+from perfrunbench.tuner.objective import Objective
+from perfrunbench.tuner.search_space import InferenceConfig
 
 
 class TunerTest(unittest.TestCase):

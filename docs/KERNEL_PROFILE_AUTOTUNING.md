@@ -94,11 +94,11 @@ New planning profile IDs:
 The read-only CLI surface is:
 
 ```text
-autotuneai system boot-doctor --json
-autotuneai system kernel-inventory --json
-autotuneai system boot-plan --profile <profile> --inventory <inventory.json>
-autotuneai system boot-plan verify --plan <plan.json>
-autotuneai system recovery-plan --inventory <inventory.json>
+perfrunbench system boot-doctor --json
+perfrunbench system kernel-inventory --json
+perfrunbench system boot-plan --profile <profile> --inventory <inventory.json>
+perfrunbench system boot-plan verify --plan <plan.json>
+perfrunbench system recovery-plan --inventory <inventory.json>
 ```
 
 Phase 21C0 includes no real reboot command and no bootloader write command.
@@ -190,12 +190,12 @@ generating initramfs, or rebooting a machine.
 New plan-only commands:
 
 ```text
-autotuneai system kernel-package-plan --profile aws-arm64-64k --inventory <inventory.json>
-autotuneai system kernel-package-plan verify --plan <plan.json>
-autotuneai system grub-default-plan --inventory <inventory.json> --safe-entry <entry-id>
-autotuneai system kernel-experiment-plan --profile <G4|G5|G6|G7> --inventory <inventory.json>
-autotuneai system kernel-experiment-plan verify --plan <plan.json>
-autotuneai system kernel-cleanup-plan --before <before.json> --after <after.json>
+perfrunbench system kernel-package-plan --profile aws-arm64-64k --inventory <inventory.json>
+perfrunbench system kernel-package-plan verify --plan <plan.json>
+perfrunbench system grub-default-plan --inventory <inventory.json> --safe-entry <entry-id>
+perfrunbench system kernel-experiment-plan --profile <G4|G5|G6|G7> --inventory <inventory.json>
+perfrunbench system kernel-experiment-plan verify --plan <plan.json>
+perfrunbench system kernel-cleanup-plan --before <before.json> --after <after.json>
 ```
 
 The 64K package transaction model requires an apt simulation and rejects kernel

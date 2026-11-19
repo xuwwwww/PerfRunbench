@@ -3,9 +3,9 @@ from __future__ import annotations
 import unittest
 from unittest.mock import patch
 
-from autotune.resource.budget import ResourceBudget
-from autotune.resource.affinity import filter_thread_budget
-from autotune.tuner.search_space import InferenceConfig
+from perfrunbench.resource.budget import ResourceBudget
+from perfrunbench.resource.affinity import filter_thread_budget
+from perfrunbench.tuner.search_space import InferenceConfig
 
 
 class ResourceBudgetTest(unittest.TestCase):
@@ -41,7 +41,7 @@ class ResourceBudgetTest(unittest.TestCase):
             InferenceConfig("pytorch", 1, 1, "fp32", "disable"),
             InferenceConfig("pytorch", 1, 128, "fp32", "disable"),
         ]
-        with patch("autotune.resource.affinity.get_logical_cpu_count", return_value=8):
+        with patch("perfrunbench.resource.affinity.get_logical_cpu_count", return_value=8):
             filtered = filter_thread_budget(configs, budget)
         self.assertEqual(filtered, configs[:1])
 

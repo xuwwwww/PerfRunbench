@@ -8,9 +8,9 @@ import time
 from pathlib import Path
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
-if (_REPO_ROOT / "autotune" / "training_metrics.py").exists():
+if (_REPO_ROOT / "perfrunbench" / "training_metrics.py").exists():
     sys.path.insert(0, str(_REPO_ROOT))
-from autotune.training_metrics import emit_result, emit_step
+from perfrunbench.training_metrics import emit_result, emit_step
 
 
 def main() -> int:

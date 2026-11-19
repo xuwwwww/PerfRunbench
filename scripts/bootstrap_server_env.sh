@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ENV_NAME="${AUTOTUNEAI_ENV_NAME:-autotuneai-benchmark}"
-ENV_FILE="${AUTOTUNEAI_ENV_FILE:-environment-benchmark.yml}"
+ENV_NAME="${PERFRUNBENCH_ENV_NAME:-${AUTOTUNEAI_ENV_NAME:-perfrunbench-benchmark}}"
+ENV_FILE="${PERFRUNBENCH_ENV_FILE:-${AUTOTUNEAI_ENV_FILE:-environment-benchmark.yml}}"
 CONDA_BIN="${CONDA_EXE:-}"
 INSTALL_MINIFORGE=0
 MINIFORGE_PREFIX="${AUTOTUNEAI_MINIFORGE_PREFIX:-$HOME/miniforge3}"
@@ -18,7 +18,7 @@ Create or repair the PerfRunbench benchmark environment on a Linux/WSL/server ho
 The script does not require `conda activate`; it uses `conda run`.
 
 Options:
-  --env-name NAME          Conda env name. Default: autotuneai-benchmark
+  --env-name NAME          Conda env name. Default: perfrunbench-benchmark
   --env-file PATH          Environment file. Default: environment-benchmark.yml
   --conda PATH             Explicit conda or mamba executable.
   --install-miniforge      Install Miniforge under --miniforge-prefix if conda is missing.
@@ -177,7 +177,7 @@ fi
 "$CONDA_BIN" run -n "$ENV_NAME" python -m pip install -e .
 
 "$CONDA_BIN" run -n "$ENV_NAME" python -c 'import google.protobuf, torch; print("protobuf", google.protobuf.__version__); print("torch", torch.__version__); print("cuda", torch.cuda.is_available()); print("device", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "none")'
-"$CONDA_BIN" run -n "$ENV_NAME" autotuneai --help >/dev/null
+"$CONDA_BIN" run -n "$ENV_NAME" perfrunbench --help >/dev/null
 
 if command -v nvidia-smi >/dev/null 2>&1; then
   nvidia-smi -L || true
@@ -185,7 +185,7 @@ else
   echo "nvidia-smi was not found on PATH; GPU tuning/pressure tests may not be available."
 fi
 
-"$CONDA_BIN" run -n "$ENV_NAME" autotuneai executors --probe-systemd --check-sudo-cache || true
+"$CONDA_BIN" run -n "$ENV_NAME" perfrunbench executors --probe-systemd --check-sudo-cache || true
 
 if [[ "$RUN_TESTS" -eq 1 ]]; then
   "$CONDA_BIN" run -n "$ENV_NAME" python scripts/run_tests.py --fast
@@ -203,7 +203,7 @@ cat <<EOF
 Server environment is ready.
 
 Use without activating the shell:
-  $CONDA_BIN run -n $ENV_NAME autotuneai inspect
+  $CONDA_BIN run -n $ENV_NAME perfrunbench inspect
 
 Or activate manually:
   $ACTIVATE_SETUP
@@ -211,5 +211,5 @@ Or activate manually:
 
 Suggested GPU performance smoke:
   sudo -v
-  autotuneai optimize-performance --target gpu --executor systemd --sudo --gpu-tuning-sudo --monitor-mode minimal --time-budget-hours 0.2 --max-candidates 4 --repeat 2 --warmup-runs 1 --cooldown-seconds 2 -- python examples/gpu_training_pressure.py --config examples/gpu_training_pressure_sweep_config.yaml
+  perfrunbench optimize-performance --target gpu --executor systemd --sudo --gpu-tuning-sudo --monitor-mode minimal --time-budget-hours 0.2 --max-candidates 4 --repeat 2 --warmup-runs 1 --cooldown-seconds 2 -- python examples/gpu_training_pressure.py --config examples/gpu_training_pressure_sweep_config.yaml
 EOF

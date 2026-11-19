@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-ENV_NAME="${AUTOTUNEAI_ENV_NAME:-autotuneai-benchmark}"
+ENV_NAME="${PERFRUNBENCH_ENV_NAME:-${AUTOTUNEAI_ENV_NAME:-perfrunbench-benchmark}}"
 CONDA_BIN="${CONDA_EXE:-}"
 MINIFORGE_PREFIX="${AUTOTUNEAI_MINIFORGE_PREFIX:-$HOME/miniforge3}"
 
@@ -13,13 +13,13 @@ Run read-only diagnostics for a Linux/WSL/server PerfRunbench benchmark environm
 This script does not create, update, or delete conda environments.
 
 Options:
-  --env-name NAME          Conda env name. Default: autotuneai-benchmark
+  --env-name NAME          Conda env name. Default: perfrunbench-benchmark
   --conda PATH             Explicit conda or mamba executable.
   -h, --help               Show this help.
 
 Examples:
   bash scripts/diagnose_server_env.sh
-  bash scripts/diagnose_server_env.sh --env-name autotuneai-benchmark
+  bash scripts/diagnose_server_env.sh --env-name perfrunbench-benchmark
 EOF
 }
 
@@ -103,9 +103,9 @@ echo "env: $ENV_NAME"
 run_step "conda sees environment" "$CONDA_BIN" run -n "$ENV_NAME" python --version || failures=$((failures + 1))
 
 run_step "editable package and CLI import" "$CONDA_BIN" run -n "$ENV_NAME" python - <<'PY' || failures=$((failures + 1))
-import autotune
-from autotune.cli import main
-print("autotune package:", getattr(autotune, "__file__", "unknown"))
+import perfrunbench
+from perfrunbench.cli import main
+print("perfrunbench package:", getattr(perfrunbench, "__file__", "unknown"))
 print("cli main:", callable(main))
 PY
 
@@ -119,7 +119,7 @@ print("cuda available:", torch.cuda.is_available())
 print("cuda device:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "none")
 PY
 
-run_step "autotuneai CLI" "$CONDA_BIN" run -n "$ENV_NAME" autotuneai --help >/dev/null || failures=$((failures + 1))
+run_step "perfrunbench CLI" "$CONDA_BIN" run -n "$ENV_NAME" perfrunbench --help >/dev/null || failures=$((failures + 1))
 
 if command -v nvidia-smi >/dev/null 2>&1; then
   run_step "nvidia-smi visible" nvidia-smi -L || failures=$((failures + 1))
@@ -129,7 +129,7 @@ else
   failures=$((failures + 1))
 fi
 
-run_step "executor capability probe" "$CONDA_BIN" run -n "$ENV_NAME" autotuneai executors --probe-systemd --check-sudo-cache || true
+run_step "executor capability probe" "$CONDA_BIN" run -n "$ENV_NAME" perfrunbench executors --probe-systemd --check-sudo-cache || true
 
 echo
 if [[ "$failures" -eq 0 ]]; then

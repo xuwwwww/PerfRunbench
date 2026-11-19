@@ -3,12 +3,12 @@ from __future__ import annotations
 import unittest
 from unittest.mock import patch
 
-from autotune.resource.budget import ResourceBudget
-from autotune.resource.docker_executor import build_docker_run_command
+from perfrunbench.resource.budget import ResourceBudget
+from perfrunbench.resource.docker_executor import build_docker_run_command
 
 
 class DockerExecutorTest(unittest.TestCase):
-    @patch("autotune.resource.docker_executor.shutil.which", return_value="/usr/bin/docker")
+    @patch("perfrunbench.resource.docker_executor.shutil.which", return_value="/usr/bin/docker")
     def test_build_docker_run_command_applies_memory_and_cpu_limits(self, _which) -> None:
         command = build_docker_run_command(
             ["python", "train.py"],
@@ -28,7 +28,7 @@ class DockerExecutorTest(unittest.TestCase):
         self.assertIn("4", command.command)
         self.assertTrue(any("docker image=example/train:latest" in note for note in command.notes))
 
-    @patch("autotune.resource.docker_executor.shutil.which", return_value="/usr/bin/docker")
+    @patch("perfrunbench.resource.docker_executor.shutil.which", return_value="/usr/bin/docker")
     def test_build_docker_run_command_supports_negative_memory_budget(self, _which) -> None:
         command = build_docker_run_command(
             ["python", "train.py"],
@@ -41,7 +41,7 @@ class DockerExecutorTest(unittest.TestCase):
 
         self.assertIn("19456m", command.command)
 
-    @patch("autotune.resource.docker_executor.shutil.which", return_value="/usr/bin/docker")
+    @patch("perfrunbench.resource.docker_executor.shutil.which", return_value="/usr/bin/docker")
     def test_build_docker_run_command_skips_limits_when_enforcement_disabled(self, _which) -> None:
         command = build_docker_run_command(
             ["python", "train.py"],

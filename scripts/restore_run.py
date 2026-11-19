@@ -6,9 +6,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from autotune.resource.run_state import RUNS_DIR, load_manifest
-from autotune.source_tuner.transaction import SourceTuningError, restore_changed_files
-from autotune.system_tuner.runtime import restore_system_tuning
+from perfrunbench.resource.run_state import RUNS_DIR, load_manifest
+from perfrunbench.source_tuner.transaction import SourceTuningError, restore_changed_files
+from perfrunbench.system_tuner.runtime import restore_system_tuning
 
 
 def main() -> None:

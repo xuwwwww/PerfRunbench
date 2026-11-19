@@ -4,8 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from autotune.resource.budget import ResourceBudget
-from autotune.training_tuner.batch_size import (
+from perfrunbench.resource.budget import ResourceBudget
+from perfrunbench.training_tuner.batch_size import (
     find_batch_size_assignment,
     find_numeric_assignment,
     find_scalar_assignment,
@@ -15,7 +15,7 @@ from autotune.training_tuner.batch_size import (
     tune_batch_size,
     tune_numeric_config_key,
 )
-from autotune.training_tuner.multi_knob import parse_knob_specs
+from perfrunbench.training_tuner.multi_knob import parse_knob_specs
 
 
 class TrainingTunerTest(unittest.TestCase):

@@ -1,4 +1,4 @@
-name: autotuneai-benchmark
+name: perfrunbench-benchmark
 channels:
   - conda-forge
   - defaults

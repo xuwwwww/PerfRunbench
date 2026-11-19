@@ -3,7 +3,7 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from autotune.arm_tune.benchmark.parser import parse_llama_bench_output, parse_llama_bench_streams, required_metric_values
+from perfrunbench.arm_tune.benchmark.parser import parse_llama_bench_output, parse_llama_bench_streams, required_metric_values
 
 
 FIXTURES = Path(__file__).parent / "fixtures" / "arm_tune" / "llama_bench_outputs"

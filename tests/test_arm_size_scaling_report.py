@@ -7,8 +7,8 @@ from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 
-from autotune.cli import main
-from autotune.report.arm_size_scaling_report import (
+from perfrunbench.cli import main
+from perfrunbench.report.arm_size_scaling_report import (
     build_arm_size_scaling_summary,
     generate_arm_size_scaling_report,
 )

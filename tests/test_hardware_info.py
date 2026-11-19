@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import unittest
 
-from autotune.profiler.hardware_info import generate_notes
+from perfrunbench.profiler.hardware_info import generate_notes
 
 
 class HardwareInfoTest(unittest.TestCase):

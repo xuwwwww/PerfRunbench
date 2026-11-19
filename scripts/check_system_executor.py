@@ -7,8 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from autotune.resource.budget import ResourceBudget
-from autotune.resource.systemd_executor import preflight_systemd_executor
+from perfrunbench.resource.budget import ResourceBudget
+from perfrunbench.resource.systemd_executor import preflight_systemd_executor
 
 
 def main() -> None:

@@ -7,7 +7,7 @@ inference workflow need Arm-specific inspection, search, and evidence.
 Start on any controller with:
 
 ```bash
-autotuneai guide
+perfrunbench guide
 ```
 
 The default Arm inference experience remains intentionally smaller than the
@@ -30,7 +30,7 @@ Arm performance result must come from a real Linux Arm64 target.
 ## 1. Create A Starter Project
 
 ```bash
-autotuneai init \
+perfrunbench init \
   --adapter llama-bench \
   --output .autotuneai/perfrunbench-project \
   --target ssh \
@@ -69,7 +69,7 @@ confirmation executions are additional measurements.
 ## 3. Check Configuration Readiness
 
 ```bash
-autotuneai guide --project .autotuneai/perfrunbench-project
+perfrunbench guide --project .autotuneai/perfrunbench-project
 ```
 
 Possible readiness states:
@@ -87,12 +87,12 @@ runtime, or apply a recommendation.
 ## 4. Validate And Inspect The Target
 
 ```bash
-autotuneai doctor \
+perfrunbench doctor \
   --target-config .autotuneai/perfrunbench-project/target.json \
   --require-production \
   --summary
 
-autotuneai inference inspect-host \
+perfrunbench inference inspect-host \
   --target-config .autotuneai/perfrunbench-project/target.json \
   --summary
 ```
@@ -112,7 +112,7 @@ workload path executed.
 ## 5. Establish A Fixed Baseline
 
 ```bash
-autotuneai inference benchmark \
+perfrunbench inference benchmark \
   --config .autotuneai/perfrunbench-project/benchmark.json
 ```
 
@@ -123,7 +123,7 @@ A parser failure remains a failure; it is never converted to a zero metric.
 ## 6. Run Bounded Optimization
 
 ```bash
-autotuneai inference optimize \
+perfrunbench inference optimize \
   --config .autotuneai/perfrunbench-project/optimize.json
 ```
 
@@ -132,16 +132,16 @@ baseline insertion, bounded affinity modes, confirmation runs, cooldown, and a
 noise band. The result may be `recommended` or `inconclusive`. An inconclusive
 result is valid when no tested candidate clears the configured evidence guard.
 
-`autotuneai arm ...` remains a backward-compatible alias for this inference
-command surface. New operator instructions use `autotuneai inference ...` so
+`perfrunbench arm ...` remains a backward-compatible alias for this inference
+command surface. New operator instructions use `perfrunbench inference ...` so
 the namespace describes the workload instead of the controller architecture.
 
 ## 7. Understand The Workload Before Reading A Chart
 
 ```bash
-autotuneai explain
-autotuneai explain prefill
-autotuneai explain decode-heavy --json
+perfrunbench explain
+perfrunbench explain prefill
+perfrunbench explain decode-heavy --json
 ```
 
 The short version:
@@ -162,11 +162,11 @@ The advanced workflow can compare build profiles, generate and verify a
 Performance Passport, and create a guarded recommendation:
 
 ```bash
-autotuneai arm compare-builds --config <private-profile-comparison.json>
-autotuneai arm passport --comparison-result <profile_comparison_result.json>
-autotuneai arm verify-passport --passport <performance_passport.json>
-autotuneai recommendation validate --bundle <recommendation_bundle.json>
-autotuneai recommendation apply --bundle <recommendation_bundle.json> --scope process --dry-run
+perfrunbench arm compare-builds --config <private-profile-comparison.json>
+perfrunbench arm passport --comparison-result <profile_comparison_result.json>
+perfrunbench arm verify-passport --passport <performance_passport.json>
+perfrunbench recommendation validate --bundle <recommendation_bundle.json>
+perfrunbench recommendation apply --bundle <recommendation_bundle.json> --scope process --dry-run
 ```
 
 Use the explicit build and apply commands only after the baseline workflow is

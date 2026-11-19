@@ -83,13 +83,13 @@ Capacity improvements are not raw speedups.
 Phase 21D0 commands are local and fixture/plan-only:
 
 ```bash
-autotuneai serve doctor --json
-autotuneai serve workload show interactive-short --json
-autotuneai serve plan --workload interactive-short --traffic closed-loop --concurrency 4
-autotuneai serve search --workload interactive-short --candidate-cap 8 --fixture
-autotuneai serve pareto --experiment results/serving/search
-autotuneai serve network-plan
-autotuneai serve cleanup
+perfrunbench serve doctor --json
+perfrunbench serve workload show interactive-short --json
+perfrunbench serve plan --workload interactive-short --traffic closed-loop --concurrency 4
+perfrunbench serve search --workload interactive-short --candidate-cap 8 --fixture
+perfrunbench serve pareto --experiment results/serving/search
+perfrunbench serve network-plan
+perfrunbench serve cleanup
 ```
 
 `serve run` and `serve search` require `--fixture` in Phase 21D0. Real server
@@ -108,7 +108,7 @@ server CPU policy -> full capacity; no local load-generator CPU reservation
 network tuning -> skipped unless a network bottleneck is observed
 ```
 
-`autotuneai serve network-plan --json` emits the versioned local plan. The plan
+`perfrunbench serve network-plan --json` emits the versioned local plan. The plan
 records server/client roles, source-state requirements, artifact policy,
 privacy policy, timing policy, and the Phase 21D2B execution order. It is still
 plan-only and reports:
@@ -162,14 +162,14 @@ Phase 21D3 packages the Phase 21D2B evidence into public, sanitized CLI and
 release-candidate artifacts:
 
 ```bash
-autotuneai serve recommend \
+perfrunbench serve recommend \
   --workload interactive-short \
   --concurrency 4 \
   --recommendation-class maximum_throughput_remote
 
-autotuneai serve explain --recommendation <recommendation_id>
+perfrunbench serve explain --recommendation <recommendation_id>
 
-autotuneai serve run \
+perfrunbench serve run \
   --best \
   --workload interactive-short \
   --concurrency 4 \

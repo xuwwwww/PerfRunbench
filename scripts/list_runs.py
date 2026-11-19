@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from autotune.resource.run_state import list_runs
+from perfrunbench.resource.run_state import list_runs
 
 
 def main() -> None:

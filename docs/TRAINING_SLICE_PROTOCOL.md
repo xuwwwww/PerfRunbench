@@ -13,7 +13,7 @@ A tune or cache-miss `run --auto` requires a bounded slice control:
 - `yaml_config_path`
 
 If a config has no usable bounded slice control, tuning fails with an
-actionable configuration error. A normal `autotuneai run -- <command>` remains
+actionable configuration error. A normal `perfrunbench run -- <command>` remains
 available, but it does not perform candidate search.
 
 ## Step Accounting

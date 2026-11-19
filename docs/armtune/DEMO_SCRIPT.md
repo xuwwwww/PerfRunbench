@@ -22,9 +22,9 @@ Narration:
 Screen: a clean local terminal.
 
 ```powershell
-autotuneai guide
-autotuneai init --adapter llama-bench --target ssh --output .autotuneai/demo-armtune --preset quick
-autotuneai guide --project .autotuneai/demo-armtune
+perfrunbench guide
+perfrunbench init --adapter llama-bench --target ssh --output .autotuneai/demo-armtune --preset quick
+perfrunbench guide --project .autotuneai/demo-armtune
 ```
 
 Narration:
@@ -47,9 +47,9 @@ Show:
 Screen:
 
 ```powershell
-autotuneai explain interactive-short
-autotuneai explain decode-heavy
-autotuneai explain prefill-heavy
+perfrunbench explain interactive-short
+perfrunbench explain decode-heavy
+perfrunbench explain prefill-heavy
 ```
 
 Narration:
@@ -64,8 +64,8 @@ Narration:
 Screen: prepared output or README commands.
 
 ```powershell
-autotuneai doctor --target-config <private-target.json> --require-production --summary
-autotuneai inference inspect-host --target-config <private-target.json> --summary
+perfrunbench doctor --target-config <private-target.json> --require-production --summary
+perfrunbench inference inspect-host --target-config <private-target.json> --summary
 ```
 
 Narration:

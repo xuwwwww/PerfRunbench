@@ -7,10 +7,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from autotune.arm_tune.benchmark.artifact_validation import apply_artifact_validation, validate_artifact_manifest
-from autotune.arm_tune.benchmark.artifacts import artifact_record, write_artifact_manifest, write_text_artifact
-from autotune.arm_tune.schemas import ArchitectureInfo, ArmBenchmarkResult, ArmCpuIdentity, ArmHostCapabilities, CpuTopology, HostInfo
-from autotune.arm_tune.targets.protocol import atomic_write_json
+from perfrunbench.arm_tune.benchmark.artifact_validation import apply_artifact_validation, validate_artifact_manifest
+from perfrunbench.arm_tune.benchmark.artifacts import artifact_record, write_artifact_manifest, write_text_artifact
+from perfrunbench.arm_tune.schemas import ArchitectureInfo, ArmBenchmarkResult, ArmCpuIdentity, ArmHostCapabilities, CpuTopology, HostInfo
+from perfrunbench.arm_tune.targets.protocol import atomic_write_json
 
 
 class ArmTuneArtifactValidationTest(unittest.TestCase):
@@ -146,7 +146,7 @@ class ArmTuneArtifactValidationTest(unittest.TestCase):
         with TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             target = root / "result.json"
-            with patch("autotune.arm_tune.targets.protocol.os.replace", side_effect=OSError("replace failed")):
+            with patch("perfrunbench.arm_tune.targets.protocol.os.replace", side_effect=OSError("replace failed")):
                 with self.assertRaises(OSError):
                     atomic_write_json(target, {"schema_version": "1.0"})
 

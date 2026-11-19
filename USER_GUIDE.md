@@ -8,7 +8,7 @@ PerfRunbench 目前是一個「包住訓練或 benchmark 入口」的資源監�
 
 ```bash
 conda env create -f environment.yml
-conda activate autotuneai
+conda activate perfrunbench
 python -m pip install -e .
 ```
 
@@ -16,7 +16,7 @@ Server benchmark/GPU environment:
 
 ```bash
 conda env create -f environment-benchmark.yml
-conda activate autotuneai-benchmark
+conda activate perfrunbench-benchmark
 python -m pip install -e .
 
 python - <<'PY'
@@ -53,7 +53,7 @@ The bootstrap script does not require `conda activate`; it uses `conda run`, ins
 If the server environment already exists but a command fails, run read-only diagnostics first:
 
 ```bash
-bash scripts/diagnose_server_env.sh --env-name autotuneai-benchmark
+bash scripts/diagnose_server_env.sh --env-name perfrunbench-benchmark
 ```
 
 This isolates common server failures: missing conda env, missing editable install, `ModuleNotFoundError: torch`, `ModuleNotFoundError: google`, CUDA not visible to PyTorch, missing `nvidia-smi`, or systemd/sudo executor issues.
@@ -61,7 +61,7 @@ This isolates common server failures: missing conda env, missing editable instal
 如果環境已存在：
 
 ```bash
-conda activate autotuneai
+conda activate perfrunbench
 python -m pip install -r requirements-core.txt
 python -m pip install -e .
 ```
@@ -69,22 +69,22 @@ python -m pip install -e .
 確認 CLI 可用：
 
 ```bash
-autotuneai --help
-python -m autotune.cli --help
+perfrunbench --help
+python -m perfrunbench.cli --help
 ```
 
 直接驗證 repo 內建 demo：
 
 ```bash
-autotuneai demo
-autotuneai demo --scenario tune-batch
+perfrunbench demo
+perfrunbench demo --scenario tune-batch
 ```
 
 跑 repo 內建真實訓練 workload：
 
 ```bash
-autotuneai run -- python examples/iris_train.py --config examples/iris_train_config.yaml
-autotuneai run --memory-budget-gb 1.5 --hard-kill -- python examples/stress_train.py --config examples/stress_train_config.yaml
+perfrunbench run -- python examples/iris_train.py --config examples/iris_train_config.yaml
+perfrunbench run --memory-budget-gb 1.5 --hard-kill -- python examples/stress_train.py --config examples/stress_train_config.yaml
 ```
 
 日常快速測試：
@@ -108,14 +108,14 @@ python -m unittest discover -s tests
 
 ```bash
 sudo -v
-autotuneai run --executor systemd --sudo --memory-budget-gb 22 -- python train.py
+perfrunbench run --executor systemd --sudo --memory-budget-gb 22 -- python train.py
 ```
 
 不要這樣做：
 
 ```bash
 sudo su
-conda activate autotuneai
+conda activate perfrunbench
 ```
 
 原因是 root shell 通常沒有使用者的 conda 初始化，會發生 `conda: command not found` 或指到錯的 Python。PerfRunbench 只需要 systemd/cgroup/sysctl 這些動作有權限，訓練程式本身不應該因此變成 root 身份執行。
@@ -125,17 +125,17 @@ conda activate autotuneai
 主要指令：
 
 ```bash
-autotuneai inspect
-autotuneai executors
-autotuneai run -- <command>
-autotuneai analyze --run-id <run_id>
-autotuneai report --run-id <run_id>
-autotuneai calibrate-memory --budget-gb -5 -3 --workload-memory-mb 2048
-autotuneai tune-system
-autotuneai tune-system --apply --sudo
-autotuneai tune-batch --file train.yaml --key batch_size --values 64 32 16 -- python train.py
-autotuneai list-runs
-autotuneai restore --run-id <run_id> --sudo
+perfrunbench inspect
+perfrunbench executors
+perfrunbench run -- <command>
+perfrunbench analyze --run-id <run_id>
+perfrunbench report --run-id <run_id>
+perfrunbench calibrate-memory --budget-gb -5 -3 --workload-memory-mb 2048
+perfrunbench tune-system
+perfrunbench tune-system --apply --sudo
+perfrunbench tune-batch --file train.yaml --key batch_size --values 64 32 16 -- python train.py
+perfrunbench list-runs
+perfrunbench restore --run-id <run_id> --sudo
 ```
 
 舊 script 入口仍保留，例如：
@@ -145,14 +145,14 @@ python scripts/run_with_budget.py -- python train.py
 python scripts/tune_training_config.py --file train.yaml --values 64 32 -- python train.py
 ```
 
-但新使用者建議優先使用 `autotuneai`。
+但新使用者建議優先使用 `perfrunbench`。
 
 ## 4. Executor 類型
 
 查看本機可用能力：
 
 ```bash
-autotuneai executors --probe-systemd --probe-docker --check-sudo-cache
+perfrunbench executors --probe-systemd --probe-docker --check-sudo-cache
 ```
 
 目前 executor：
@@ -180,7 +180,7 @@ macos
 自動選擇：
 
 ```bash
-autotuneai run --executor auto --allow-sudo-auto --memory-budget-gb 22 -- python train.py
+perfrunbench run --executor auto --allow-sudo-auto --memory-budget-gb 22 -- python train.py
 ```
 
 如果 systemd 需要 sudo 而你沒有加 `--allow-sudo-auto`，PerfRunbench 會停止並提示你明確 opt in。
@@ -192,7 +192,7 @@ PerfRunbench 不要求使用者把訓練相依套件裝到 PerfRunbench 的環�
 直接指定另一個 venv/conda 的 Python：
 
 ```bash
-autotuneai run \
+perfrunbench run \
   --executor auto \
   --memory-budget-gb 22 \
   --reserve-cores 1 \
@@ -203,7 +203,7 @@ autotuneai run \
 使用 `conda run`：
 
 ```bash
-autotuneai run \
+perfrunbench run \
   --memory-budget-gb 22 \
   -- conda run -n user-train-env python train.py --config configs/train.yaml
 ```
@@ -211,7 +211,7 @@ autotuneai run \
 在 WSL 或非互動 shell 裡，用該機器的完整 conda/micromamba 路徑更穩：
 
 ```bash
-/path/to/conda run -n autotuneai autotuneai run \
+/path/to/conda run -n perfrunbench perfrunbench run \
   --executor systemd \
   --sudo \
   --memory-budget-gb 22 \
@@ -225,7 +225,7 @@ autotuneai run \
 如果你要讓別人 clone 後更容易跑，Docker 是最乾淨的方式之一。PerfRunbench 只需要本機有 Docker CLI/daemon，訓練相依套件放在 image 裡。
 
 ```bash
-autotuneai run \
+perfrunbench run \
   --executor docker \
   --docker-image my-training-image:latest \
   --memory-budget-gb 22 \
@@ -246,13 +246,13 @@ Docker executor 會把目前 repo 掛到 container 的 `/workspace`，並在 `/w
 正數代表絕對 GB 上限：
 
 ```bash
-autotuneai run --memory-budget-gb 22 -- python train.py
+perfrunbench run --memory-budget-gb 22 -- python train.py
 ```
 
 負數代表「距離 Linux/WSL 可見總記憶體跑滿，至少保留多少 GB」：
 
 ```bash
-autotuneai run --memory-budget-gb -5 -- python train.py
+perfrunbench run --memory-budget-gb -5 -- python train.py
 ```
 
 如果 WSL 可見總記憶體是 23.7GB，`-5` 會轉成約 18.7GB 的 effective budget。實際 Windows Task Manager 看到的剩餘值可能不同，因為有 page cache、shared memory、Python allocator、WSL memory reclamation 等因素。
@@ -260,7 +260,7 @@ autotuneai run --memory-budget-gb -5 -- python train.py
 校準本機 memory 行為：
 
 ```bash
-autotuneai calibrate-memory \
+perfrunbench calibrate-memory \
   --budget-gb -5 -3 1 \
   --workload-memory-mb 2048 \
   --duration-seconds 10 \
@@ -289,13 +289,13 @@ run_id
 
 ```bash
 sudo -v
-autotuneai run --executor systemd --sudo --memory-budget-gb 22 -- python train.py
+perfrunbench run --executor systemd --sudo --memory-budget-gb 22 -- python train.py
 ```
 
 Docker 建議：
 
 ```bash
-autotuneai run --executor docker --docker-image my-training-image:latest --memory-budget-gb 22 -- python train.py
+perfrunbench run --executor docker --docker-image my-training-image:latest --memory-budget-gb 22 -- python train.py
 ```
 
 ## 8. CPU 限制與保留核心
@@ -303,13 +303,13 @@ autotuneai run --executor docker --docker-image my-training-image:latest --memor
 保留 1 個 logical core：
 
 ```bash
-autotuneai run --reserve-cores 1 -- python train.py
+perfrunbench run --reserve-cores 1 -- python train.py
 ```
 
 限制總 CPU 約 90%：
 
 ```bash
-autotuneai run --cpu-quota-percent 90 -- python train.py
+perfrunbench run --cpu-quota-percent 90 -- python train.py
 ```
 
 兩者一起用時，PerfRunbench 會取更嚴格的 allowed thread 數。8 logical cores 下：
@@ -322,7 +322,7 @@ autotuneai run --cpu-quota-percent 90 -- python train.py
 local executor 在 Linux 主要靠 CPU affinity，所以 Windows Task Manager/WSL host UI 可能看到每個 vCPU 都有一些活動，不一定會呈現「某一顆 core 完全 0%」。判斷是否生效請看：
 
 ```bash
-autotuneai analyze --run-id <run_id>
+perfrunbench analyze --run-id <run_id>
 ```
 
 重點欄位：
@@ -337,8 +337,8 @@ observed_peak_process_cpu_percent
 如果要更硬的 CPU cap，優先用：
 
 ```bash
-autotuneai run --executor systemd --sudo --cpu-quota-percent 90 -- python train.py
-autotuneai run --executor docker --cpu-quota-percent 90 --docker-image my-image -- python train.py
+perfrunbench run --executor systemd --sudo --cpu-quota-percent 90 -- python train.py
+perfrunbench run --executor docker --cpu-quota-percent 90 --docker-image my-image -- python train.py
 ```
 
 ## 9. 高壓測試命令
@@ -346,7 +346,7 @@ autotuneai run --executor docker --cpu-quota-percent 90 --docker-image my-image 
 CPU 壓滿，但保留 1 core：
 
 ```bash
-autotuneai run \
+perfrunbench run \
   --executor local \
   --reserve-cores 1 \
   --sample-interval-seconds 0.1 \
@@ -356,7 +356,7 @@ autotuneai run \
 CPU 限制 90%：
 
 ```bash
-autotuneai run \
+perfrunbench run \
   --executor local \
   --cpu-quota-percent 90 \
   --sample-interval-seconds 0.1 \
@@ -366,7 +366,7 @@ autotuneai run \
 Memory soft guard 測試：
 
 ```bash
-autotuneai run \
+perfrunbench run \
   --executor local \
   --memory-budget-gb 0.5 \
   --hard-kill \
@@ -378,7 +378,7 @@ Systemd hard memory/CPU 測試：
 
 ```bash
 sudo -v
-autotuneai run \
+perfrunbench run \
   --executor systemd \
   --sudo \
   --memory-budget-gb 0.5 \
@@ -392,14 +392,14 @@ autotuneai run \
 查看建議，不修改系統：
 
 ```bash
-autotuneai tune-system
+perfrunbench tune-system
 ```
 
 套用 Linux/WSL training-safe profile：
 
 ```bash
 sudo -v
-autotuneai tune-system --apply --sudo
+perfrunbench tune-system --apply --sudo
 ```
 
 Linux/WSL profile 會嘗試調整 runtime sysctl/sysfs，例如：
@@ -425,16 +425,16 @@ vm.zone_reclaim_mode
 恢復：
 
 ```bash
-autotuneai restore --run-id <run_id> --sudo
-autotuneai restore --latest --sudo
-autotuneai restore --active --sudo
+perfrunbench restore --run-id <run_id> --sudo
+perfrunbench restore --latest --sudo
+perfrunbench restore --active --sudo
 ```
 
 也可以把 system tuning 包進訓練 lifecycle，訓練完自動恢復：
 
 ```bash
 sudo -v
-autotuneai run \
+perfrunbench run \
   --tune-system linux-training-safe \
   --system-tuning-sudo \
   --memory-budget-gb 22 \
@@ -444,17 +444,17 @@ autotuneai run \
 Windows profile 目前走保守可還原的 `powercfg` active power scheme 調整。套用時會先記錄目前電源方案 GUID，tuned run 結束後用 snapshot 還原：
 
 ```powershell
-autotuneai tune-system --profile windows-throughput
-autotuneai tune-system --profile windows-throughput --apply
-autotuneai restore --run-id <run_id>
-autotuneai restore --active
+perfrunbench tune-system --profile windows-throughput
+perfrunbench tune-system --profile windows-throughput --apply
+perfrunbench restore --run-id <run_id>
+perfrunbench restore --active
 ```
 
 也可以改用自動模式，讓 PerfRunbench 依目前平台選建議的 runtime system tuning profile：
 
 ```bash
 sudo -v
-autotuneai run \
+perfrunbench run \
   --auto-tune-system \
   --system-tuning-sudo \
   --executor systemd \
@@ -534,7 +534,7 @@ windows-cpu-conservative
 
 ```bash
 sudo -v
-autotuneai run \
+perfrunbench run \
   --tune-system linux-low-latency \
   --system-tuning-sudo \
   --executor systemd \
@@ -549,7 +549,7 @@ autotuneai run \
 
 ```bash
 sudo -v
-autotuneai compare-tuning \
+perfrunbench compare-tuning \
   --workload-profile memory \
   --executor systemd \
   --sudo \
@@ -564,7 +564,7 @@ autotuneai compare-tuning \
 
 ```bash
 sudo -v
-autotuneai compare-tuning \
+perfrunbench compare-tuning \
   --workload-profile memory \
   --executor systemd \
   --sudo \
@@ -579,7 +579,7 @@ autotuneai compare-tuning \
 
 ```bash
 sudo -v
-autotuneai compare-tuning \
+perfrunbench compare-tuning \
   --workload-profile memory \
   --executor systemd \
   --sudo \
@@ -591,7 +591,7 @@ autotuneai compare-tuning \
 ```
 
 ```bash
-autotuneai run \
+perfrunbench run \
   --memory-budget-gb -3 \
   --hard-kill \
   -- python examples/heavy_training_pressure.py --config examples/heavy_training_pressure_config.yaml
@@ -600,7 +600,7 @@ autotuneai run \
 Windows 上不使用 `systemd` / `sudo`，直接用 local executor；tuned run 會套用 Windows profile，結束後還原 power scheme：
 
 ```powershell
-autotuneai compare-tuning `
+perfrunbench compare-tuning `
   --workload-profile throughput `
   --executor local `
   --sample-interval-seconds 0.1 `
@@ -652,7 +652,7 @@ deltas.min_available_memory_mb
 如果機器有 NVIDIA GPU 且 `nvidia-smi` 在 PATH，可以檢查 GPU tuning plan：
 
 ```bash
-autotuneai tune-gpu
+perfrunbench tune-gpu
 ```
 
 目前 profile：
@@ -678,8 +678,8 @@ nvidia-guard
 
 ```bash
 sudo -v
-autotuneai tune-gpu --apply --sudo --profile nvidia-throughput
-autotuneai tune-gpu --apply --sudo --profile nvidia-guard
+perfrunbench tune-gpu --apply --sudo --profile nvidia-throughput
+perfrunbench tune-gpu --apply --sudo --profile nvidia-guard
 ```
 
 輸出會包含：
@@ -693,14 +693,14 @@ gpu_tuning_diff.json
 恢復：
 
 ```bash
-autotuneai restore --run-id <run_id> --gpu-sudo
+perfrunbench restore --run-id <run_id> --gpu-sudo
 ```
 
 也可以把 GPU tuning 包進訓練 lifecycle：
 
 ```bash
 sudo -v
-autotuneai run \
+perfrunbench run \
   --auto-tune-system \
   --auto-tune-gpu \
   --system-tuning-sudo \
@@ -718,13 +718,13 @@ autotuneai run \
 - PerfRunbench 不把加電壓、BIOS/firmware overclock 當成通用自動動作；目前只套用可 snapshot/restore 的 OS 或 driver runtime controls。
 - Linux `linux-performance` 在 kernel 暴露 cpufreq 時，會嘗試 reversible governor/EPP/min-frequency tuning；如果 VM、WSL、雲端或 OEM 鎖住這些檔案，會記錄為 unsupported/unchanged。
 
-`autotuneai report --run-id <run_id>` 的 `Before / After` 區塊會集中顯示 memory start/end/min、peak memory、system tuning snapshots，以及 source/config change 數量。
+`perfrunbench report --run-id <run_id>` 的 `Before / After` 區塊會集中顯示 memory start/end/min、peak memory、system tuning snapshots，以及 source/config change 數量。
 
 如果被中斷，仍可用 run id 做 restore：
 
 ```bash
-autotuneai list-runs
-autotuneai restore --run-id <run_id> --sudo
+perfrunbench list-runs
+perfrunbench restore --run-id <run_id> --sudo
 ```
 
 BIOS/UEFI、SMT、Turbo Boost、fan curve、XMP/EXPO 這些不是 runtime tool 能安全跨機器修改的範圍。目前 PerfRunbench 聚焦 runtime-level tuning，原因是可記錄、可回復、可跨機器。
@@ -753,7 +753,7 @@ python scripts/tune_source.py \
 套用後會在 run manifest 記錄修改前內容。恢復：
 
 ```bash
-autotuneai restore --run-id <run_id>
+perfrunbench restore --run-id <run_id>
 ```
 
 包住訓練，跑完自動恢復：
@@ -789,7 +789,7 @@ gradient_accumulation_steps: 1
 調 batch size：
 
 ```bash
-autotuneai tune-batch \
+perfrunbench tune-batch \
   --file examples/train_config.yaml \
   --key batch_size \
   --values 128 64 32 16 \
@@ -801,7 +801,7 @@ autotuneai tune-batch \
 如果你要一次調多個 numeric training knobs，用 `tune-training`：
 
 ```bash
-autotuneai tune-training \
+perfrunbench tune-training \
   --file examples/iris_train_config.yaml \
   --knob batch_size=8,16,32 \
   --knob gradient_accumulation_steps=1,2,4 \
@@ -813,7 +813,7 @@ autotuneai tune-training \
 調 dataloader workers：
 
 ```bash
-autotuneai tune-batch \
+perfrunbench tune-batch \
   --file examples/train_config.yaml \
   --key dataloader_workers \
   --values 0 2 4 8 \
@@ -825,7 +825,7 @@ autotuneai tune-batch \
 調 gradient accumulation：
 
 ```bash
-autotuneai tune-batch \
+perfrunbench tune-batch \
   --file configs/train.yaml \
   --key gradient_accumulation_steps \
   --values 1 2 4 \
@@ -881,24 +881,24 @@ trials[].resource_summary
 列出 run：
 
 ```bash
-autotuneai list-runs
+perfrunbench list-runs
 ```
 
 分析 run：
 
 ```bash
-autotuneai analyze --run-id <run_id>
-autotuneai analyze --run-id <run_id> --json
+perfrunbench analyze --run-id <run_id>
+perfrunbench analyze --run-id <run_id> --json
 ```
 
 產生 Markdown 報告：
 
 ```bash
-autotuneai report --run-id <run_id>
-autotuneai report-comparison --input results/reports/tuning_comparison.json
-autotuneai report-comparison --input results/reports/tuning_comparison.json --output results/reports/tuning_comparison_report.html
-autotuneai compare-profiles --repeat 3 -- python examples/heavy_training_pressure.py --config examples/heavy_training_pressure_config.yaml
-autotuneai compare-budgets --memory-budget-gb -3 --profile linux-low-latency --repeat 3 -- python examples/heavy_training_pressure.py --config examples/heavy_training_pressure_config.yaml
+perfrunbench report --run-id <run_id>
+perfrunbench report-comparison --input results/reports/tuning_comparison.json
+perfrunbench report-comparison --input results/reports/tuning_comparison.json --output results/reports/tuning_comparison_report.html
+perfrunbench compare-profiles --repeat 3 -- python examples/heavy_training_pressure.py --config examples/heavy_training_pressure_config.yaml
+perfrunbench compare-budgets --memory-budget-gb -3 --profile linux-low-latency --repeat 3 -- python examples/heavy_training_pressure.py --config examples/heavy_training_pressure_config.yaml
 ```
 
 預設輸出：
@@ -930,11 +930,11 @@ System Tuning Diff
 ```text
 使用者 clone repo
 建立 PerfRunbench 環境
-autotuneai inspect / executors 看本機能力
-autotuneai run 包住自己的 training command
-autotuneai tune-batch / tune-system / calibrate-memory 做調教
-autotuneai analyze / report 看 before-after 與效果
-autotuneai restore 在中斷或失敗後恢復 runtime/source/config
+perfrunbench inspect / executors 看本機能力
+perfrunbench run 包住自己的 training command
+perfrunbench tune-batch / tune-system / calibrate-memory 做調教
+perfrunbench analyze / report 看 before-after 與效果
+perfrunbench restore 在中斷或失敗後恢復 runtime/source/config
 ```
 
 希望能支援：
@@ -984,21 +984,21 @@ PerfRunbench 的定位是把「單機訓練入口包住」，同時做資源限�
 - config tuner 目前只支援單一檔案、單一 numeric key。
 ## Auto-generated HTML reports
 
-`autotuneai run`, `autotuneai compare-tuning`, `autotuneai compare-budgets`, `autotuneai compare-profiles`, and `autotuneai optimize` auto-write `.html` reports next to their JSON or run directory outputs.
+`perfrunbench run`, `perfrunbench compare-tuning`, `perfrunbench compare-budgets`, `perfrunbench compare-profiles`, and `perfrunbench optimize` auto-write `.html` reports next to their JSON or run directory outputs.
 
 Examples:
 
 ```bash
-autotuneai run -- python examples/iris_train.py --config examples/iris_train_config.yaml
-autotuneai compare-tuning --profile linux-performance --repeat 3 -- python examples/heavy_training_pressure.py --config examples/heavy_training_pressure_config.yaml
-autotuneai compare-profiles --repeat 3 -- python examples/heavy_training_pressure.py --config examples/heavy_training_pressure_config.yaml
+perfrunbench run -- python examples/iris_train.py --config examples/iris_train_config.yaml
+perfrunbench compare-tuning --profile linux-performance --repeat 3 -- python examples/heavy_training_pressure.py --config examples/heavy_training_pressure_config.yaml
+perfrunbench compare-profiles --repeat 3 -- python examples/heavy_training_pressure.py --config examples/heavy_training_pressure_config.yaml
 ```
 
 Linux and Windows both now expose a dedicated `performance` workload profile:
 
 ```bash
-autotuneai run --auto-tune-system --workload-profile performance -- python train.py
-autotuneai compare-tuning --workload-profile performance -- python train.py
+perfrunbench run --auto-tune-system --workload-profile performance -- python train.py
+perfrunbench compare-tuning --workload-profile performance -- python train.py
 ```
 
 ## Aggressive formal benchmark tuning
@@ -1008,7 +1008,7 @@ autotuneai compare-tuning --workload-profile performance -- python train.py
 For a local GPU-burning benchmark, use:
 
 ```bash
-autotuneai run \
+perfrunbench run \
   --runtime-profile runtime-pytorch-max-performance \
   -- python examples/gpu_training_pressure.py --config examples/gpu_training_pressure_config.yaml
 ```
@@ -1018,17 +1018,17 @@ autotuneai run \
 For a real PyTorch/CUDA benchmark, use runtime and GPU profiles:
 
 ```bash
-autotuneai tune-runtime --profile runtime-cpu-performance
-autotuneai tune-runtime --profile runtime-pytorch-gpu-performance
-autotuneai tune-runtime --profile runtime-pytorch-max-performance
-autotuneai tune-gpu --profile nvidia-performance
+perfrunbench tune-runtime --profile runtime-cpu-performance
+perfrunbench tune-runtime --profile runtime-pytorch-gpu-performance
+perfrunbench tune-runtime --profile runtime-pytorch-max-performance
+perfrunbench tune-gpu --profile nvidia-performance
 ```
 
 Full aggressive A/B command:
 
 ```bash
 sudo -v
-autotuneai compare-tuning \
+perfrunbench compare-tuning \
   --profile linux-throughput \
   --runtime-profile runtime-pytorch-max-performance \
   --gpu-profile nvidia-performance \
@@ -1051,7 +1051,7 @@ Use `optimize-performance` on servers when the goal is raw speed and you do not 
 
 ```bash
 sudo -v
-autotuneai optimize-performance \
+perfrunbench optimize-performance \
   --executor systemd \
   --sudo \
   --system-tuning-sudo \
@@ -1074,7 +1074,7 @@ Use `optimize` when you want PerfRunbench to empirically find a guarded configur
 
 ```bash
 sudo -v
-autotuneai optimize \
+perfrunbench optimize \
   --executor systemd \
   --sudo \
   --system-tuning-sudo \
@@ -1096,7 +1096,7 @@ Apply the cached performance recommendation later without resource monitoring:
 
 ```bash
 sudo -v
-autotuneai launch-performance \
+perfrunbench launch-performance \
   --apply-recommendation \
   --recommendation .autotuneai/recommendations/latest_performance_gpu.json \
   --executor systemd \
@@ -1106,4 +1106,4 @@ autotuneai launch-performance \
   -- python examples/gpu_training_pressure.py --config examples/gpu_training_pressure_config.yaml
 ```
 
-`launch-performance` applies the cached system/GPU/runtime profiles, starts the real workload, waits for completion, and restores the previous machine settings in `finally`. It is the path to use after a performance sweep because the formal training run is not slowed down by PerfRunbench resource monitoring. Use `autotuneai run --apply-recommendation` only when the cached recommendation is from guarded `optimize` and you intentionally want the resource guard runner.
+`launch-performance` applies the cached system/GPU/runtime profiles, starts the real workload, waits for completion, and restores the previous machine settings in `finally`. It is the path to use after a performance sweep because the formal training run is not slowed down by PerfRunbench resource monitoring. Use `perfrunbench run --apply-recommendation` only when the cached recommendation is from guarded `optimize` and you intentionally want the resource guard runner.

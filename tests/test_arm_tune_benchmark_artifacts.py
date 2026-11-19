@@ -6,8 +6,8 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from autotune.arm_tune.benchmark.artifacts import artifact_record, write_artifact_manifest, write_text_artifact
-from autotune.arm_tune.benchmark.hashes import sha256_file
+from perfrunbench.arm_tune.benchmark.artifacts import artifact_record, write_artifact_manifest, write_text_artifact
+from perfrunbench.arm_tune.benchmark.hashes import sha256_file
 
 
 class ArmTuneBenchmarkArtifactsTest(unittest.TestCase):

@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased (local reorganization)
+
+- Expose `perfrunbench` as the primary command and package namespace while
+  retaining the `autotuneai` command for existing scripts.
+- Add `bench` for repeated local command measurements with saved warmup and raw
+  runs, plus `compare` for descriptive comparisons of saved results.
+- Add a short getting started guide and clarify the ArmTune controller/target
+  boundary without changing prior measured claims.
+- Preserve existing `.autotuneai` run and recommendation storage so local
+  artifacts remain readable.
+
 ## v0.3.1
 
 - Add config-free `run --auto` support for generic command tuning without a

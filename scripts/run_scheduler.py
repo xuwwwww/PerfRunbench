@@ -7,12 +7,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from autotune.scheduler.deadline_aware import schedule_deadline_aware
-from autotune.scheduler.dynamic_batching import schedule_dynamic_batching
-from autotune.scheduler.fcfs import schedule_fcfs
-from autotune.scheduler.simulator import summarize
-from autotune.scheduler.static_batching import schedule_static_batching
-from autotune.scheduler.workload_generator import generate_workload
+from perfrunbench.scheduler.deadline_aware import schedule_deadline_aware
+from perfrunbench.scheduler.dynamic_batching import schedule_dynamic_batching
+from perfrunbench.scheduler.fcfs import schedule_fcfs
+from perfrunbench.scheduler.simulator import summarize
+from perfrunbench.scheduler.static_batching import schedule_static_batching
+from perfrunbench.scheduler.workload_generator import generate_workload
 
 
 def main() -> None:

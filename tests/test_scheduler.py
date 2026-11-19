@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import unittest
 
-from autotune.scheduler.deadline_aware import schedule_deadline_aware
-from autotune.scheduler.simulator import summarize
-from autotune.scheduler.workload_generator import generate_workload
+from perfrunbench.scheduler.deadline_aware import schedule_deadline_aware
+from perfrunbench.scheduler.simulator import summarize
+from perfrunbench.scheduler.workload_generator import generate_workload
 
 
 class SchedulerTest(unittest.TestCase):

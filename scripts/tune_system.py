@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from autotune.system_tuner.runtime import (
+from perfrunbench.system_tuner.runtime import (
     SystemTuningError,
     apply_system_tuning,
     available_profiles,

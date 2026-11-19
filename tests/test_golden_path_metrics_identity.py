@@ -6,9 +6,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from autotune.golden_path.identity import build_workload_identity, redact_argv
-from autotune.golden_path.metrics import MetricSourceError, load_metrics_for_run, objective_value
-from autotune.golden_path.config import load_golden_path_config
+from perfrunbench.golden_path.identity import build_workload_identity, redact_argv
+from perfrunbench.golden_path.metrics import MetricSourceError, load_metrics_for_run, objective_value
+from perfrunbench.golden_path.config import load_golden_path_config
 
 
 class GoldenPathMetricsIdentityTest(unittest.TestCase):

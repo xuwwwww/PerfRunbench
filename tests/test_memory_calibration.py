@@ -4,8 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from autotune.resource.memory_calibration import calibrate_memory
-from autotune.resource.run_state import write_json
+from perfrunbench.resource.memory_calibration import calibrate_memory
+from perfrunbench.resource.run_state import write_json
 
 
 class MemoryCalibrationTest(unittest.TestCase):

@@ -7,8 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from autotune.resource.budget import ResourceBudget
-from autotune.training_tuner.batch_size import BatchSizeTuningError, tune_batch_size
+from perfrunbench.resource.budget import ResourceBudget
+from perfrunbench.training_tuner.batch_size import BatchSizeTuningError, tune_batch_size
 
 
 def main() -> None:

@@ -3,12 +3,12 @@ from __future__ import annotations
 import unittest
 from unittest.mock import patch
 
-from autotune.resource.budget import ResourceBudget
-from autotune.resource.systemd_executor import build_systemd_run_command, make_systemd_scope_name, preflight_systemd_executor
+from perfrunbench.resource.budget import ResourceBudget
+from perfrunbench.resource.systemd_executor import build_systemd_run_command, make_systemd_scope_name, preflight_systemd_executor
 
 
 class SystemdExecutorTest(unittest.TestCase):
-    @patch("autotune.resource.systemd_executor.shutil.which")
+    @patch("perfrunbench.resource.systemd_executor.shutil.which")
     def test_build_systemd_run_command_with_limits(self, which) -> None:
         which.side_effect = lambda name: f"/usr/bin/{name}"
         command = build_systemd_run_command(
@@ -28,7 +28,7 @@ class SystemdExecutorTest(unittest.TestCase):
         self.assertEqual(make_systemd_scope_name("20260501_120047"), "autotuneai-20260501_120047.scope")
         self.assertEqual(make_systemd_scope_name("bad run/id"), "autotuneai-bad-run-id.scope")
 
-    @patch("autotune.resource.systemd_executor.shutil.which")
+    @patch("perfrunbench.resource.systemd_executor.shutil.which")
     def test_build_systemd_run_command_with_sudo_keeps_user(self, which) -> None:
         which.side_effect = lambda name: f"/usr/bin/{name}"
         command = build_systemd_run_command(
@@ -41,8 +41,8 @@ class SystemdExecutorTest(unittest.TestCase):
         self.assertIn("--uid", command.command)
         self.assertIn("alice", command.command)
 
-    @patch("autotune.resource.systemd_executor._visible_memory_mb")
-    @patch("autotune.resource.systemd_executor.shutil.which")
+    @patch("perfrunbench.resource.systemd_executor._visible_memory_mb")
+    @patch("perfrunbench.resource.systemd_executor.shutil.which")
     def test_build_systemd_run_command_supports_negative_memory_budget(self, which, visible_memory) -> None:
         which.side_effect = lambda name: f"/usr/bin/{name}"
         visible_memory.return_value = 12000.0
@@ -52,8 +52,8 @@ class SystemdExecutorTest(unittest.TestCase):
         )
         self.assertIn("MemoryMax=9952M", command.command)
 
-    @patch("autotune.resource.systemd_executor._visible_memory_mb")
-    @patch("autotune.resource.systemd_executor.shutil.which")
+    @patch("perfrunbench.resource.systemd_executor._visible_memory_mb")
+    @patch("perfrunbench.resource.systemd_executor.shutil.which")
     def test_build_systemd_run_command_skips_limits_when_enforcement_disabled(self, which, visible_memory) -> None:
         which.side_effect = lambda name: f"/usr/bin/{name}"
         visible_memory.return_value = 12000.0
@@ -66,8 +66,8 @@ class SystemdExecutorTest(unittest.TestCase):
         self.assertNotIn("CPUQuota=50%", command.command)
         self.assertTrue(any("resource limits disabled" in note for note in command.notes))
 
-    @patch("autotune.resource.systemd_executor.read_systemd_state")
-    @patch("autotune.resource.systemd_executor.shutil.which")
+    @patch("perfrunbench.resource.systemd_executor.read_systemd_state")
+    @patch("perfrunbench.resource.systemd_executor.shutil.which")
     def test_preflight_reports_missing_systemd_run(self, which, read_state) -> None:
         which.return_value = None
         read_state.return_value = None
@@ -75,10 +75,10 @@ class SystemdExecutorTest(unittest.TestCase):
         self.assertFalse(result.runnable)
         self.assertTrue(any("systemd-run" in error for error in result.errors))
 
-    @patch("autotune.resource.systemd_executor.sudo_credential_cached")
-    @patch("autotune.resource.systemd_executor.probe_systemd_scope")
-    @patch("autotune.resource.systemd_executor.read_systemd_state")
-    @patch("autotune.resource.systemd_executor.shutil.which")
+    @patch("perfrunbench.resource.systemd_executor.sudo_credential_cached")
+    @patch("perfrunbench.resource.systemd_executor.probe_systemd_scope")
+    @patch("perfrunbench.resource.systemd_executor.read_systemd_state")
+    @patch("perfrunbench.resource.systemd_executor.shutil.which")
     def test_preflight_warns_when_sudo_not_cached(self, which, read_state, probe, sudo_cached) -> None:
         which.side_effect = lambda name: f"/usr/bin/{name}"
         read_state.return_value = "running"
@@ -98,9 +98,9 @@ class SystemdExecutorTest(unittest.TestCase):
         self.assertTrue(any("sudo credential" in warning for warning in result.warnings))
         self.assertIn("MemoryMax=1024M", result.command_preview)
 
-    @patch("autotune.resource.systemd_executor.probe_systemd_scope")
-    @patch("autotune.resource.systemd_executor.read_systemd_state")
-    @patch("autotune.resource.systemd_executor.shutil.which")
+    @patch("perfrunbench.resource.systemd_executor.probe_systemd_scope")
+    @patch("perfrunbench.resource.systemd_executor.read_systemd_state")
+    @patch("perfrunbench.resource.systemd_executor.shutil.which")
     def test_preflight_probe_failure_blocks_runnable(self, which, read_state, probe) -> None:
         which.side_effect = lambda name: f"/usr/bin/{name}"
         read_state.return_value = "running"
@@ -114,8 +114,8 @@ class SystemdExecutorTest(unittest.TestCase):
         self.assertFalse(result.probe_succeeded)
         self.assertTrue(any("probe failed" in error for error in result.errors))
 
-    @patch("autotune.resource.systemd_executor.read_systemd_state")
-    @patch("autotune.resource.systemd_executor.shutil.which")
+    @patch("perfrunbench.resource.systemd_executor.read_systemd_state")
+    @patch("perfrunbench.resource.systemd_executor.shutil.which")
     def test_preflight_does_not_report_limits_when_enforcement_disabled(self, which, read_state) -> None:
         which.side_effect = lambda name: f"/usr/bin/{name}"
         read_state.return_value = "running"

@@ -204,12 +204,12 @@ the lock. A partial apply is never reported as success.
 Commands are:
 
 ```text
-autotuneai recommendation show --run-id <id>
-autotuneai recommendation validate --run-id <id>
-autotuneai recommendation apply --run-id <id> --scope process --lease-minutes <n>
-autotuneai recommendation status --run-id <id>
-autotuneai recommendation promote --run-id <id>
-autotuneai recommendation rollback --run-id <id>
+perfrunbench recommendation show --run-id <id>
+perfrunbench recommendation validate --run-id <id>
+perfrunbench recommendation apply --run-id <id> --scope process --lease-minutes <n>
+perfrunbench recommendation status --run-id <id>
+perfrunbench recommendation promote --run-id <id>
+perfrunbench recommendation rollback --run-id <id>
 ```
 
 Dry-run apply prints the launch specification and guard summary without running

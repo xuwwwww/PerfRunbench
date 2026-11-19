@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from autotune.resource.executor_capabilities import collect_executor_capabilities
+from perfrunbench.resource.executor_capabilities import collect_executor_capabilities
 
 
 def main() -> None:

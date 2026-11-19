@@ -30,10 +30,10 @@ safety.
 The public UX starts with three discoverable commands:
 
 ```bash
-autotuneai guide
-autotuneai init --adapter llama-bench --target ssh --output .autotuneai/perfrunbench-project --preset quick
-autotuneai guide --project .autotuneai/perfrunbench-project
-autotuneai explain decode-heavy
+perfrunbench guide
+perfrunbench init --adapter llama-bench --target ssh --output .autotuneai/perfrunbench-project --preset quick
+perfrunbench guide --project .autotuneai/perfrunbench-project
+perfrunbench explain decode-heavy
 ```
 
 The generated project is versioned, bounded, strict-SSH by default, and marked
@@ -139,11 +139,11 @@ and reporting infrastructure.
 
 ## Demo Flow
 
-1. Start with `autotuneai guide`, create a workload-specific project with
-   `autotuneai init`, and inspect its readiness with the same guided entrance.
-2. Explain the traffic shape with `autotuneai explain`.
-3. Validate the Arm target with the unified `autotuneai doctor` and inspect it with
-   `autotuneai inference inspect-host`.
+1. Start with `perfrunbench guide`, create a workload-specific project with
+   `perfrunbench init`, and inspect its readiness with the same guided entrance.
+2. Explain the traffic shape with `perfrunbench explain`.
+3. Validate the Arm target with the unified `perfrunbench doctor` and inspect it with
+   `perfrunbench inference inspect-host`.
 4. Run a placeholder `llama-bench` baseline.
 5. Generate build-profile evidence for portable and Arm profiles.
 6. Run bounded runtime search and show the statistical guard result.

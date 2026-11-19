@@ -130,7 +130,7 @@ measured Arm performance claims.
 
 ## Verification
 
-`autotuneai arm verify-passport --passport <path>` checks:
+`perfrunbench arm verify-passport --passport <path>` checks:
 
 - passport schema version
 - supported claim eligibility state

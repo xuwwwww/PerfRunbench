@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from autotune.gpu.nvidia_tuner import (
+from perfrunbench.gpu.nvidia_tuner import (
     apply_nvidia_tuning,
     available_nvidia_profiles,
     recommend_nvidia_tuning,
@@ -16,7 +16,7 @@ from autotune.gpu.nvidia_tuner import (
 
 
 class NvidiaTunerTest(unittest.TestCase):
-    @patch("autotune.gpu.nvidia_tuner.shutil.which", return_value="/usr/bin/nvidia-smi")
+    @patch("perfrunbench.gpu.nvidia_tuner.shutil.which", return_value="/usr/bin/nvidia-smi")
     def test_snapshot_nvidia_parses_gpu_rows(self, _which) -> None:
         def runner(command):
             return subprocess.CompletedProcess(
@@ -32,7 +32,7 @@ class NvidiaTunerTest(unittest.TestCase):
         self.assertEqual(snapshot["gpus"][0]["name"], "RTX 4090")
         self.assertEqual(snapshot["gpus"][0]["power.max_limit"], "450")
 
-    @patch("autotune.gpu.nvidia_tuner.shutil.which", return_value="/usr/bin/nvidia-smi")
+    @patch("perfrunbench.gpu.nvidia_tuner.shutil.which", return_value="/usr/bin/nvidia-smi")
     def test_recommend_nvidia_tuning_reports_planned_changes(self, _which) -> None:
         result = recommend_nvidia_tuning(runner=lambda command: subprocess.CompletedProcess(command, 0, stdout="", stderr=""))
         self.assertTrue(result["supported"])
@@ -43,7 +43,7 @@ class NvidiaTunerTest(unittest.TestCase):
         self.assertIn("nvidia-balanced", profiles)
         self.assertIn("nvidia-guard", profiles)
 
-    @patch("autotune.gpu.nvidia_tuner.shutil.which", return_value="/usr/bin/nvidia-smi")
+    @patch("perfrunbench.gpu.nvidia_tuner.shutil.which", return_value="/usr/bin/nvidia-smi")
     def test_apply_and_restore_nvidia_tuning_write_snapshots(self, _which) -> None:
         commands = []
 
@@ -70,7 +70,7 @@ class NvidiaTunerTest(unittest.TestCase):
         self.assertTrue(any("-pm" in command for command in commands))
         self.assertTrue(any("-pl" in command for command in commands))
 
-    @patch("autotune.gpu.nvidia_tuner.shutil.which", return_value="/usr/bin/nvidia-smi")
+    @patch("perfrunbench.gpu.nvidia_tuner.shutil.which", return_value="/usr/bin/nvidia-smi")
     def test_performance_profile_attempts_application_clocks(self, _which) -> None:
         commands = []
 
@@ -93,7 +93,7 @@ class NvidiaTunerTest(unittest.TestCase):
         self.assertTrue(any("-ac" in command for command in commands))
         self.assertTrue(any(change["key"] == "applications.clocks" for change in result["changes"]))
 
-    @patch("autotune.gpu.nvidia_tuner.shutil.which", return_value="/usr/bin/nvidia-smi")
+    @patch("perfrunbench.gpu.nvidia_tuner.shutil.which", return_value="/usr/bin/nvidia-smi")
     def test_guard_profile_attempts_min_power_and_low_application_clocks(self, _which) -> None:
         commands = []
 
@@ -117,7 +117,7 @@ class NvidiaTunerTest(unittest.TestCase):
         self.assertTrue(any(command[-2:] == ["-ac", "9000,900"] for command in commands))
         self.assertTrue(any(change["key"] == "power.limit" and change["target"] == "100" for change in result["changes"]))
 
-    @patch("autotune.gpu.nvidia_tuner.shutil.which", return_value="/usr/bin/nvidia-smi")
+    @patch("perfrunbench.gpu.nvidia_tuner.shutil.which", return_value="/usr/bin/nvidia-smi")
     def test_balanced_profile_attempts_fractional_power_limit(self, _which) -> None:
         commands = []
 
@@ -140,7 +140,7 @@ class NvidiaTunerTest(unittest.TestCase):
         self.assertTrue(any(command[-2:] == ["-pl", "380"] for command in commands))
         self.assertTrue(any(change["key"] == "power.limit" and change["target"] == "380" for change in result["changes"]))
 
-    @patch("autotune.gpu.nvidia_tuner.shutil.which", return_value="/usr/bin/nvidia-smi")
+    @patch("perfrunbench.gpu.nvidia_tuner.shutil.which", return_value="/usr/bin/nvidia-smi")
     def test_sudo_uses_absolute_nvidia_smi_path(self, _which) -> None:
         commands = []
 

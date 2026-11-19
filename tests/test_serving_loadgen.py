@@ -8,9 +8,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from autotune.serving.loadgen import run_load_generator
-from autotune.serving.schemas import ServerRuntimeProfile, ServingTrafficProfile
-from autotune.serving.workloads import get_standard_workload
+from perfrunbench.serving.loadgen import run_load_generator
+from perfrunbench.serving.schemas import ServerRuntimeProfile, ServingTrafficProfile
+from perfrunbench.serving.workloads import get_standard_workload
 
 
 class ServingLoadGeneratorTest(unittest.TestCase):

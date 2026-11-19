@@ -4,8 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from autotune.resource.run_state import load_manifest
-from autotune.source_tuner.transaction import apply_find_replace
+from perfrunbench.resource.run_state import load_manifest
+from perfrunbench.source_tuner.transaction import apply_find_replace
 
 
 class SourceTunerTest(unittest.TestCase):

@@ -8,7 +8,7 @@ keeps tuning evidence separate from arbitrary training logs.
 Workloads may use:
 
 ```python
-from autotune.training_metrics import emit_step, emit_result
+from perfrunbench.training_metrics import emit_step, emit_result
 ```
 
 The helper emits deterministic JSON lines with these prefixes:

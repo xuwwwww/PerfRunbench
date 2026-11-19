@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import unittest
 
-from autotune.arm_tune.platform.architecture import collect_architecture_info
-from autotune.arm_tune.platform.cpu_features import merge_features
-from autotune.arm_tune.platform.cpu_identity import merge_cpu_identity, parse_cpuinfo_identity, parse_lscpu_identity
-from autotune.arm_tune.platform.topology import parse_lscpu_topology
+from perfrunbench.arm_tune.platform.architecture import collect_architecture_info
+from perfrunbench.arm_tune.platform.cpu_features import merge_features
+from perfrunbench.arm_tune.platform.cpu_identity import merge_cpu_identity, parse_cpuinfo_identity, parse_lscpu_identity
+from perfrunbench.arm_tune.platform.topology import parse_lscpu_topology
 
 
 LSCPU_JSON = """{

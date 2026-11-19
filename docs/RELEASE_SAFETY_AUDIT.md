@@ -47,7 +47,7 @@ Phase 16 release-candidate boundary:
   artifacts, model files, datasets, PEM files, or local absolute paths
 - the installed-wheel smoke test creates all fixture files in a temporary
   directory outside the source worktree
-- the release smoke verifies `autotuneai` console-script installation, `init`,
+- the release smoke verifies `perfrunbench` console-script installation, `init`,
   `doctor`, `tune`, `run --auto`, `run --best`, cache operations, and ArmTune
   fake benchmark provenance
 - ArmTune fake benchmark evidence must remain `result_origin: test_fixture`

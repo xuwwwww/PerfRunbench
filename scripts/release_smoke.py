@@ -35,29 +35,29 @@ def main(argv: list[str] | None = None) -> int:
         workspace.mkdir()
         _create_venv(venv)
         python = _venv_python(venv)
-        autotuneai = _venv_script(venv, "autotuneai")
+        perfrunbench = _venv_script(venv, "perfrunbench")
         _run([str(python), "-m", "pip", "install", "--upgrade", "pip"], cwd=temp, summary=summary, name="pip_upgrade")
         _run([str(python), "-m", "pip", "install", str(wheel)], cwd=temp, summary=summary, name="wheel_install")
         source_check = _run(
             [
                 str(python),
                 "-c",
-                "import json, pathlib, autotune; print(json.dumps({'autotune_file': pathlib.Path(autotune.__file__).as_posix()}))",
+                "import json, pathlib, perfrunbench; print(json.dumps({'package_file': pathlib.Path(perfrunbench.__file__).as_posix()}))",
             ],
             cwd=workspace,
             summary=summary,
             name="import_location",
         )
-        installed_path = json.loads(source_check.stdout.strip())["autotune_file"]
+        installed_path = json.loads(source_check.stdout.strip())["package_file"]
         if Path(installed_path).resolve().is_relative_to(ROOT.resolve()):
             raise SmokeFailure(f"installed import resolved to source checkout: {installed_path}")
 
         _write_training_fixture(workspace / "train.py")
-        _run([str(autotuneai), "--help"], cwd=workspace, summary=summary, name="console_help")
-        _run([str(autotuneai), "init", "--adapter", "pytorch-training", "--output", "autotune_tune.yaml"], cwd=workspace, summary=summary, name="init_tune_config")
+        _run([str(perfrunbench), "--help"], cwd=workspace, summary=summary, name="console_help")
+        _run([str(perfrunbench), "init", "--adapter", "pytorch-training", "--output", "autotune_tune.yaml"], cwd=workspace, summary=summary, name="init_tune_config")
         _run(
             [
-                str(autotuneai),
+                str(perfrunbench),
                 "doctor",
                 "--json",
                 "--config",
@@ -75,7 +75,7 @@ def main(argv: list[str] | None = None) -> int:
             name="doctor_json",
         )
         tune = _run(
-            [str(autotuneai), "tune", "--config", "autotune_tune.yaml", "--", str(python), "train.py"],
+            [str(perfrunbench), "tune", "--config", "autotune_tune.yaml", "--", str(python), "train.py"],
             cwd=workspace,
             summary=summary,
             name="tune_fixture",
@@ -85,9 +85,9 @@ def main(argv: list[str] | None = None) -> int:
         passport_path = _workspace_path(workspace, str(tune_payload.get("performance_passport_path")))
         _require(passport_path.exists(), "tune_fixture passport path is missing")
 
-        _run([str(autotuneai), "init", "--adapter", "pytorch-training", "--output", "autotune_auto.yaml"], cwd=workspace, summary=summary, name="init_auto_config")
+        _run([str(perfrunbench), "init", "--adapter", "pytorch-training", "--output", "autotune_auto.yaml"], cwd=workspace, summary=summary, name="init_auto_config")
         missing = _run(
-            [str(autotuneai), "run", "--best", "--config", "autotune_auto.yaml", "--", str(python), "train.py"],
+            [str(perfrunbench), "run", "--best", "--config", "autotune_auto.yaml", "--", str(python), "train.py"],
             cwd=workspace,
             summary=summary,
             name="missing_cache_error",
@@ -95,7 +95,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         _require(missing.returncode != 0 and "no usable eligible cached recommendation" in missing.stdout, "missing-cache error was not actionable")
         first_auto = _run(
-            [str(autotuneai), "run", "--auto", "--config", "autotune_auto.yaml", "--", str(python), "train.py"],
+            [str(perfrunbench), "run", "--auto", "--config", "autotune_auto.yaml", "--", str(python), "train.py"],
             cwd=workspace,
             summary=summary,
             name="auto_cache_miss",
@@ -103,7 +103,7 @@ def main(argv: list[str] | None = None) -> int:
         first_auto_payload = _json_output(first_auto.stdout, "auto_cache_miss")
         _require(first_auto_payload.get("newly_tuned") is True, "auto cache miss did not tune")
         second_auto = _run(
-            [str(autotuneai), "run", "--auto", "--config", "autotune_auto.yaml", "--", str(python), "train.py"],
+            [str(perfrunbench), "run", "--auto", "--config", "autotune_auto.yaml", "--", str(python), "train.py"],
             cwd=workspace,
             summary=summary,
             name="auto_cache_hit",
@@ -115,7 +115,7 @@ def main(argv: list[str] | None = None) -> int:
             f"auto cache hit did not reuse a compatible cache entry: {second_auto_payload.get('cache_state')}",
         )
         best = _run(
-            [str(autotuneai), "run", "--best", "--config", "autotune_auto.yaml", "--", str(python), "train.py"],
+            [str(perfrunbench), "run", "--best", "--config", "autotune_auto.yaml", "--", str(python), "train.py"],
             cwd=workspace,
             summary=summary,
             name="run_best",
@@ -124,18 +124,18 @@ def main(argv: list[str] | None = None) -> int:
         _require(best_payload.get("newly_tuned") is False, "run --best retuned unexpectedly")
 
         cache_root = workspace / ".autotuneai" / "cache" / "recommendations"
-        listed = _run([str(autotuneai), "cache", "--root", str(cache_root), "list"], cwd=workspace, summary=summary, name="cache_list")
+        listed = _run([str(perfrunbench), "cache", "--root", str(cache_root), "list"], cwd=workspace, summary=summary, name="cache_list")
         entries = _json_output(listed.stdout, "cache_list").get("entries", [])
         _require(isinstance(entries, list) and entries, "cache list did not return entries")
         cache_id = str(entries[0]["cache_id"])
-        _run([str(autotuneai), "cache", "--root", str(cache_root), "show", cache_id], cwd=workspace, summary=summary, name="cache_show")
+        _run([str(perfrunbench), "cache", "--root", str(cache_root), "show", cache_id], cwd=workspace, summary=summary, name="cache_show")
         cache_copy = workspace / "cache copy"
         cache_copy.mkdir()
         shutil.copy2(cache_root / f"{cache_id}.json", cache_copy / f"{cache_id}.json")
-        _run([str(autotuneai), "cache", "--root", str(cache_copy), "invalidate", cache_id], cwd=workspace, summary=summary, name="cache_invalidate_copy")
-        _run([str(autotuneai), "cache", "--root", str(cache_copy), "gc"], cwd=workspace, summary=summary, name="cache_gc_copy")
+        _run([str(perfrunbench), "cache", "--root", str(cache_copy), "invalidate", cache_id], cwd=workspace, summary=summary, name="cache_invalidate_copy")
+        _run([str(perfrunbench), "cache", "--root", str(cache_copy), "gc"], cwd=workspace, summary=summary, name="cache_gc_copy")
 
-        arm_result = _run_arm_fixture(autotuneai, python, workspace, summary)
+        arm_result = _run_arm_fixture(perfrunbench, python, workspace, summary)
         _require(arm_result.get("result_origin") == "test_fixture", "ArmTune fixture result_origin was not test_fixture")
         _require(_no_active_leases(cache_root), "active recommendation lease remains after release smoke")
         _require(_no_child_processes(), "release smoke left residual child processes")
@@ -232,7 +232,7 @@ def _write_training_fixture(path: Path) -> None:
             [
                 "from __future__ import annotations",
                 "import argparse, os, time",
-                "from autotune.training_metrics import emit_result, emit_step",
+                "from perfrunbench.training_metrics import emit_result, emit_step",
                 "parser = argparse.ArgumentParser()",
                 "parser.add_argument('--micro-batch-size', type=int, default=4)",
                 "parser.add_argument('--gradient-accumulation', type=int, default=2)",
@@ -259,7 +259,7 @@ def _write_training_fixture(path: Path) -> None:
     )
 
 
-def _run_arm_fixture(autotuneai: Path, python: Path, workspace: Path, summary: dict[str, Any]) -> dict[str, Any]:
+def _run_arm_fixture(perfrunbench: Path, python: Path, workspace: Path, summary: dict[str, Any]) -> dict[str, Any]:
     fake_py = workspace / "fake_llama_bench.py"
     fake_py.write_text(
         "\n".join(
@@ -319,7 +319,7 @@ def _run_arm_fixture(autotuneai: Path, python: Path, workspace: Path, summary: d
         + "\n",
         encoding="utf-8",
     )
-    completed = _run([str(autotuneai), "arm", "benchmark", "--config", str(config)], cwd=workspace, summary=summary, name="arm_fixture_benchmark")
+    completed = _run([str(perfrunbench), "arm", "benchmark", "--config", str(config)], cwd=workspace, summary=summary, name="arm_fixture_benchmark")
     lines = [line.strip() for line in completed.stdout.splitlines()]
     run_dir_line = next((line for line in lines if line.startswith("artifact_directory:")), "")
     artifact_dir = _workspace_path(workspace, run_dir_line.split(":", 1)[1].strip()) if run_dir_line else None

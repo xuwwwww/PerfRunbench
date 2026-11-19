@@ -4,9 +4,9 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from autotune.arm_tune.config import load_target_spec, parse_optimize_config, parse_target_spec
-from autotune.arm_tune.errors import ArmTuneConfigError
-from autotune.utils.config import load_config
+from perfrunbench.arm_tune.config import load_target_spec, parse_optimize_config, parse_target_spec
+from perfrunbench.arm_tune.errors import ArmTuneConfigError
+from perfrunbench.utils.config import load_config
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,7 +27,7 @@ class ArmTuneConfigTest(unittest.TestCase):
         self.assertEqual(spec.host, "arm-host")
         self.assertEqual(spec.port, 22)
         self.assertEqual(spec.remote_python, "python3")
-        self.assertEqual(spec.remote_module, "autotune.cli")
+        self.assertEqual(spec.remote_module, "perfrunbench.cli")
         self.assertTrue(spec.strict_host_key_checking)
 
     def test_parse_ssh_target_accepts_structured_remote_worker_fields(self) -> None:
@@ -38,13 +38,13 @@ class ArmTuneConfigTest(unittest.TestCase):
                     "type": "ssh",
                     "host": "arm-host",
                     "remote_python": "/usr/bin/python3",
-                    "remote_module": "autotune.cli",
+                    "remote_module": "perfrunbench.cli",
                 },
             }
         )
 
         self.assertEqual(spec.remote_python, "/usr/bin/python3")
-        self.assertEqual(spec.remote_module, "autotune.cli")
+        self.assertEqual(spec.remote_module, "perfrunbench.cli")
 
     def test_rejects_unknown_target_fields(self) -> None:
         with self.assertRaises(ArmTuneConfigError):
@@ -58,7 +58,7 @@ class ArmTuneConfigTest(unittest.TestCase):
                     "target": {
                         "type": "ssh",
                         "host": "arm-host",
-                        "remote_worker_command": "python3 -m autotune.cli arm worker",
+                        "remote_worker_command": "python3 -m perfrunbench.cli arm worker",
                     },
                 }
             )
@@ -68,7 +68,7 @@ class ArmTuneConfigTest(unittest.TestCase):
             parse_target_spec(
                 {
                     "schema_version": "1.0",
-                    "target": {"type": "ssh", "host": "arm-host", "remote_module": "autotune.cli;echo nope"},
+                    "target": {"type": "ssh", "host": "arm-host", "remote_module": "perfrunbench.cli;echo nope"},
                 }
             )
 

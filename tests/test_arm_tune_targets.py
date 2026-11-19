@@ -6,9 +6,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from autotune.arm_tune.config import parse_target_spec
-from autotune.arm_tune.errors import TargetExecutionError
-from autotune.arm_tune.schemas import (
+from perfrunbench.arm_tune.config import parse_target_spec
+from perfrunbench.arm_tune.errors import TargetExecutionError
+from perfrunbench.arm_tune.schemas import (
     ArchitectureInfo,
     ArmCpuIdentity,
     ArmHostCapabilities,
@@ -21,8 +21,8 @@ from autotune.arm_tune.schemas import (
     TargetSpec,
     WorkerResult,
 )
-from autotune.arm_tune.targets.local import LocalArmTarget
-from autotune.arm_tune.targets.ssh import SshArmTarget
+from perfrunbench.arm_tune.targets.local import LocalArmTarget
+from perfrunbench.arm_tune.targets.ssh import SshArmTarget
 
 
 class FakeRunner:
@@ -52,7 +52,7 @@ class MissingModuleRunner:
 class ArmTuneTargetsTest(unittest.TestCase):
     def test_local_target_validation_uses_inspection_result(self) -> None:
         inspection = _inspection(valid=False, system="Windows", machine="amd64")
-        with patch("autotune.arm_tune.targets.local.collect_host_inspection", return_value=inspection):
+        with patch("perfrunbench.arm_tune.targets.local.collect_host_inspection", return_value=inspection):
             validation = LocalArmTarget(TargetSpec(type="local")).validate_production_target()
 
         self.assertFalse(validation.valid)
@@ -68,7 +68,7 @@ class ArmTuneTargetsTest(unittest.TestCase):
         self.assertIn("ubuntu@arm-host", command)
         self.assertIn("python3", command)
         self.assertIn("-m", command)
-        self.assertIn("autotune.cli", command)
+        self.assertIn("perfrunbench.cli", command)
         self.assertIn("--job-spec", command)
 
     def test_ssh_inspect_uses_fixed_worker_command_with_fake_runner(self) -> None:
@@ -85,7 +85,7 @@ class ArmTuneTargetsTest(unittest.TestCase):
         self.assertIn("scp", runner.commands[1][0])
         self.assertIn("worker", runner.commands[2])
         self.assertIn("-m", runner.commands[2])
-        self.assertIn("autotune.cli", runner.commands[2])
+        self.assertIn("perfrunbench.cli", runner.commands[2])
 
     def test_ssh_prerequisites_use_structured_python_module_invocation(self) -> None:
         payload = WorkerResult(
@@ -108,7 +108,7 @@ class ArmTuneTargetsTest(unittest.TestCase):
             [
                 "python3",
                 "-m",
-                "autotune.cli",
+                "perfrunbench.cli",
                 "arm",
                 "worker",
                 "--job-spec",
@@ -157,7 +157,7 @@ class ArmTuneTargetsTest(unittest.TestCase):
             written_payloads.append(payload)
             return path
 
-        with patch("autotune.arm_tune.targets.ssh.atomic_write_json", side_effect=capture_json):
+        with patch("perfrunbench.arm_tune.targets.ssh.atomic_write_json", side_effect=capture_json):
             target.inspect()
 
         serialized = json.dumps(written_payloads, sort_keys=True)
@@ -218,7 +218,7 @@ def _remote_prerequisites() -> RemotePrerequisiteResult:
     return RemotePrerequisiteResult(
         python_executable="/usr/bin/python3",
         python_available=True,
-        module="autotune.cli",
+        module="perfrunbench.cli",
         module_importable=True,
         worker_protocol_compatible=True,
         remote_workdir_writable=True,

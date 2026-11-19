@@ -13,7 +13,7 @@ Current development is Phase 13: Golden-path CLI and Recommendation Cache.
 The focus is CLI usability for the generic PerfRunbench workflow:
 
 ```text
-autotuneai run --auto --config autotune.yaml -- python train.py
+perfrunbench run --auto --config perfrunbench.yaml -- python train.py
 ```
 
 PerfRunbench remains focused on reproducible benchmarking, autotuning,
@@ -47,7 +47,7 @@ single model, a single benchmark binary, or a workload-specific semantic suite.
 
 ### Phase 1: Foundations
 
-- Added `autotuneai arm doctor` and `autotuneai arm inspect-host`.
+- Added `perfrunbench arm doctor` and `perfrunbench arm inspect-host`.
 - Added local and SSH target abstractions.
 - Added versioned worker protocol, Arm platform inspection, and schema
   validation.
@@ -154,10 +154,10 @@ Status: in progress.
 Goals:
 
 - Add the default public workflow:
-  `autotuneai run --auto --config autotune.yaml -- <command>`.
-- Add `autotuneai tune --config <config> -- <command>`.
-- Add `autotuneai run --best --config <config> -- <command>`.
-- Preserve existing advanced commands and the legacy `autotuneai run --`
+  `perfrunbench run --auto --config perfrunbench.yaml -- <command>`.
+- Add `perfrunbench tune --config <config> -- <command>`.
+- Add `perfrunbench run --best --config <config> -- <command>`.
+- Preserve existing advanced commands and the legacy `perfrunbench run --`
   resource wrapper.
 - Add a versioned command-tuning config schema with allowlisted metric
   sources.
@@ -273,13 +273,13 @@ inspection, benchmark, search, evidence, Passport, and guarded-apply paths.
 
 Goals:
 
-- make the safe first action discoverable with `autotuneai guide`
+- make the safe first action discoverable with `perfrunbench guide`
 - select a workload adapter instead of asking users to select an architecture
-- create inference projects with top-level `autotuneai init`
+- create inference projects with top-level `perfrunbench init`
 - generate a versioned, placeholder-only project bundle without contacting a
   target or starting a workload
-- expose readiness and the next exact command through top-level `autotuneai guide`
-- explain benchmark terminology through top-level `autotuneai explain`
+- expose readiness and the next exact command through top-level `perfrunbench guide`
+- explain benchmark terminology through top-level `perfrunbench explain`
 - provide `quick`, `standard`, and `deep` bounded search presets
 - keep machine-readable JSON as the default for existing inspection commands
   while offering an optional operator summary
@@ -296,7 +296,7 @@ Safety boundaries:
 - presets bound cost but do not weaken provenance, cleanup, quality, noise, or
   compatibility guards
 - BootTrace remains optional and experimental
-- the existing `autotuneai arm` namespace remains backward compatible for
+- the existing `perfrunbench arm` namespace remains backward compatible for
   advanced ArmTune operations
 
 This phase adds no benchmark results and changes no historical evidence.

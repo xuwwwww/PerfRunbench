@@ -4,9 +4,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from autotune.resource.budget import ResourceBudget
-from autotune.resource.run_state import load_manifest
-from autotune.source_tuner.tuned_runner import SourceEdit, run_tuned_with_budget
+from perfrunbench.resource.budget import ResourceBudget
+from perfrunbench.resource.run_state import load_manifest
+from perfrunbench.source_tuner.tuned_runner import SourceEdit, run_tuned_with_budget
 
 
 class TunedRunnerTest(unittest.TestCase):

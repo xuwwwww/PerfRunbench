@@ -4,8 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from autotune.resource.budget import ResourceBudget
-from autotune.training_tuner.multi_knob import parse_knob_specs, tune_training_knobs
+from perfrunbench.resource.budget import ResourceBudget
+from perfrunbench.training_tuner.multi_knob import parse_knob_specs, tune_training_knobs
 
 
 class MultiKnobTunerTest(unittest.TestCase):

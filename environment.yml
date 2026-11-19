@@ -1,4 +1,4 @@
-name: autotuneai
+name: perfrunbench
 channels:
   - conda-forge
   - defaults

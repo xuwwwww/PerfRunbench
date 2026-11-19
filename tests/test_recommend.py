@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import unittest
 
-from autotune.tuner.recommend import RecommendationRequest, recommend_config
+from perfrunbench.tuner.recommend import RecommendationRequest, recommend_config
 
 
 class RecommendTest(unittest.TestCase):

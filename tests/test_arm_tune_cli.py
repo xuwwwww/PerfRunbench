@@ -8,15 +8,15 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
-from autotune.arm_tune.schemas import ProductionValidation
-from autotune.cli import main
-from autotune.cli import build_parser
+from perfrunbench.arm_tune.schemas import ProductionValidation
+from perfrunbench.cli import main
+from perfrunbench.cli import build_parser
 
 
 class ArmTuneCliTest(unittest.TestCase):
     def test_arm_doctor_prints_versioned_payload(self) -> None:
         output = io.StringIO()
-        with patch("autotune.arm_tune.cli.collect_executor_capabilities", return_value={"recommended_executor": "local"}):
+        with patch("perfrunbench.arm_tune.cli.collect_executor_capabilities", return_value={"recommended_executor": "local"}):
             with redirect_stdout(output):
                 code = main(["arm", "doctor"])
 
@@ -38,8 +38,8 @@ class ArmTuneCliTest(unittest.TestCase):
             observed_system="Windows",
             observed_machine="amd64",
         )
-        with patch("autotune.arm_tune.cli.collect_executor_capabilities", return_value={"recommended_executor": "local"}):
-            with patch("autotune.arm_tune.cli.LocalArmTarget.validate_production_target", return_value=validation):
+        with patch("perfrunbench.arm_tune.cli.collect_executor_capabilities", return_value={"recommended_executor": "local"}):
+            with patch("perfrunbench.arm_tune.cli.LocalArmTarget.validate_production_target", return_value=validation):
                 with redirect_stdout(output):
                     code = main(["arm", "doctor"])
 
@@ -58,8 +58,8 @@ class ArmTuneCliTest(unittest.TestCase):
             observed_system="Windows",
             observed_machine="amd64",
         )
-        with patch("autotune.arm_tune.cli.collect_executor_capabilities", return_value={"recommended_executor": "local"}):
-            with patch("autotune.arm_tune.cli.LocalArmTarget.validate_production_target", return_value=validation):
+        with patch("perfrunbench.arm_tune.cli.collect_executor_capabilities", return_value={"recommended_executor": "local"}):
+            with patch("perfrunbench.arm_tune.cli.LocalArmTarget.validate_production_target", return_value=validation):
                 with redirect_stdout(output):
                     code = main(["arm", "doctor", "--require-production"])
 
@@ -73,8 +73,8 @@ class ArmTuneCliTest(unittest.TestCase):
             observed_system="Linux",
             observed_machine="aarch64",
         )
-        with patch("autotune.arm_tune.cli.collect_executor_capabilities", return_value={"recommended_executor": "local"}):
-            with patch("autotune.arm_tune.cli.LocalArmTarget.validate_production_target", return_value=validation):
+        with patch("perfrunbench.arm_tune.cli.collect_executor_capabilities", return_value={"recommended_executor": "local"}):
+            with patch("perfrunbench.arm_tune.cli.LocalArmTarget.validate_production_target", return_value=validation):
                 with redirect_stdout(output):
                     code = main(["arm", "doctor", "--require-production"])
 
@@ -204,7 +204,7 @@ class ArmTuneCliTest(unittest.TestCase):
     def test_arm_doctor_and_inspect_host_offer_readable_summaries(self) -> None:
         doctor_output = io.StringIO()
         inspect_output = io.StringIO()
-        with patch("autotune.arm_tune.cli.collect_executor_capabilities", return_value={"recommended_executor": "local"}):
+        with patch("perfrunbench.arm_tune.cli.collect_executor_capabilities", return_value={"recommended_executor": "local"}):
             with redirect_stdout(doctor_output):
                 doctor_code = main(["arm", "doctor", "--summary"])
         with redirect_stdout(inspect_output):

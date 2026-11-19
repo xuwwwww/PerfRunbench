@@ -5,9 +5,9 @@ import json
 import sys
 from pathlib import Path
 
-from autotune.arm_tune.config import load_benchmark_config
-from autotune.arm_tune.targets.local import LocalArmTarget
-from autotune.cli import main as autotune_main
+from perfrunbench.arm_tune.config import load_benchmark_config
+from perfrunbench.arm_tune.targets.local import LocalArmTarget
+from perfrunbench.cli import main as autotune_main
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -7,8 +7,8 @@ from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 
-from autotune.cli import main
-from autotune.report.arm_inference_report import generate_arm_inference_report
+from perfrunbench.cli import main
+from perfrunbench.report.arm_inference_report import generate_arm_inference_report
 
 
 class ArmInferenceReportTest(unittest.TestCase):

@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import unittest
 
-from autotune.arm_tune.schemas import (
+from perfrunbench.arm_tune.schemas import (
     ArchitectureInfo,
     ArmBenchmarkResult,
     ArmCpuIdentity,

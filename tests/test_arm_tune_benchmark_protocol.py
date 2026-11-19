@@ -5,9 +5,9 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from autotune.arm_tune.config import parse_benchmark_config
-from autotune.arm_tune.errors import ArmTuneConfigError, ArmTuneProtocolError
-from autotune.arm_tune.targets.protocol import atomic_write_json, validate_worker_job
+from perfrunbench.arm_tune.config import parse_benchmark_config
+from perfrunbench.arm_tune.errors import ArmTuneConfigError, ArmTuneProtocolError
+from perfrunbench.arm_tune.targets.protocol import atomic_write_json, validate_worker_job
 
 
 class ArmTuneBenchmarkProtocolTest(unittest.TestCase):

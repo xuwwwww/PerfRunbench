@@ -6,9 +6,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from autotune.resource.budget import ResourceBudget
-from autotune.resource.workload_runner import run_with_budget
-from autotune.system_tuner.runtime import available_profiles
+from perfrunbench.resource.budget import ResourceBudget
+from perfrunbench.resource.workload_runner import run_with_budget
+from perfrunbench.system_tuner.runtime import available_profiles
 
 
 def main() -> None:

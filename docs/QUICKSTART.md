@@ -11,7 +11,7 @@ source checkout or a locally built wheel.
 
 ```bash
 python -m pip install .
-autotuneai --help
+perfrunbench --help
 ```
 
 For development:
@@ -26,7 +26,7 @@ python scripts/run_tests.py --fast
 Create a public placeholder config:
 
 ```bash
-autotuneai init --adapter pytorch-training --output autotune.yaml
+perfrunbench init --adapter pytorch-training --output perfrunbench.yaml
 ```
 
 Edit only the fields that describe your workload:
@@ -42,13 +42,13 @@ Edit only the fields that describe your workload:
 Check readiness without running the workload:
 
 ```bash
-autotuneai doctor --config autotune.yaml -- python train.py
+perfrunbench doctor --config perfrunbench.yaml -- python train.py
 ```
 
 Run automatically:
 
 ```bash
-autotuneai run --auto --config autotune.yaml -- python train.py
+perfrunbench run --auto --config perfrunbench.yaml -- python train.py
 ```
 
 ## What Happens On First Run
@@ -68,22 +68,22 @@ recommendations.
 Tune and cache without launching the full workload afterward:
 
 ```bash
-autotuneai tune --config autotune.yaml -- python train.py
+perfrunbench tune --config perfrunbench.yaml -- python train.py
 ```
 
 Reuse the best exact or soft-drift cache match without retuning:
 
 ```bash
-autotuneai run --best --config autotune.yaml -- python train.py
+perfrunbench run --best --config perfrunbench.yaml -- python train.py
 ```
 
 List and inspect cache entries:
 
 ```bash
-autotuneai cache list
-autotuneai cache show <cache-id>
-autotuneai cache invalidate <cache-id>
-autotuneai cache gc
+perfrunbench cache list
+perfrunbench cache show <cache-id>
+perfrunbench cache invalidate <cache-id>
+perfrunbench cache gc
 ```
 
 ## Process-Scoped Apply
@@ -96,11 +96,11 @@ used.
 Advanced recommendation operations:
 
 ```bash
-autotuneai recommendation show --bundle <recommendation-bundle.json>
-autotuneai recommendation validate --bundle <recommendation-bundle.json>
-autotuneai recommendation apply --bundle <recommendation-bundle.json> --scope process --dry-run
-autotuneai recommendation apply --bundle <recommendation-bundle.json> --scope process --lease-minutes 30 --canary-runs 1
-autotuneai recommendation rollback --bundle <recommendation-bundle.json>
+perfrunbench recommendation show --bundle <recommendation-bundle.json>
+perfrunbench recommendation validate --bundle <recommendation-bundle.json>
+perfrunbench recommendation apply --bundle <recommendation-bundle.json> --scope process --dry-run
+perfrunbench recommendation apply --bundle <recommendation-bundle.json> --scope process --lease-minutes 30 --canary-runs 1
+perfrunbench recommendation rollback --bundle <recommendation-bundle.json>
 ```
 
 ## Bounded Training Slices
@@ -133,7 +133,7 @@ semantics are not eligible for default recommendation.
 - Missing metric: make the workload emit the configured metric source.
 - Missing bounded slice: configure `training.slice` before tuning.
 - Missing cache: use `run --auto` to permit first-run tuning, or run
-  `autotuneai tune` first.
+  `perfrunbench tune` first.
 - Hard drift: retune on the changed machine, CPU mask, executable, config, or
   runtime identity.
 

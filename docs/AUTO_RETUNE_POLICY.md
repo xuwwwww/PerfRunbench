@@ -1,6 +1,6 @@
 # Auto Retune Policy
 
-`autotuneai run --auto` evaluates cache state before launching the workload.
+`perfrunbench run --auto` evaluates cache state before launching the workload.
 
 Default policy:
 

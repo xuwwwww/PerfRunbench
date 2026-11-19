@@ -9,20 +9,20 @@ from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 
-from autotune.cli import main as autotune_main
-from autotune.recommendation.apply import ApplyOptions, apply_recommendation_bundle, promote_recommendation_bundle, recommendation_status, rollback_recommendation_bundle
-from autotune.recommendation.bundle import (
+from perfrunbench.cli import main as autotune_main
+from perfrunbench.recommendation.apply import ApplyOptions, apply_recommendation_bundle, promote_recommendation_bundle, recommendation_status, rollback_recommendation_bundle
+from perfrunbench.recommendation.bundle import (
     create_recommendation_bundle,
     generate_bundle_from_source,
     recommendation_path,
     validate_recommendation_bundle,
     write_recommendation_bundle,
 )
-from autotune.recommendation.contamination import classify_trial_contamination
-from autotune.recommendation.correctness import correctness_passed, evaluate_correctness_contract
-from autotune.recommendation.fingerprints import collect_environment_fingerprint, compare_environment_fingerprints
-from autotune.recommendation.schemas import RecommendationError
-from autotune.recommendation.statistics import StatisticalGuardConfig, evaluate_statistical_evidence
+from perfrunbench.recommendation.contamination import classify_trial_contamination
+from perfrunbench.recommendation.correctness import correctness_passed, evaluate_correctness_contract
+from perfrunbench.recommendation.fingerprints import collect_environment_fingerprint, compare_environment_fingerprints
+from perfrunbench.recommendation.schemas import RecommendationError
+from perfrunbench.recommendation.statistics import StatisticalGuardConfig, evaluate_statistical_evidence
 
 
 class RecommendationSafetyTest(unittest.TestCase):
